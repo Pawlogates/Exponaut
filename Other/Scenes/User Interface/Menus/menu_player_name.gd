@@ -31,7 +31,7 @@ func _ready() -> void:
 		start_pos = position
 	
 	if Globals.gameState_debug:
-		await Globals.await_timer(0.5)
+		await Globals.await_timer(0.1)
 		on_text_confirmed()
 
 func _process(delta: float) -> void:
@@ -81,9 +81,9 @@ func on_text_confirmed():
 	
 	animation_all.play("general/scale_down_left_back_in")
 	
-	await get_tree().create_timer(0.5, true).timeout
+	if not Globals.gameState_debug : await get_tree().create_timer(0.5, true).timeout
 	Globals.handle_spawn_menu(true)
-	await get_tree().create_timer(0.5, true).timeout
+	if not Globals.gameState_debug : await get_tree().create_timer(0.5, true).timeout
 	effect_hide_active = true
 	await get_tree().create_timer(4, true).timeout
 	queue_free()

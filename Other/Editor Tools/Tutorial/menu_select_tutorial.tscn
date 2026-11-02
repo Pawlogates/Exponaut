@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnkbgc3rasyp1"]
+
+[ext_resource type="Script" uid="uid://lgceoigs4tlv" path="res://Other/Editor Tools/Tutorial/menu_select_tutorial.gd" id="1_rtp0h"]
+[ext_resource type="PackedScene" uid="uid://cel7am3an0xp4" path="res://Other/Editor Tools/Tutorial/menu_select_tutorial_btn.tscn" id="2_b32q2"]
+
+[node name="menu_select_tutorial" type="Control" groups=["menu_select_tutorial"]]
+modulate = Color(1, 1, 1, 0.1)
+z_index = 1001
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -768.0
+offset_top = -384.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_rtp0h")
+
+[node name="container_tutorials" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 296.0
+mouse_filter = 2
+
+[node name="btn_tutorial_level_edit" parent="container_tutorials" instance=ExtResource("2_b32q2")]
+modulate = Color(1, 1, 0.823529, 1)
+layout_mode = 2
+bg_color = Color(0.682353, 1, 1, 0.396078)
+
+[node name="btn_tutorial_entity_edit" parent="container_tutorials" instance=ExtResource("2_b32q2")]
+modulate = Color(1, 1, 0.905882, 1)
+layout_mode = 2
+tutorial_id = "entity_edit"
+tutorial_name = "How to create objects (entities)?"
+bg_color = Color(0.682, 1, 0, 0.396)
+icon_filepath = "uid://citsenyef5rc0"
+
+[node name="btn_tutorial_level_edit_advanced" parent="container_tutorials" instance=ExtResource("2_b32q2")]
+layout_mode = 2
+tutorial_id = "level_edit_advanced"
+tutorial_name = "How to add objects to tilesets?"
+bg_color = Color(0.682353, 0, 0, 0.396078)
+icon_filepath = "uid://3yoc31224rgb"

@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var settings = $/root/World/meme_mode_controller/Settings
+@onready var settings = get_tree().get_first_node_in_group("meme_mode_settings")
 
 var color_rect_visible = false #DEBUG
 
@@ -10,9 +10,9 @@ var randomize_all = false
 
 var isBasicEmojiSpam = false
 
-var image_filepath = "res://Meme Mode/pictures/5.jpg"
-var sound_filepath = "res://Meme Mode/audio/1.mp3"
-var music_filepath = "res://Meme Mode/audio/music/1.mp3"
+var image_filepath = "res://Other/Game Modes/Meme Mode/pictures/common/1.png"
+var sound_filepath = "res://Other/Game Modes/Meme Mode/audio/1.mp3"
+var music_filepath = "res://Other/Game Modes/Meme Mode/audio/music/1.mp3"
 
 var opacity_fade_out = true
 var scale_down = false
@@ -100,7 +100,7 @@ func _ready():
 			var rolled_img = randi_range(1, img_total)
 			while img_total > 0:
 				if rolled_img == img_total:
-					var file_path = "res://Meme Mode/pictures/" + str(img_total)
+					var file_path = "res://Other/Game Modes/Meme Mode/pictures/" + str(img_total)
 					var file_type : String
 					if ResourceLoader.exists(file_path + ".png"):
 						file_type = ".png"
@@ -119,7 +119,7 @@ func _ready():
 			var rolled_img = randi_range(1, img_total)
 			while img_total > 0:
 				if rolled_img == img_total:
-					var file_path = "res://Meme Mode/pictures/common/" + str(img_total)
+					var file_path = "res://Other/Game Modes/Meme Mode/pictures/common/" + str(img_total)
 					var file_type : String
 					if ResourceLoader.exists(file_path + ".png"):
 						file_type = ".png"
@@ -138,7 +138,7 @@ func _ready():
 		var rolled_sfx = randi_range(1, sfx_total)
 		while sfx_total > 0:
 			if rolled_sfx == sfx_total:
-				var file_path = "res://Meme Mode/audio/" + str(sfx_total)
+				var file_path = "res://Other/Game Modes/Meme Mode/audio/" + str(sfx_total)
 				var file_type : String
 				if ResourceLoader.exists(file_path + ".mp3"):
 					file_type = ".mp3"
@@ -156,7 +156,7 @@ func _ready():
 			var rolled_music = randi_range(1, music_total)
 			while music_total > 0:
 				if rolled_music == music_total:
-					var file_path = "res://Meme Mode/audio/music/" + str(music_total)
+					var file_path = "res://Other/Game Modes/Meme Mode/audio/music/" + str(music_total)
 					var file_type : String
 					if ResourceLoader.exists(file_path + ".mp3"):
 						file_type = ".mp3"
@@ -173,7 +173,7 @@ func _ready():
 			var rolled_music = randi_range(1, music_total)
 			while music_total > 0:
 				if rolled_music == music_total:
-					var file_path = "res://Meme Mode/audio/music/common/" + str(music_total)
+					var file_path = "res://Other/Game Modes/Meme Mode/audio/music/common/" + str(music_total)
 					var file_type : String
 					if ResourceLoader.exists(file_path + ".mp3"):
 						file_type = ".mp3"

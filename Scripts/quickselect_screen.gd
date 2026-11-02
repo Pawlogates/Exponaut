@@ -13,7 +13,7 @@ func _ready():
 	scale = Vector2(1, 1)
 	visible = true
 	
-	Globals.Player.block_movement = true
+	if is_instance_valid(Globals.Player) : Globals.Player.block_movement = true
 	Globals.set_mouse_mode(true)
 	
 	create_displays_item()
@@ -39,6 +39,6 @@ func create_display_item(item_info : Array):
 	container_items.add_child(display_item)
 
 func delete():
-	Globals.Player.block_movement = false
+	if is_instance_valid(Globals.Player) : Globals.Player.block_movement = false
 	Globals.set_mouse_mode(false)
 	queue_free()

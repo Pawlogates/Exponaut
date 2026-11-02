@@ -23,3 +23,5 @@ func _physics_process(_delta: float) -> void:
 			Overlay.add_child(instance2)
 		
 		Globals.debug_refresh.emit()
+		
+		Globals.message("Debug tools activated. You can close them by pressing the button in the top right corner of each tool window.", 0, Vector2(0, -640), 16, 2)

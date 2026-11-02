@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cntrs7gv4j48k"]
+
+[ext_resource type="Script" uid="uid://ds33mi12f36gw" path="res://Other/Editor Tools/Tutorial/cutscene_manager.gd" id="1_ioviq"]
+
+[node name="cutscene_manager" type="Node2D" groups=["cutscene_manager"]]
+modulate = Color(1, 1, 1, 0.1)
+position = Vector2(960, 540)
+script = ExtResource("1_ioviq")

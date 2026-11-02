@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var settings = $/root/World/meme_mode_controller/Settings
+@onready var settings = get_tree().get_first_node_in_group("meme_mode_settings")
 
 var image_filepath = "res://Other/Game Modes/Meme Mode/pictures/5.jpg"
 var scene_image_pulse = preload("res://Other/Game Modes/Meme Mode/image_pulse.tscn")
@@ -29,7 +29,7 @@ func random_image():
 	var rolled_img = randi_range(1, img_total)
 	while img_total > 0:
 		if rolled_img == img_total:
-			var file_path = "res://Meme Mode/pictures/" + str(img_total)
+			var file_path = "res://Other/Game Modes/Meme Mode/pictures/" + str(img_total)
 			var file_type : String
 			if ResourceLoader.exists(file_path + ".png"):
 				file_type = ".png"

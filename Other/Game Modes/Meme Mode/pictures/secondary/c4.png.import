@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy3bwvugi1w3w"
+uid="uid://ddyoldoajgxp"
 path="res://.godot/imported/c4.png-f8dfe75d7afcf95d97d5c122fd5070aa.ctex"
 metadata={
 "vram_texture": false
@@ -25,7 +25,7 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

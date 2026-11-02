@@ -4,8 +4,8 @@
 
 [node name="spawner_dust" instance=ExtResource("1_wnq7u")]
 scene_filepath = "uid://cnt86kihikjm6"
-add_position_range = [Vector2(-32, -16), Vector2(32, 48)]
+add_position_range = [Vector2(-32, -32), Vector2(32, 32)]
 add_scale_range = [Vector2(-0.75, -0.75), Vector2(0.5, 0.5)]
 on_timeout_set_cooldown_range = [0.01, 0.25]
 add_modulate_base = Color(0.568627, 0.313726, 0.509804, 1)
-add_z_index = 5
+add_z_index = 10

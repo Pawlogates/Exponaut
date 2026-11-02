@@ -1,0 +1,138 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhpg3trn6t7mg"]
+
+[ext_resource type="PackedScene" uid="uid://b212itlhyclqg" path="res://Other/Scenes/User Interface/Menus/menu_core.tscn" id="1_p0qe3"]
+[ext_resource type="PackedScene" uid="uid://cw2j64pbmrk6p" path="res://Other/Scenes/User Interface/General/UI_button_general.tscn" id="2_t6nxv"]
+[ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="3_lnksu"]
+[ext_resource type="PackedScene" uid="uid://bftpinyt3ba4w" path="res://Other/Scenes/display_information.tscn" id="4_l2drj"]
+
+[node name="menu_core" groups=["menu_main"] instance=ExtResource("1_p0qe3")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="container_buttons" type="VBoxContainer" parent="." index="0"]
+z_index = 25
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_right = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="btn_tetronaut" parent="container_buttons" index="0" groups=["UI_button_start_new_game"] instance=ExtResource("2_t6nxv")]
+modulate = Color(0.666667, 1, 1, 1)
+layout_mode = 2
+text_manager_message = "[anim_rotate_around_y_fade_out]Tetronaut"
+text_manager_cooldown_create_message = 1.0
+text_manager_cooldown_next_character = 0.05
+text_manager_character_anim_speed_scale = 2.0
+text_manager_character_anim_backwards = true
+decoration_base_size_multiplier = Vector2(0.5, 1)
+on_hover_message_text = "Good luck..."
+
+[node name="btn_randomized_entity_showcase" parent="container_buttons" index="1" groups=["UI_button_continue"] instance=ExtResource("2_t6nxv")]
+modulate = Color(1, 1, 0.380392, 1)
+layout_mode = 2
+text_manager_message = "[anim_rotate_around_y_fade_out]Randomized Entity"
+text_manager_cooldown_create_message = 1.5
+text_manager_cooldown_next_character = 0.05
+text_manager_character_anim_speed_scale = 2.0
+text_manager_character_anim_backwards = true
+decoration_base_size_multiplier = Vector2(0.6, 1)
+on_hover_message_text = "Continue your game from the point you left it at."
+
+[node name="btn_entity_editor" parent="container_buttons" index="2" groups=["UI_button_continue"] instance=ExtResource("2_t6nxv")]
+modulate = Color(0.693882, 1, 0.525581, 1)
+layout_mode = 2
+text_manager_message = "[/][anim_rotate_around_y_fade_out]Entity Editor"
+text_manager_cooldown_create_message = 2.0
+text_manager_cooldown_next_character = 0.05
+text_manager_character_anim_speed_scale = 2.0
+text_manager_character_anim_backwards = true
+on_hover_message_text = "Continue your game from the point you left it at."
+
+[node name="btn_level_editor_tutorial" parent="container_buttons" index="3" groups=["UI_button_level_set_screen"] instance=ExtResource("2_t6nxv")]
+modulate = Color(1, 0.376471, 0.458824, 1)
+layout_mode = 2
+text_manager_message = "[anim_rotate_around_y_fade_out]Level Editor Tutorial"
+text_manager_cooldown_create_message = 2.5
+text_manager_cooldown_next_character = 0.05
+text_manager_character_anim_speed_scale = 2.0
+text_manager_character_anim_backwards = true
+decoration_base_size_multiplier = Vector2(0.7, 1)
+on_hover_message_text = "Level Set screen is where you choose one out of many levels present within a \"Level Set\"."
+
+[node name="btn_meme_mode" parent="container_buttons" index="4" groups=["UI_button_resume"] instance=ExtResource("2_t6nxv")]
+modulate = Color(0.374139, 0.374139, 0.374139, 1)
+layout_mode = 2
+text_manager_message = "[anim_rotate_around_y_fade_out]Meme Mode"
+text_manager_cooldown_create_message = 3.0
+text_manager_cooldown_next_character = 0.05
+text_manager_character_anim_speed_scale = 2.0
+text_manager_character_anim_backwards = true
+decoration_base_size_multiplier = Vector2(0.4, 1)
+on_hover_message_text = "Resume the game. As in, stop it from being paused. Also works as a pause button... actually its more of a \"pause toggle\" for now. It shouldnt exist on the start screen but"
+
+[node name="debug_real_size_container_buttons" parent="." index="4"]
+color = Color(0.835718, 3.22476e-06, 7.70092e-07, 0.14902)
+
+[node name="display_information" parent="." index="6" instance=ExtResource("4_l2drj")]
+layout_mode = 1
+offset_left = 48.0
+offset_top = 48.0
+offset_right = -1488.0
+offset_bottom = -648.0
+
+[node name="display_version" type="Control" parent="." index="7"]
+anchors_preset = 0
+offset_left = 1536.0
+offset_top = 64.0
+offset_right = 1856.0
+offset_bottom = 224.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="display_version" index="0"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 64.0
+theme = ExtResource("3_lnksu")
+text = "Thanks for playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="display_version" index="1"]
+modulate = Color(1, 1, 1, 0.47451)
+layout_mode = 0
+offset_top = 64.0
+offset_right = 320.0
+offset_bottom = 160.0
+theme_override_constants/line_spacing = 8
+text = "Exponaut v0.9.7 (post refactor)
+Created by: Pawlogates
+Thanks for playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bg" type="ColorRect" parent="." index="8"]
+z_index = -5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.364706)
+
+[connection signal="pressed" from="container_buttons/btn_tetronaut" to="." method="_on_btn_tetronaut_pressed"]
+[connection signal="pressed" from="container_buttons/btn_randomized_entity_showcase" to="." method="_on_btn_randomized_entity_showcase_pressed"]
+[connection signal="pressed" from="container_buttons/btn_entity_editor" to="." method="_on_btn_entity_editor_pressed"]
+[connection signal="pressed" from="container_buttons/btn_level_editor_tutorial" to="." method="_on_btn_level_editor_tutorial_pressed"]
+[connection signal="pressed" from="container_buttons/btn_meme_mode" to="." method="_on_btn_meme_mode_pressed"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=121 format=3 uid="uid://c8bex16rm47nu"]
+[gd_scene load_steps=120 format=3 uid="uid://c8bex16rm47nu"]
 
 [ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_cwadu"]
 [ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_y70vr"]
@@ -50,9 +50,8 @@
 [ext_resource type="PackedScene" uid="uid://lgxgdhmqe0mu" path="res://Blocks/button_block_blue_UP.tscn" id="48_p0tq5"]
 [ext_resource type="PackedScene" uid="uid://cry8t6ojcoabt" path="res://Blocks/button_block_blue_DOWN.tscn" id="49_3b85m"]
 [ext_resource type="PackedScene" uid="uid://bedqky14s4a01" path="res://Blocks/button_block_green_LEFT.tscn" id="50_kow5r"]
-[ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="51_akcqk"]
 [ext_resource type="PackedScene" uid="uid://dgl6svqvfsnc0" path="res://Blocks/key_block.tscn" id="52_d0gy3"]
-[ext_resource type="PackedScene" uid="uid://bms6jdadro303" path="res://Blocks/special_block.tscn" id="53_swt1b"]
+[ext_resource type="PackedScene" uid="uid://c0vwjaaj5mb71" path="res://Blocks/special_block.tscn" id="53_swt1b"]
 [ext_resource type="PackedScene" uid="uid://doe182qfejctt" path="res://Objects/Teleporter_blue.tscn" id="54_7qp44"]
 [ext_resource type="PackedScene" uid="uid://qygd1xyixtnc" path="res://Objects/Teleporter_red.tscn" id="55_tsfd6"]
 [ext_resource type="PackedScene" uid="uid://bx654itr3jjdo" path="res://Objects/Teleporter_green.tscn" id="56_urkex"]
@@ -69,7 +68,7 @@
 [ext_resource type="PackedScene" uid="uid://cs7hc4rry3lqm" path="res://Blocks/button_red.tscn" id="67_a64ay"]
 [ext_resource type="PackedScene" uid="uid://drhvrsgn5k85d" path="res://Objects/Decorations/deco_chainLong_V.tscn" id="68_c74rc"]
 [ext_resource type="PackedScene" uid="uid://b2r3wvp75fxdf" path="res://Objects/Decorations/deco_chainLong_H.tscn" id="69_njj2w"]
-[ext_resource type="PackedScene" uid="uid://tro6l8nm38dv" path="res://Blocks/special_block_destructibleCube.tscn" id="70_57758"]
+[ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="70_57758"]
 [ext_resource type="PackedScene" uid="uid://dctah68au68co" path="res://Objects/level_exit.tscn" id="71_ctfn2"]
 [ext_resource type="PackedScene" uid="uid://drcp4ieuafadr" path="res://Blocks/special_block_spikes_L.tscn" id="72_a04ot"]
 [ext_resource type="PackedScene" uid="uid://gpqg0klvbb8f" path="res://Blocks/special_block_spikes_R.tscn" id="73_rles7"]
@@ -132,7 +131,7 @@ scenes/46/scene = ExtResource("47_ovgye")
 scenes/47/scene = ExtResource("48_p0tq5")
 scenes/48/scene = ExtResource("49_3b85m")
 scenes/49/scene = ExtResource("50_kow5r")
-scenes/50/scene = ExtResource("51_akcqk")
+scenes/50/scene = ExtResource("70_57758")
 scenes/51/scene = ExtResource("52_d0gy3")
 scenes/57/scene = ExtResource("53_swt1b")
 scenes/58/scene = ExtResource("54_7qp44")
@@ -233,7 +232,7 @@ scenes/4/scene = ExtResource("13_hihxr")
 scenes/5/scene = ExtResource("22_jtndr")
 scenes/6/scene = ExtResource("24_q3ls1")
 scenes/7/scene = ExtResource("50_kow5r")
-scenes/8/scene = ExtResource("51_akcqk")
+scenes/8/scene = ExtResource("70_57758")
 scenes/9/scene = ExtResource("49_3b85m")
 scenes/10/scene = ExtResource("48_p0tq5")
 scenes/11/scene = ExtResource("52_d0gy3")
@@ -351,7 +350,7 @@ layer_10/tile_data = PackedInt32Array(-458790, 786432, 131081, -393254, 786432, 
 
 [node name="tileset_objects" parent="." index="3" instance=ExtResource("5_dsykf")]
 position = Vector2(1, 0)
-layer_0/tile_data = PackedInt32Array(-131085, 3, 327680, -131086, 3, 327680, -131087, 3, 327680, -131088, 3, 327680, -131089, 3, 327680, -131090, 3, 327680, -65552, 1, 983040, -589838, 10, 262144, -589837, 10, 262144, -589836, 10, 262144, -589835, 10, 262144, -589823, 2, 983040, -11, 0, 65536, 131058, 4, 1310720, 131059, 4, 1376256, 131060, 4, 1376256, 131061, 4, 1376256, 131062, 4, 1376256, 131063, 4, 1376256, 131064, 4, 1376256, 131068, 4, 1376256, 131069, 4, 1376256, 131070, 4, 1376256, 131071, 4, 1376256, 65536, 4, 1376256, -262208, 4, 1179648, -262207, 4, 1179648, -262206, 4, 1179648, -262205, 4, 1179648, -262204, 4, 1179648, -262203, 4, 1179648, -262202, 4, 1179648, -262201, 4, 1179648, -262200, 4, 1179648, -262199, 4, 1179648, -262198, 4, 1179648, -262197, 4, 1179648, -262196, 4, 1179648, -262195, 4, 1179648, -262194, 4, 1179648, -262193, 4, 1179648, -262192, 4, 1179648, -262191, 4, 1179648, -262190, 4, 1179648, -262189, 4, 1179648, -262188, 4, 1179648, -262187, 4, 1179648, -589874, 4, 1179648, -589873, 4, 1179648, -589872, 4, 1179648, -720956, 4, 1179648, -720955, 4, 1179648, -720954, 4, 1179648, -720953, 4, 1179648, -720952, 4, 1179648, -720951, 4, 1179648, -393271, 4, 1179648, -458755, 4, 655360, -458756, 4, 655360, -458754, 4, 655360, -458753, 4, 655360, 131065, 4, 1376256, 131066, 4, 1376256, 131067, 4, 1376256, 196620, 10, 393216, 196619, 10, 393216, 65538, 4, 1441792, 65537, 4, 1376256, -65534, 3, 327680, -65533, 3, 327680, -65532, 3, 327680, -65531, 3, 327680, -65530, 3, 327680, -65535, 3, 262144, 1, 3, 262144, -524292, 1, 983040, -655362, 4, 196608, -262150, 10, 196608, -262149, 10, 196608, -131091, 3, 327680, -65545, 4, 655360, 196603, 4, 655360, -589820, 4, 655360, -393204, 1, 196608, -458741, 1, 65536, -393205, 1, 65536, -327669, 1, 65536, -327668, 1, 65536, -327667, 1, 65536, -393203, 1, 65536, -458739, 1, 65536, -458740, 1, 65536, -196606, 4, 524288, -196620, 10, 458752, -262145, 4, 1179648, -327680, 4, 1179648, -327679, 4, 1245184, 196618, 10, 393216, -262147, 4, 1179648, -262146, 4, 1179648, -262148, 4, 1114112, 196615, 3, 196608, -196601, 3, 196608, -524284, 4, 458752, -524283, 4, 458752)
+layer_0/tile_data = PackedInt32Array(-131085, 3, 327680, -131086, 3, 327680, -131087, 3, 327680, -131088, 3, 327680, -131089, 3, 327680, -131090, 3, 327680, -65552, 1, 983040, -589838, 10, 262144, -589837, 10, 262144, -589836, 10, 262144, -589835, 10, 262144, -589823, 2, 983040, -11, 0, 65536, 131058, 4, 1310720, 131059, 4, 1376256, 131060, 4, 1376256, 131061, 4, 1376256, 131062, 4, 1376256, 131063, 4, 1376256, 131064, 4, 1376256, 131068, 4, 1376256, 131069, 4, 1376256, 131070, 4, 1376256, 131071, 4, 1376256, 65536, 4, 1376256, -262208, 4, 1179648, -262207, 4, 1179648, -262206, 4, 1179648, -262205, 4, 1179648, -262204, 4, 1179648, -262203, 4, 1179648, -262202, 4, 1179648, -262201, 4, 1179648, -262200, 4, 1179648, -262199, 4, 1179648, -262198, 4, 1179648, -262197, 4, 1179648, -262196, 4, 1179648, -262195, 4, 1179648, -262194, 4, 1179648, -262193, 4, 1179648, -262192, 4, 1179648, -262191, 4, 1179648, -262190, 4, 1179648, -262189, 4, 1179648, -262188, 4, 1179648, -262187, 4, 1179648, -589874, 4, 1179648, -589873, 4, 1179648, -589872, 4, 1179648, -720956, 4, 1179648, -720955, 4, 1179648, -720954, 4, 1179648, -720953, 4, 1179648, -720952, 4, 1179648, -720951, 4, 1179648, -393271, 4, 1179648, -458755, 4, 655360, -458756, 4, 655360, -458754, 4, 655360, -458753, 4, 655360, 131065, 4, 1376256, 131066, 4, 1376256, 131067, 4, 1376256, 196620, 10, 393216, 196619, 10, 393216, 65538, 4, 1441792, 65537, 4, 1376256, -65534, 3, 327680, -65533, 3, 327680, -65532, 3, 327680, -65531, 3, 327680, -65530, 3, 327680, -65535, 3, 262144, 1, 3, 262144, -524292, 1, 983040, -655362, 4, 196608, -262150, 10, 196608, -262149, 10, 196608, -131091, 3, 327680, -65545, 4, 655360, 196603, 4, 655360, -589820, 4, 655360, -393204, 1, 196608, -458741, 1, 65536, -393205, 1, 65536, -327669, 1, 65536, -327668, 1, 65536, -327667, 1, 65536, -393203, 1, 65536, -458739, 1, 65536, -458740, 1, 65536, -196606, 4, 524288, -196620, 10, 458752, -262145, 4, 1179648, -327680, 4, 1179648, -327679, 4, 1245184, 196618, 10, 393216, -262147, 4, 1179648, -262146, 4, 1179648, -262148, 4, 1114112, 196615, 3, 196608, -196601, 3, 196608, -524284, 4, 458752, -524283, 4, 458752, -131061, 3, 131072, -131060, 3, 131072, -196597, 3, 131072, -196596, 3, 131072, -262163, 3, 131072, -196627, 3, 131072)
 
 [node name="tileset_objects_precise" parent="." index="4" instance=ExtResource("6_t3r0c")]
 tile_set = SubResource("TileSet_8dv7h")

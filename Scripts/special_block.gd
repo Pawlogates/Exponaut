@@ -153,7 +153,7 @@ func offScreen_load():
 
 
 func _ready():
-	hitbox_main.area_entered.connect(_on_area_2d_area_entered)
+	if is_instance_valid(hitbox_main) : hitbox_main.area_entered.connect(_on_area_2d_area_entered)
 	z_index -= 1
 	
 	$VisibleOnScreenNotifier2D.visible = true

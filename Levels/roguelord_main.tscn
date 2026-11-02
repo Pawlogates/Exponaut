@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://bud1eucqt801s"]
+[gd_scene load_steps=9 format=3 uid="uid://bud1eucqt801s"]
 
 [ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_gpfsa"]
 [ext_resource type="PackedScene" uid="uid://dupb4adv5j3cy" path="res://Tilesets/tileset_randomized_decoration.tscn" id="2_we4ee"]
 [ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="3_lphd5"]
+[ext_resource type="PackedScene" uid="uid://cdppta5y51e08" path="res://Tilesets/tileset_objects.tscn" id="4_we4ee"]
 [ext_resource type="PackedScene" uid="uid://cx0qivojararm" path="res://Objects/Decorations/decoration_gear_random_type_small.tscn" id="5_ich5t"]
 [ext_resource type="PackedScene" uid="uid://bh0ndwu3esgtq" path="res://Objects/Decorations/decoration_gear_random_type_tiny.tscn" id="6_gpfsa"]
 [ext_resource type="PackedScene" uid="uid://bqld15rk5235o" path="res://Objects/Decorations/decoration_gear2.tscn" id="7_gpfsa"]
@@ -17,7 +18,6 @@ rl_property_pickup_Vector2_quantity = 4
 rl_property_pickup_Array_quantity = 4
 rl_property_pickup_range_int_float_quantity = 4
 rl_property_pickup_range_vector2_quantity = 4
-rl_level_size = Vector2(2400, 600)
 rl_item_pickup_weapon_quantity = 12
 rl_collectible_quantity = 12
 rl_enemy_quantity = 1
@@ -41,13 +41,16 @@ layer_6/tile_data = PackedInt32Array(262138, 1703939, 1342177297)
 layer_7/tile_data = PackedInt32Array(262132, 655360, 65560, 262133, 655360, 65560, 262134, 655360, 65560, 262135, 655360, 65560, 262138, 655360, 65561, 262139, 655360, 65560, 262140, 655360, 65560, 262141, 655360, 65560, 262142, 655360, 65560, 262143, 655360, 65560, 196608, 655360, 65560, 196609, 655360, 65560, 196610, 655360, 65560, 196611, 655360, 65560, 196612, 655360, 65560, 327677, 655360, 65561, 393213, 655360, 65561, 458749, 655360, 65561, 720893, 655360, 65561, 786429, 655360, 65562, 786409, 655360, 65562, 524265, 655360, 65560, 524266, 655360, 65560, 327691, 655360, 65560, 327692, 655360, 65560, 655373, 655360, 65560, 589801, 65536, 1342177290, 655337, 65536, 1342177290, 720873, 65536, 1342177290, 524285, 65536, 1342177290, 589821, 65536, 1342177290, 655357, 65536, 1342177290, 262145, 65536, 1342177290, 327681, 65536, 1342177290, 655372, 655360, 65560, 720908, 655360, 65562, 327673, 720896, 268501016, 327674, 720896, 65560, 458769, 720896, 65560)
 layer_8/tile_data = PackedInt32Array(655372, 65536, 1342177290)
 
-[node name="triggers" type="Node2D" parent="." index="2"]
+[node name="tileset_objects" parent="." index="2" instance=ExtResource("4_we4ee")]
+layer_0/tile_data = PackedInt32Array(-720864, 3, 131072, -196649, 3, 131072, -262185, 3, 131072, -262184, 3, 131072, -196648, 3, 131072)
 
-[node name="objects" type="Node2D" parent="." index="3"]
+[node name="triggers" type="Node2D" parent="." index="3"]
 
-[node name="zones" type="Node2D" parent="." index="4"]
+[node name="objects" type="Node2D" parent="." index="4"]
 
-[node name="Ambience Manager" parent="." index="8"]
+[node name="zones" type="Node2D" parent="." index="5"]
+
+[node name="Ambience Manager" parent="." index="9"]
 layer1_delay_base = 45
 layer2_delay_base = 45
 layer3_delay_base = 45
@@ -57,86 +60,80 @@ layer2_delay_range = 30
 layer3_delay_range = 30
 layer4_delay_range = 30
 
-[node name="camera" parent="." index="12"]
+[node name="camera" parent="." index="13"]
 position_smoothing_speed = 1.0
 
-[node name="info_sign" parent="." index="13" instance=ExtResource("8_we4ee")]
+[node name="info_sign" parent="." index="14" instance=ExtResource("8_we4ee")]
 position = Vector2(-400, 96)
 message_text = "LMB / X = main attack. RMB / V = secondary attack. Press Z or SPACE to jump."
 pause_duration = 0.0
 start_hidden_show_cooldown = 45.0
 
-[node name="info_sign8" parent="." index="14" instance=ExtResource("8_we4ee")]
+[node name="info_sign8" parent="." index="15" instance=ExtResource("8_we4ee")]
 position = Vector2(-912, -480)
 message_text = "Press E to equip a random weapon type (press RMB or V to use it)."
 pause_duration = 0.0
-start_hidden = true
 start_hidden_show_cooldown = 20.0
 start_hidden_trigger_size_multiplier = 32.0
 
-[node name="info_sign2" parent="." index="15" instance=ExtResource("8_we4ee")]
+[node name="info_sign2" parent="." index="16" instance=ExtResource("8_we4ee")]
 position = Vector2(1600, 544)
 message_text = "SHIFT / C = dash."
 pause_duration = 0.0
-start_hidden = true
 
-[node name="info_sign3" parent="." index="16" instance=ExtResource("8_we4ee")]
+[node name="info_sign3" parent="." index="17" instance=ExtResource("8_we4ee")]
 position = Vector2(-2000, 736)
 message_text = "Hold either UP or DOWN while attacking (right mouse button), to alter the projectile behavior."
 pause_duration = 0.0
-start_hidden = true
 start_hidden_show_cooldown = 30.0
 
-[node name="info_sign4" parent="." index="17" instance=ExtResource("8_we4ee")]
+[node name="info_sign4" parent="." index="18" instance=ExtResource("8_we4ee")]
 position = Vector2(696, 224)
 message_text = "Remember to HOLD the jump button (Z or SPACE), to get the most out of each jump."
 pause_duration = 0.0
-start_hidden = true
 start_hidden_show_cooldown = 20.0
 
-[node name="info_sign5" parent="." index="18" instance=ExtResource("8_we4ee")]
+[node name="info_sign5" parent="." index="19" instance=ExtResource("8_we4ee")]
 position = Vector2(-152, 416)
 message_text = "Waves seem to last way too short? Higher player level makes every wave longer, so level up!"
 pause_duration = 0.0
-start_hidden = true
 start_hidden_show_cooldown = 20.0
 
-[node name="info_sign6" parent="." index="19" instance=ExtResource("8_we4ee")]
+[node name="info_sign6" parent="." index="20" instance=ExtResource("8_we4ee")]
 position = Vector2(-2032, -352)
 message_text = "Press R to restart the current wave on demand!"
 pause_duration = 0.0
 
-[node name="info_sign7" parent="." index="20" instance=ExtResource("8_we4ee")]
+[node name="info_sign7" parent="." index="21" instance=ExtResource("8_we4ee")]
 position = Vector2(1392, 352)
 message_text = "They call you - The Tiebreaker... get it? the blue thing is a tie? right..."
 pause_duration = 0.0
-start_hidden = true
 start_hidden_show_cooldown = 8.0
 start_hidden_trigger_size_multiplier = 32.0
 
-[node name="decoration_gear" parent="." index="21" instance=ExtResource("5_ich5t")]
+[node name="decoration_gear" parent="." index="22" instance=ExtResource("5_ich5t")]
 z_index = 0
 position = Vector2(-2276, 516)
 
-[node name="decoration_gear2" parent="." index="22" instance=ExtResource("5_ich5t")]
+[node name="decoration_gear2" parent="." index="23" instance=ExtResource("5_ich5t")]
 z_index = 0
 position = Vector2(1963, 584)
 
-[node name="decoration_gear3" parent="." index="23" instance=ExtResource("6_gpfsa")]
+[node name="decoration_gear3" parent="." index="24" instance=ExtResource("6_gpfsa")]
 z_index = 1
 position = Vector2(1996, 582)
 
-[node name="decoration_gear4" parent="." index="24" instance=ExtResource("6_gpfsa")]
+[node name="decoration_gear4" parent="." index="25" instance=ExtResource("6_gpfsa")]
 z_index = 0
 position = Vector2(-619, 771)
 
-[node name="decoration_gear5" parent="." index="25" instance=ExtResource("7_gpfsa")]
+[node name="decoration_gear5" parent="." index="26" instance=ExtResource("7_gpfsa")]
 modulate = Color(0, 0, 0, 1)
 z_index = 0
 position = Vector2(-1343, 1234)
 scale = Vector2(0.5, 0.5)
 
-[node name="decoration_gear6" parent="." index="26" instance=ExtResource("7_gpfsa")]
+[node name="decoration_gear6" parent="." index="27" instance=ExtResource("7_gpfsa")]
 modulate = Color(0, 0, 0, 1)
 z_index = 0
 position = Vector2(-1514, 1205)
@@ -144,7 +141,7 @@ scale = Vector2(0.66, 0.66)
 anim_speed2 = 0.25
 anim_reverse2 = true
 
-[node name="decoration_gear7" parent="." index="27" instance=ExtResource("7_gpfsa")]
+[node name="decoration_gear7" parent="." index="28" instance=ExtResource("7_gpfsa")]
 modulate = Color(0, 0, 0, 1)
 z_index = 0
 position = Vector2(1096, 767)

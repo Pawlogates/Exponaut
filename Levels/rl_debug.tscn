@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3 uid="uid://bqruil7eirgk4"]
+[gd_scene load_steps=118 format=3 uid="uid://bqruil7eirgk4"]
 
 [ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_w8o1m"]
 [ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_ataxf"]
@@ -41,7 +41,6 @@
 [ext_resource type="PackedScene" uid="uid://d4gmvberj3p4w" path="res://Objects/checkpoint.tscn" id="39_e26ow"]
 [ext_resource type="PackedScene" uid="uid://dy5qma6ff8yd" path="res://Blocks/conveyorBelt_L_middle.tscn" id="40_8xkc1"]
 [ext_resource type="PackedScene" uid="uid://p6n1l7q1hpaw" path="res://Blocks/conveyorBelt_L_end.tscn" id="41_gka83"]
-[ext_resource type="PackedScene" uid="uid://ce1g16bi5tcc8" path="res://Blocks/conveyorBelt_R_start.tscn" id="42_dbx5s"]
 [ext_resource type="PackedScene" uid="uid://bvtkevwm7c30c" path="res://Blocks/conveyorBelt_R_middle.tscn" id="43_8k3fv"]
 [ext_resource type="PackedScene" uid="uid://c1b5fg4bxpvwo" path="res://Blocks/conveyorBelt_R_end.tscn" id="44_22rcp"]
 [ext_resource type="PackedScene" uid="uid://bfgw2irxn04m4" path="res://Blocks/button_blue.tscn" id="45_0u4fa"]
@@ -51,7 +50,7 @@
 [ext_resource type="PackedScene" uid="uid://bedqky14s4a01" path="res://Blocks/button_block_green_LEFT.tscn" id="49_sxksu"]
 [ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="50_n4d1x"]
 [ext_resource type="PackedScene" uid="uid://dgl6svqvfsnc0" path="res://Blocks/key_block.tscn" id="51_fyx02"]
-[ext_resource type="PackedScene" uid="uid://bms6jdadro303" path="res://Blocks/special_block.tscn" id="52_2evve"]
+[ext_resource type="PackedScene" uid="uid://c0vwjaaj5mb71" path="res://Blocks/special_block.tscn" id="52_2evve"]
 [ext_resource type="PackedScene" uid="uid://doe182qfejctt" path="res://Objects/Teleporter_blue.tscn" id="53_t8v2t"]
 [ext_resource type="PackedScene" uid="uid://qygd1xyixtnc" path="res://Objects/Teleporter_red.tscn" id="54_m8hrr"]
 [ext_resource type="PackedScene" uid="uid://bx654itr3jjdo" path="res://Objects/Teleporter_green.tscn" id="55_hvywj"]
@@ -68,7 +67,7 @@
 [ext_resource type="PackedScene" uid="uid://cs7hc4rry3lqm" path="res://Blocks/button_red.tscn" id="66_tp224"]
 [ext_resource type="PackedScene" uid="uid://drhvrsgn5k85d" path="res://Objects/Decorations/deco_chainLong_V.tscn" id="67_e5exw"]
 [ext_resource type="PackedScene" uid="uid://b2r3wvp75fxdf" path="res://Objects/Decorations/deco_chainLong_H.tscn" id="68_u37rc"]
-[ext_resource type="PackedScene" uid="uid://tro6l8nm38dv" path="res://Blocks/special_block_destructibleCube.tscn" id="69_28w7g"]
+[ext_resource type="PackedScene" uid="uid://ce1g16bi5tcc8" path="res://Blocks/conveyorBelt_R_start.tscn" id="69_28w7g"]
 [ext_resource type="PackedScene" uid="uid://dctah68au68co" path="res://Objects/level_exit.tscn" id="70_jqiq1"]
 [ext_resource type="PackedScene" uid="uid://drcp4ieuafadr" path="res://Blocks/special_block_spikes_L.tscn" id="71_euprb"]
 [ext_resource type="PackedScene" uid="uid://gpqg0klvbb8f" path="res://Blocks/special_block_spikes_R.tscn" id="72_dnld7"]
@@ -122,7 +121,7 @@ scenes/36/scene = ExtResource("37_3caeg")
 scenes/39/scene = ExtResource("38_5uhpg")
 scenes/40/scene = ExtResource("40_8xkc1")
 scenes/41/scene = ExtResource("41_gka83")
-scenes/42/scene = ExtResource("42_dbx5s")
+scenes/42/scene = ExtResource("69_28w7g")
 scenes/43/scene = ExtResource("43_8k3fv")
 scenes/44/scene = ExtResource("44_22rcp")
 scenes/45/scene = ExtResource("45_0u4fa")
@@ -241,7 +240,7 @@ scenes/14/scene = ExtResource("84_1f6h6")
 scenes/17/scene = ExtResource("38_5uhpg")
 scenes/18/scene = ExtResource("40_8xkc1")
 scenes/19/scene = ExtResource("41_gka83")
-scenes/20/scene = ExtResource("42_dbx5s")
+scenes/20/scene = ExtResource("69_28w7g")
 scenes/21/scene = ExtResource("43_8k3fv")
 scenes/22/scene = ExtResource("44_22rcp")
 scenes/23/scene = ExtResource("52_2evve")
@@ -329,7 +328,6 @@ rl_property_pickup_Vector2_quantity = 1
 rl_property_pickup_Array_quantity = 1
 rl_property_pickup_range_int_float_quantity = 1
 rl_property_pickup_range_vector2_quantity = 1
-rl_level_size = Vector2(800, 200)
 rl_item_pickup_weapon_quantity = 4
 rl_collectible_quantity = 12
 rl_enemy_quantity = 1

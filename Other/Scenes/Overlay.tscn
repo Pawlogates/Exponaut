@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://c72fsx7pp0uvj"]
+[gd_scene load_steps=25 format=3 uid="uid://c72fsx7pp0uvj"]
 
 [ext_resource type="Script" uid="uid://dieqnkuu77dpu" path="res://Scripts/Overlay.gd" id="1_xupot"]
 [ext_resource type="PackedScene" uid="uid://bec60ts473x1w" path="res://Other/Scenes/User Interface/Debug/await_debug.tscn" id="3_xupot"]
@@ -11,6 +11,11 @@
 [ext_resource type="Script" uid="uid://b5w5egomj0e46" path="res://Other/Scenes/info_direction.gd" id="9_a0bpe"]
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="10_sduws"]
 [ext_resource type="Script" uid="uid://dc2exr5qq34o2" path="res://Other/Scenes/on_timeout_delete_parent.gd" id="11_kkjsy"]
+[ext_resource type="PackedScene" uid="uid://blbk2lbmdmhcp" path="res://Other/Scenes/touch_screen_button_general.tscn" id="12_h25gk"]
+[ext_resource type="Texture2D" uid="uid://3yoc31224rgb" path="res://Assets/Graphics/icons/on_death_spawn_entity_scene.png" id="13_2eql7"]
+[ext_resource type="Texture2D" uid="uid://5133ouyu2ink" path="res://Assets/Graphics/icons/on_death_spawn_entity_velocity.png" id="13_rmvs2"]
+[ext_resource type="Texture2D" uid="uid://duh86tiwcthbn" path="res://Assets/Graphics/other/icon_close.png" id="14_rmvs2"]
+[ext_resource type="Texture2D" uid="uid://camiqdechh708" path="res://Assets/Graphics/icons/speed.png" id="15_hls4d"]
 
 [sub_resource type="Animation" id="Animation_g0n3s"]
 length = 0.001
@@ -534,3 +539,69 @@ offset_bottom = 200.0
 text = "Press X or LMB to use your MAIN attack.
 Press V or RMB to use your SECONDARY attack.
 Hold either UP or DOWN while attacking, to alter the projectile behavior."
+
+[node name="debug_buttons" type="Control" parent="."]
+z_index = 2001
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1800.0
+offset_top = 8.0
+offset_right = 1840.0
+offset_bottom = 48.0
+scale = Vector2(0.25, 0.25)
+
+[node name="touch_screen_button_general" parent="debug_buttons" instance=ExtResource("12_h25gk")]
+modulate = Color(1, 0.337255, 0.258824, 1)
+z_index = 10
+position = Vector2(320, 0)
+texture_normal = ExtResource("13_rmvs2")
+texture_pressed = ExtResource("14_rmvs2")
+action = "debug_mode"
+
+[node name="Label" type="Label" parent="debug_buttons/touch_screen_button_general"]
+visible = false
+offset_left = -32.0
+offset_top = 144.0
+offset_right = 160.0
+offset_bottom = 336.0
+theme_override_font_sizes/font_size = 40
+text = "debug
+mode"
+horizontal_alignment = 1
+
+[node name="touch_screen_button_general2" parent="debug_buttons" instance=ExtResource("12_h25gk")]
+modulate = Color(0.385696, 0.589397, 0.865007, 1)
+z_index = 10
+position = Vector2(160, 0)
+texture_normal = ExtResource("15_hls4d")
+texture_pressed = ExtResource("14_rmvs2")
+action = "debug_game_state"
+
+[node name="Label" type="Label" parent="debug_buttons/touch_screen_button_general2"]
+visible = false
+offset_left = -32.0
+offset_top = 144.0
+offset_right = 160.0
+offset_bottom = 336.0
+theme_override_font_sizes/font_size = 40
+text = "debug
+state"
+horizontal_alignment = 1
+
+[node name="touch_screen_button_general3" parent="debug_buttons" instance=ExtResource("12_h25gk")]
+modulate = Color(0.323178, 0.682749, 0, 1)
+z_index = 10
+texture_normal = ExtResource("13_2eql7")
+texture_pressed = ExtResource("14_rmvs2")
+action = "debug_tools"
+
+[node name="Label" type="Label" parent="debug_buttons/touch_screen_button_general3"]
+visible = false
+offset_left = -32.0
+offset_top = 144.0
+offset_right = 160.0
+offset_bottom = 336.0
+theme_override_font_sizes/font_size = 40
+text = "debug
+tools"
+horizontal_alignment = 1

@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var settings = $/root/World/meme_mode_controller/Settings
+@onready var settings = get_tree().get_first_node_in_group("meme_mode_settings")
 
 var color_rect_visible = false #DEBUG
 
@@ -97,7 +97,7 @@ func _ready():
 		var rolled_sfx = randi_range(1, sfx_total)
 		while sfx_total > 0:
 			if rolled_sfx == sfx_total:
-				var file_path = "res://Meme Mode/audio/" + str(sfx_total)
+				var file_path = "res://Other/Game Modes/Meme Mode/audio/" + str(sfx_total)
 				var file_type : String
 				if ResourceLoader.exists(file_path + ".mp3"):
 					file_type = ".mp3"
@@ -114,7 +114,7 @@ func _ready():
 		var rolled_music = randi_range(1, music_total)
 		while music_total > 0:
 			if rolled_music == music_total:
-				var file_path = "res://Meme Mode/audio/music/" + str(music_total)
+				var file_path = "res://Other/Game Modes/Meme Mode/audio/music/" + str(music_total)
 				var file_type : String
 				if ResourceLoader.exists(file_path + ".mp3"):
 					file_type = ".mp3"

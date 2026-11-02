@@ -1,6 +1,6 @@
 extends VideoStreamPlayer
 
-@onready var settings = $/root/World/meme_mode_controller/Settings
+@onready var settings = get_tree().get_first_node_in_group("meme_mode_settings")
 
 var major = false
 
@@ -10,7 +10,7 @@ func _ready() -> void:
 		var rolled_video = randi_range(1, video_total)
 		while video_total > 0:
 			if rolled_video == video_total:
-				var file_path = "res://Meme Mode/videos/greenscreens/major/" + str(video_total)
+				var file_path = "res://Other/Game Modes/Meme Mode/videos/greenscreens/major/" + str(video_total)
 				var file_type : String
 				if ResourceLoader.exists(file_path + ".ogv"):
 					file_type = ".ogv"

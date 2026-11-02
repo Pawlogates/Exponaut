@@ -17,6 +17,9 @@ func _ready():
 	Globals.gameState_start_screen = false
 	Globals.gameState_levelSet_screen = true
 	Globals.gameState_level = false
+	Globals.gameState_tetronaut = false
+	Globals.gameState_entityEditor = false
+	Globals.gameState_memeMode = false
 	Globals.gameState_changed.emit()
 	
 	Overlay.animation("black_fade_out", 1.0, false, false)
@@ -80,3 +83,8 @@ func place_level_icons(f_levelSet_id):
 			var level_icon = Globals.scene_levelSet_level_icon.instantiate()
 			level_icon.level_number = level_number
 			$level_icon_container.add_child(level_icon)
+
+
+func _on_btn_show_all_levels_pressed() -> void:
+	for level_icon in get_tree().get_nodes_in_group("levelSet_level_icon"):
+		level_icon.modulate.a = 0.25

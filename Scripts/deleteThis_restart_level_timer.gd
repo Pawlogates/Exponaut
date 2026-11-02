@@ -8,4 +8,4 @@ func _ready():
 	if get_node("../Label") : $"../Label".visible = true
 
 func _on_timeout() -> void:
-	Globals.World.retry()
+	Globals.reload_level_scene()

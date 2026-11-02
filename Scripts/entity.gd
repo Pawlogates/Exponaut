@@ -3,12 +3,18 @@ extends entity_basic
 func _ready():
 	Globals.refreshed4_0.connect(on_refreshed4_0)
 	
+	if on_death_rotate_sprite_range != [-1, -1]:
+		on_death_rotate_sprite = randf_range(on_death_rotate_sprite_range[0], on_death_rotate_sprite_range[1])
+	
 	add_to_group(entity_type)
+	
+	if breakable_advanced_portal_on_death_open:
+		add_to_group("entity_level_portal")
 	
 	if collidable:
 		set_collision_layer_value(1, true)
 	
-	if Globals.level_time_seconds > 30 or (entity_type == "block" and can_move) : use_own_unloader = true
+	if Globals.level_time_seconds > 30 or (entity_type == "block" and can_move) or Globals.gameState_roguelord or Globals.gameState_entityEditor : use_own_unloader = true
 	
 	if breakable_advanced_portal_on_death_open or effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_name != "none" : never_unload = true
 	
@@ -41,7 +47,7 @@ func _ready():
 	if entity_type == "enemy":
 		position += Vector2(randi_range(on_spawn_add_position_range[0].x, on_spawn_add_position_range[0].y), randi_range(on_spawn_add_position_range[1].x, on_spawn_add_position_range[1].y))
 	
-	if Globals.game_state_roguelord:
+	if Globals.gameState_roguelord:
 		z_index = 100
 	
 	if on_collected_unlock_item_name != "none":
@@ -256,6 +262,12 @@ var attack_melee_block_movement : bool = false
 
 
 func _process(delta):
+	#if is_instance_valid(scan_stuck) : modulate = Color.YELLOW * 10 ; sprite.scale = Vector2(5, 5)
+	
+	if dead:
+		if on_death_block_movement:
+			block_movement = true
+	
 	if Globals.debug_mode:
 		if block_movement : modulate = Color.GREEN
 	
@@ -302,7 +314,11 @@ func _process(delta):
 	if dead : sprite.modulate.a = 0.5
 	
 	if sprite_rainbow_hue_shift:
-		if not collected : sprite.material.set_shader_parameter("hue_value", sprite.material.get_shader_parameter("hue_value") + randf_range(-0.001, 0.0015))
+		if not collected:
+			# temporarily disabled due to crashing in randomized entity showcase
+			pass
+			#if sprite.material:
+				#sprite.material.set_shader_parameter("hue_value", sprite.material.get_shader_parameter("hue_value") + randf_range(-0.001, 0.0015))
 	
 	if is_instance_valid(scan_ledge):
 		if direction_active_x > 0 : scan_ledge.position.x = collision_main.shape.size.x / 2
@@ -311,6 +327,9 @@ func _process(delta):
 	if dead:
 		if on_death_rotate_sprite:
 			sprite.rotation_degrees = on_death_rotate_sprite
+		if on_death_rotate_sprite_range != [-1, -1]:
+			sprite.rotation_degrees = on_death_rotate_sprite
+			rotation_degrees = on_death_rotate_sprite
 	
 	if can_move:
 		
@@ -541,7 +560,8 @@ func _process(delta):
 	
 	handle_inside_entity()
 	
-	if can_move and not block_movement and not attack_melee_block_movement or effect_thrownAway_active : move_and_slide()
+	if can_move and not block_movement and not attack_melee_block_movement or effect_thrownAway_active:
+		move_and_slide()
 	
 	
 	# Handle JUST (3/3):
@@ -780,19 +800,23 @@ func inside_check_enter(area):
 			if Globals.get_random_bool(25) : sfx_manager.sfx_play(sfx_self_reflected_straight_filepath, 0.25 * randf_range(0.5, 1.1))
 			
 			if abs(target.velocity.x) > 300:
-				velocity.y = -abs(target.velocity.x) * randf_range(0.1, 0.75)
-			elif abs(target.velocity.x) >= 125:
 				velocity.x += target.velocity.x * randf_range(0.5, 1.1)
-			else:
-				velocity.y = -abs(target.velocity.x) * randf_range(0.05, 0.5)
+				velocity.y = -abs(target.velocity.x) * randf_range(0.1, 0.25)
+			elif abs(target.velocity.x) >= 125 and abs(target.velocity.x) < 100:
+				if Globals.get_random_bool(100) : velocity.x += target.velocity.x * randf_range(0.5, 0.95)
+				if Globals.get_random_bool(100) : velocity.y = -abs(target.velocity.x) * randf_range(0.1, 0.25)
+			elif abs(target.velocity.x) < 100:
+				if Globals.get_random_bool(90) : velocity.x += target.velocity.x * randf_range(0.5, 0.95)
+				if Globals.get_random_bool(100) : velocity.y = -abs(target.velocity.x) * randf_range(0.1, 0.25)
 			
 			#if target.velocity.x > 0 : velocity.x = clamp(velocity.x, target.velocity.x / 2, target.velocity.x)
 			#elif target.velocity.x < 0 : velocity.x = clamp(velocity.x, target.velocity.x, target.velocity.x / 2)
 		
-		else:
+		elif abs(target.velocity.x) >= 25 or abs(target.velocity.y) >= 25:
 			if Globals.get_random_bool(75) and not (entity_type == "enemy" and target.entity_type == "collectible"):
-				velocity.x += target.direction_active_x * randf_range(50.0, 100.0)
-				velocity.y += randf_range(-50.0, -100.0)
+				if Globals.get_random_bool(75) : velocity.x += target.direction_active_x * randf_range(5.0, 100.0)
+				if Globals.get_random_bool(25) : velocity.y += randf_range(-50.0, -100.0)
+				else : velocity.y += randf_range(-1.0, -25.0)
 		
 		if velocity.x > 0 : velocity.x = clamp(velocity.x, 0, speed * speed_multiplier_x)
 		elif velocity.x < 0 : velocity.x = clamp(velocity.x, -speed * speed_multiplier_x, 0)
@@ -839,6 +863,7 @@ func inside_check_enter(area):
 	
 	
 	if collidable and is_collidable:
+		if not "entity_name" in target : return
 		
 		if inside_player > 0:
 			Globals.message_debug("Player entered an entity " + "(" + entity_name + ").")
@@ -1418,7 +1443,14 @@ func spawn_portal():
 	
 	portal.level_id = breakable_advanced_portal_level_id
 	portal.particle_quantity = breakable_advanced_portal_particle_quantity
-	portal.position = start_pos
+	
+	if not Globals.gameState_roguelord : portal.position = start_pos
+	else:
+		if on_floor:
+			portal.position = position + Vector2(0, -128)
+		else:
+			portal.position = position + Vector2(0, -32)
+	
 	portal.checkpoint_offset = breakable_advanced_portal_checkpoint_offset
 	
 	World.add_child(portal)
@@ -1450,10 +1482,12 @@ func handle_collected(target : Node): # The main function of the "collectible" e
 			Overlay.hud_player_experience.experience_increase(int(experience_value + (randi_range(0, Globals.player_level * Globals.player_level)) + randi_range(-experience_value * 0.1, experience_value * 0.1)))
 	
 	if on_collected_unlock_item_name != "none":
+		Globals.smo(str("You have unlocked a new weapon type: %s" % unlock_item_info[0]))
 		Globals.qs_collected_items.append(unlock_item_info)
 		Globals.spawn_scenes(Overlay, load("res://Other/Scenes/hint_scroll_down.tscn"), 1, Vector2(960, 900), -1)
 	
 	if on_collected_unlock_random_item_weapon:
+		Globals.smo(str("You have unlocked a new weapon type: %s" % item_weapon_info[0]))
 		Globals.qs_collected_items.append(item_weapon_info)
 		Globals.spawn_scenes(Overlay, load("res://Other/Scenes/hint_scroll_down.tscn"), 1, Vector2(960, 900), -1)
 	
@@ -1504,7 +1538,7 @@ func handle_collected(target : Node): # The main function of the "collectible" e
 	
 	if majorCollectible_module:
 		var value = Globals.combo_tier
-		Globals.collected_majorCollectibles_module += value
+		Globals.level_majorCollectibles_module += value
 	
 	if majorCollectible_key:
 		var value = Globals.combo_tier
@@ -1528,7 +1562,9 @@ func handle_collected(target : Node): # The main function of the "collectible" e
 	
 	# I NEED TO KNOW WHY THIS CHECK WAS EVER NEEDED
 	#if not reset_puzzle_inside_zone:
-	if on_collected_effect_thrownAway : effect_thrownAway_active = true
+	if on_collected_effect_thrownAway:
+		effect_thrownAway_active = true
+		if is_instance_valid(scan_stuck) : scan_stuck.queue_free()
 	
 	if on_collected_decoration_nodes_effect_thrownAway:
 		for node in container_effect_thrownAway.get_children():
@@ -1591,8 +1627,9 @@ func spawn_display_score_bonus(value : int, add_scale : Vector2 = Vector2(1, 1),
 func handle_hit(target : Node, f_damage_value : int = target.damage_value):
 	Globals.entity_hit.emit()
 	print(f_damage_value, " ", health_value)
+	
 	if not immortal:
-		handle_damage(f_damage_value, "normal", target)
+		if not dead : handle_damage(f_damage_value, "normal", target)
 	
 	handle_effects_hit(target, f_damage_value)
 	
@@ -1652,8 +1689,14 @@ func handle_death(type : String = "normal"):
 	if on_death_block_movement:
 		block_movement = true
 	
-	if Globals.game_state_roguelord:
-		if Globals.get_random_bool(0.1):
+	if Globals.gameState_roguelord:
+		if Globals.get_random_bool(10):
+			var level_exit : Node = load("res://Objects/level_exit.tscn").instantiate()
+			level_exit.position.x = randi_range(-256, 256) + position.x
+			level_exit.position.y = randi_range(-128, 128) + position.y
+			add_child(level_exit)
+		
+		if Globals.get_random_bool(1):
 			spawn_entity("res://Collectibles/random_item_weapon.tscn", randi_range(1, 3))
 	
 	if experience_value and entity_type == "enemy":
@@ -1881,6 +1924,7 @@ func handle_effects_death(type : String = "normal"): # Death types: "normal", "b
 	if on_death_effect_thrownAway:
 		if on_death_effect_thrownAway_cooldown == 0.0:
 			effect_thrownAway_active = true
+			if is_instance_valid(scan_stuck) : scan_stuck.queue_free()
 		
 		else:
 			c_on_death_effect_thrownAway.start()
@@ -1915,16 +1959,17 @@ func effect_death_break():
 	
 	animation_all.stop()
 	animation_all.speed_scale = 2.0
-	animation_all.play("general/fade_out_up")
+	animation_all.play(on_death_anim_name)
 
 func effect_death_self_destruct():
 	sfx_manager.sfx_play(sfx_self_death_filepath, 2.0, randf_range(0.75, 1.25))
 	
 	handle_particles_death()
 	
-	animation_all.stop()
-	animation_all.speed_scale = on_death_anim_speed * randf_range(0.75, 1.25)
-	animation_all.play(on_death_anim_name)
+	if on_death_anim_name != "none":
+		animation_all.stop()
+		animation_all.speed_scale = on_death_anim_speed * randf_range(0.75, 1.25)
+		animation_all.play(on_death_anim_name)
 
 func effect_death_self_destruct_timed():
 	pass
@@ -1967,6 +2012,9 @@ func handle_effects_hit(target : Node, f_damage_value : int = target.damage_valu
 			spawn_text_damage(f_damage_value)
 		else:
 			sfx_manager.sfx_play(sfx_self_hit_filepath, randf_range(0.05, 0.1))
+	
+	if entity_type == "box" and health_value > 250:
+		spawn_text_damage(f_damage_value)
 	
 	#if Globals.gameState_debug : spawn_text_damage(f_damage_value)
 	
@@ -2021,7 +2069,7 @@ func _on_sprite_animation_looped():
 			if on_alt_walk_show_text : text_show(on_alt_walk_text_message, on_alt_walk_text_message_visible, on_alt_walk_text_spawn_cooldown, on_alt_walk_text_delete_cooldown, on_alt_walk_text_anim_speed_scale, on_alt_walk_text_anim_backwards, on_alt_walk_text_anim_add_offset, on_alt_walk_text_next_character_cooldown, on_alt_walk_text_add_scale, on_alt_walk_text_add_pos)
 		
 		if walk_alt_loop_number >= 10:
-			sprite.play("walk_alt")
+			if not Globals.gameState_entityEditor : sprite.play("walk_alt")
 			animation_color.play("pulse_red_normal_slight")
 			if on_alt_walk_alt_show_text : text_show(on_alt_walk_alt_text_message, on_alt_walk_alt_text_message_visible, on_alt_walk_alt_text_spawn_cooldown, on_alt_walk_alt_text_delete_cooldown, on_alt_walk_alt_text_anim_speed_scale, on_alt_walk_alt_text_anim_backwards, on_alt_walk_alt_text_anim_add_offset, on_alt_walk_alt_text_next_character_cooldown, on_alt_walk_alt_text_add_scale, on_alt_walk_alt_text_add_pos)
 			
@@ -2340,7 +2388,9 @@ func spawn_entity_copy():
 	entity.effects_reset()
 	
 	if not entity_editor_preview : queue_free()
-	Globals.smo("instantly deleted (reset_puzzle)")
+	
+	if Globals.gameState_debug : Globals.smo("instantly deleted (reset_puzzle)")
+	
 	return entity
 
 func effects_reset():
@@ -2493,6 +2543,7 @@ func handle_bounce():
 
 func _on_cooldown_on_death_effect_thrownAway_timeout() -> void:
 	effect_thrownAway_active = true
+	if is_instance_valid(scan_stuck) : scan_stuck.queue_free()
 
 
 func text_show(text_message : String = text_message, text_message_visible : String = text_message_visible, text_spawn_cooldown : float = text_spawn_cooldown, text_delete_cooldown : float = text_delete_cooldown, text_anim_speed_scale : float = text_anim_speed_scale, text_anim_backwards : bool = text_anim_backwards, text_anim_add_offset : float = text_anim_add_offset, text_next_character_cooldown : float = text_next_character_cooldown, text_add_scale : Vector2 = text_add_scale, text_add_pos : Vector2 = text_add_pos):
@@ -2828,7 +2879,7 @@ func spawn_text_damage(f_damage_value : int):
 	effect_text.position = position + Vector2(randi_range(-100, 100), randi_range(-100, 100))
 	effect_text.text_message = str(f_damage_value)
 	effect_text.effect_speed = randf_range(1, 2)
-	if entity_type == "enemy" : effect_text.scale.x += -0.5 + 0.01 * f_damage_value
+	if entity_type == "enemy" : effect_text.scale.x += -0.85 + 0.01 * f_damage_value
 	else : effect_text.scale.x += -0.85 + 0.01 * f_damage_value
 	effect_text.scale.y = effect_text.scale.x
 	#if Globals.get_random_bool(50) : effect_text.scale.x *= -1
@@ -2895,13 +2946,21 @@ func handle_delete_instantly():
 var last_animation_all_name : String = "none"
 
 func on_refreshed4_0():
+	#if Globals.get_random_bool(25):
+		#can_move = true
+	
+	if on_death_anim_name == "general/rotate_away_up_right":
+		if Globals.get_random_bool(75):
+			on_death_anim_name += str(randi_range(2, 6))
+	
 	#spawn_text_damage(health_value)
 	
-	if Globals.World.is_ready and Globals.level_time_seconds > 30:
-		if not never_unload and not use_own_unloader:
-			if not is_instance_valid(loader_node):
-				delete_entity()
-				#Globals.smo("no loader, deleting entity")
+	if is_instance_valid(Globals.World):
+		if Globals.World.is_ready and Globals.level_time_seconds > 30:
+			if not never_unload and not use_own_unloader:
+				if not is_instance_valid(loader_node):
+					delete_entity()
+					#Globals.smo("no loader, deleting entity")
 	
 	if Globals.gameState_debug : return
 	
@@ -2918,21 +2977,21 @@ func on_refreshed4_0():
 
 
 func _on_animation_all_animation_finished(anim_name: StringName) -> void:
-	print(anim_name, " ", on_collected_anim_name, " ", on_death_anim_name)
+	#print(anim_name, " ", on_collected_anim_name, " ", on_death_anim_name)
 	if anim_name in [on_collected_anim_name, on_death_anim_name, "collect_special", "rotate_away_up_right"]:
 		Globals.message_debug("Special collectible has been deleted after the collect animation finished.")
 		delete_entity()
 
 
 func _on_animation_general_animation_finished(anim_name: StringName) -> void:
-	print(anim_name, " ", on_collected_anim_name, " ", on_death_anim_name)
+	#print(anim_name, " ", on_collected_anim_name, " ", on_death_anim_name)
 	if anim_name in [on_collected_anim_name, on_death_anim_name, "collect_special", "rotate_away_up_right"]:
 		Globals.message_debug("Special collectible has been deleted after the collect animation finished.")
 		delete_entity()
 
 
 func _on_animation_color_animation_finished(anim_name: StringName) -> void:
-	print(anim_name, " ", on_collected_anim_name, " ", on_death_anim_name)
+	#print(anim_name, " ", on_collected_anim_name, " ", on_death_anim_name)
 	if anim_name in [on_collected_anim_name, on_death_anim_name, "collect_special", "rotate_away_up_right"]:
 		Globals.message_debug("Special collectible has been deleted after the collect animation finished.")
 		delete_entity()

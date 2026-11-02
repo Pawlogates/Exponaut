@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://1yrqwkydp78d"]
 
-[ext_resource type="Script" uid="uid://bgd2v1alhdml" path="res://Scripts/levelSet_screen.gd" id="2_7kq8d"]
+[ext_resource type="Script" uid="uid://bgd2v1alhdml" path="res://Other/Scenes/Level Set/levelSet_screen.gd" id="2_7kq8d"]
 [ext_resource type="AudioStream" uid="uid://dtos8g01embv7" path="res://Assets/Sounds/music/dungeon1.mp3" id="3_e37xu"]
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="3_icvp0"]
 
@@ -111,3 +111,16 @@ theme_override_font_sizes/font_size = 48
 text = "TOTAL SCORE"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="btn_show_all_levels" type="Button" parent="."]
+z_index = 101
+layout_mode = 0
+offset_left = 1448.0
+offset_top = 912.0
+offset_right = 1864.0
+offset_bottom = 1040.0
+theme = ExtResource("3_icvp0")
+theme_override_font_sizes/font_size = 48
+text = "show all levels"
+
+[connection signal="pressed" from="btn_show_all_levels" to="." method="_on_btn_show_all_levels_pressed"]

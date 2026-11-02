@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://k54rlsi188vo"]
+
+[ext_resource type="Script" uid="uid://c50glnkct4wll" path="res://Other/Editor Tools/Tutorial/tutorial_start_screen.gd" id="1_h1hrs"]
+
+[node name="tutorial_start_screen" type="Node2D"]
+script = ExtResource("1_h1hrs")

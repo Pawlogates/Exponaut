@@ -15,11 +15,7 @@ var target_pos : Vector2 = Vector2(64, 64)
 @onready var bg_score = $Control/bg_score
 @onready var bg_comboScore = $Control/bg_comboScore
 
-@onready var decoration_gear: Node2D = $decoration_gear
-@onready var decoration_gear_3: Node2D = $decoration_gear3
-@onready var decoration_gear_2: Node2D = $decoration_gear2
-
-@onready var deco_highlight_shine_around: Node2D = $deco_highlight_shine_around
+@onready var deco_highlight_shine_around: Node2D = $deco_tetronaut/deco_highlight_shine_around
 
 @onready var deco_tetronaut: Node2D = $deco_tetronaut
 
@@ -27,8 +23,9 @@ var target_pos : Vector2 = Vector2(64, 64)
 func _physics_process(delta):
 	if Globals.gameState_tetronaut:
 		position = position.lerp(target_pos, delta)
-		deco_highlight_shine_around.modulate.a = lerp(deco_highlight_shine_around.modulate.a, 0.025, delta / 4)
-		deco_highlight_shine_around.scale = deco_highlight_shine_around.scale.lerp(Vector2(0.85, 0.85), delta * 4)
+		if is_instance_valid(deco_highlight_shine_around):
+			deco_highlight_shine_around.modulate.a = lerp(deco_highlight_shine_around.modulate.a, 0.025, delta / 4)
+			deco_highlight_shine_around.scale = deco_highlight_shine_around.scale.lerp(Vector2(0.85, 0.85), delta * 4)
 		modulate.r = lerp(modulate.r, 1.0, delta)
 		modulate.g = lerp(modulate.r, 1.0, delta)
 		modulate.b = lerp(modulate.r, 1.0, delta)
@@ -111,15 +108,19 @@ func _ready():
 	
 	Globals.not_enough_score.connect(on_not_enough_score)
 	
+	Globals.set_mouse_mode(true)
+	
+	await get_tree().create_timer(1.0, true).timeout
 	
 	if Globals.gameState_tetronaut:
 		target_pos.x = Globals.window_size.x / 2 - $Control.size.x / 2
-		target_pos.y += 10
-		decoration_gear.position.x -= 48
-		decoration_gear_3.position.x -= 48
+		target_pos.y = 48
 	
 	else:
-		deco_tetronaut.queue_free()
+		target_pos.x = 32
+		target_pos.y = 32
+		
+		if is_instance_valid(deco_tetronaut) : deco_tetronaut.queue_free()
 
 
 func score_correct_saved():
@@ -144,9 +145,11 @@ func on_entity_collected():
 	
 	if Globals.gameState_tetronaut:
 		position.y += 5
-		deco_highlight_shine_around.modulate.a += 0.1
-		deco_highlight_shine_around.scale *= 1.01
-		if Globals.get_random_bool(10) : deco_highlight_shine_around.modulate = Globals.l_color_all.pick_random()
+		
+		if is_instance_valid(deco_highlight_shine_around):
+			deco_highlight_shine_around.modulate.a += 0.1
+			deco_highlight_shine_around.scale *= 1.01
+			if Globals.get_random_bool(10) : deco_highlight_shine_around.modulate = Globals.l_color_all.pick_random()
 		
 		if Globals.get_random_bool(25) : modulate.r += randf_range(-0.25, 0.5)
 		if Globals.get_random_bool(25) : modulate.g += randf_range(-0.25, 0.5)
@@ -164,6 +167,16 @@ func on_combo_refreshed(_time):
 
 func on_gameState_changed():
 	count_multiplier = 3.0
+	
+	if Globals.gameState_tetronaut:
+		target_pos.x = Globals.window_size.x / 2 - $Control.size.x / 2
+		target_pos.y = 48
+	
+	else:
+		target_pos.x = 32
+		target_pos.y = 32
+		
+		if is_instance_valid(deco_tetronaut) : deco_tetronaut.queue_free()
 
 
 func on_combo_tier_updated():

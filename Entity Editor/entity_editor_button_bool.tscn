@@ -1,0 +1,79 @@
+[gd_scene load_steps=3 format=3 uid="uid://ca0d3gwt23ftf"]
+
+[ext_resource type="Script" uid="uid://bapn0sbews8cy" path="res://Entity Editor/entity_editor_button.gd" id="1_duid6"]
+[ext_resource type="PackedScene" uid="uid://iqc2mtwkiuud" path="res://Other/Scenes/User Interface/Text Manager/text_manager.tscn" id="2_noxxx"]
+
+[node name="entity_editor_button_bool" type="Button"]
+custom_minimum_size = Vector2(220, 16)
+offset_right = 220.0
+offset_bottom = 16.0
+flat = true
+script = ExtResource("1_duid6")
+
+[node name="bg" type="ColorRect" parent="."]
+self_modulate = Color(0.160784, 0.160784, 0.160784, 1)
+z_index = -1
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="text_manager" parent="bg" groups=["deco", "important"] instance=ExtResource("2_noxxx")]
+layout_mode = 1
+scale = Vector2(0.5, 0.5)
+text_alignment = 1
+cooldown_next_character = 0.01
+
+[node name="outline1" type="ColorRect" parent="." groups=["deco"]]
+z_index = 10
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="outline2" type="ColorRect" parent="." groups=["deco"]]
+z_index = 10
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="outline3" type="ColorRect" parent="." groups=["deco"]]
+z_index = 10
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 2.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="outline4" type="ColorRect" parent="." groups=["deco"]]
+z_index = 10
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

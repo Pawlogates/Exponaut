@@ -8,15 +8,22 @@ var start_quantity_blocks : int = 12
 
 
 func _ready() -> void:
+	# Game state must always be changed right after changing the main scene (scene tree root).
+	Globals.gameState_tetronaut = true
+	Globals.gameState_level = false
+	Globals.gameState_levelSet_screen = false
+	Globals.gameState_start_screen = false
+	
+	Globals.gameState_changed.emit()
+	
+	Globals.reassign_general()
+	Globals.set_pause(false)
+	
 	Globals.level_score = 0
 	Globals.score_reset.emit()
 	
 	cooldown_spawn_block_chains.wait_time = randf_range(0.5, 8.0)
 	cooldown_spawn_block_chains.start()
-	
-	Globals.gameState_tetronaut = true
-	Globals.reassign_general()
-	Globals.set_pause(false)
 	
 	await Overlay.animation("black_fade_out", 1.0, false, false, 0, false, "res://Other/Scenes/transition_gears.tscn", 2.0, Vector2(-2, 0))
 	
@@ -25,6 +32,11 @@ func _ready() -> void:
 	spawn_block_chains()
 
 func _physics_process(delta: float) -> void:
+	#Globals.refreshed0_5.connect(on_refreshed0_5)
+	Globals.refreshed1_0.connect(on_refreshed1_0)
+	#Globals.refreshed2_0.connect(on_refreshed2_0)
+	#Globals.refreshed4_0.connect(on_refreshed4_0)
+	
 	if Input.is_action_just_pressed("9") : spawn_block_chains()
 	elif Input.is_action_just_pressed("8") : Engine.time_scale = 8
 	elif Input.is_action_just_pressed("7") : get_children().pick_random().queue_free()
@@ -47,3 +59,7 @@ func _on_cooldown_spawn_block_chains_timeout() -> void:
 	
 	cooldown_spawn_block_chains.wait_time = randf_range(1.0, 24.0)
 	cooldown_spawn_block_chains.start()
+
+
+func on_refreshed1_0():
+	Globals.set_mouse_mode(true)

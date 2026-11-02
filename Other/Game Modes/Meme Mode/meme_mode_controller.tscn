@@ -34,7 +34,7 @@ one_shot = true
 [node name="delete_items_timer" type="Timer" parent="."]
 one_shot = true
 
-[node name="Settings" parent="." instance=ExtResource("3_02dgn")]
+[node name="Settings" parent="." groups=["meme_mode_settings"] instance=ExtResource("3_02dgn")]
 
 [node name="rotating_effect_3d" type="Timer" parent="."]
 one_shot = true

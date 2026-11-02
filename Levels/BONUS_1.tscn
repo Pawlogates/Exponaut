@@ -82,5 +82,4 @@ texture = ExtResource("9_ldvgl")
 [node name="info_sign" parent="." index="22" instance=ExtResource("9_mu6sl")]
 position = Vector2(-160, 0)
 message_text = "You know you can just... you know... jump... with the usual key... Oh wait! You need to HOLD it to jump higher! Thats not as obvious sorry :v Anyways, thanks for playing <3 I really hope you enjoy!"
-start_hidden = true
 start_hidden_show_cooldown = 60.0

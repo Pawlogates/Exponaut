@@ -1,4 +1,4 @@
-[gd_scene load_steps=121 format=3 uid="uid://bwtlu0mqr5m20"]
+[gd_scene load_steps=120 format=3 uid="uid://bwtlu0mqr5m20"]
 
 [ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_ymepd"]
 [ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_f2yi0"]
@@ -40,7 +40,6 @@
 [ext_resource type="PackedScene" uid="uid://rbwrv3rfagoa" path="res://Blocks/special_block_toggleBlock_inactive.tscn" id="38_iiq5q"]
 [ext_resource type="PackedScene" uid="uid://dokdy1bmohvt8" path="res://Blocks/conveyorBelt_L_start.tscn" id="39_0l7y8"]
 [ext_resource type="PackedScene" uid="uid://d4gmvberj3p4w" path="res://Objects/checkpoint.tscn" id="40_2obku"]
-[ext_resource type="PackedScene" uid="uid://dy5qma6ff8yd" path="res://Blocks/conveyorBelt_L_middle.tscn" id="41_tqgfg"]
 [ext_resource type="PackedScene" uid="uid://p6n1l7q1hpaw" path="res://Blocks/conveyorBelt_L_end.tscn" id="42_7dtsa"]
 [ext_resource type="PackedScene" uid="uid://ce1g16bi5tcc8" path="res://Blocks/conveyorBelt_R_start.tscn" id="43_sgdgc"]
 [ext_resource type="PackedScene" uid="uid://bvtkevwm7c30c" path="res://Blocks/conveyorBelt_R_middle.tscn" id="44_n0sgf"]
@@ -52,7 +51,7 @@
 [ext_resource type="PackedScene" uid="uid://bedqky14s4a01" path="res://Blocks/button_block_green_LEFT.tscn" id="50_x7na3"]
 [ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="51_ve3jn"]
 [ext_resource type="PackedScene" uid="uid://dgl6svqvfsnc0" path="res://Blocks/key_block.tscn" id="52_xr4pp"]
-[ext_resource type="PackedScene" uid="uid://bms6jdadro303" path="res://Blocks/special_block.tscn" id="53_tcah7"]
+[ext_resource type="PackedScene" uid="uid://c0vwjaaj5mb71" path="res://Blocks/special_block.tscn" id="53_tcah7"]
 [ext_resource type="PackedScene" uid="uid://doe182qfejctt" path="res://Objects/Teleporter_blue.tscn" id="54_qgtyr"]
 [ext_resource type="PackedScene" uid="uid://qygd1xyixtnc" path="res://Objects/Teleporter_red.tscn" id="55_60orf"]
 [ext_resource type="PackedScene" uid="uid://bx654itr3jjdo" path="res://Objects/Teleporter_green.tscn" id="56_jmvl7"]
@@ -69,7 +68,7 @@
 [ext_resource type="PackedScene" uid="uid://cs7hc4rry3lqm" path="res://Blocks/button_red.tscn" id="67_v3ter"]
 [ext_resource type="PackedScene" uid="uid://drhvrsgn5k85d" path="res://Objects/Decorations/deco_chainLong_V.tscn" id="68_gm8mh"]
 [ext_resource type="PackedScene" uid="uid://b2r3wvp75fxdf" path="res://Objects/Decorations/deco_chainLong_H.tscn" id="69_hw0nt"]
-[ext_resource type="PackedScene" uid="uid://tro6l8nm38dv" path="res://Blocks/special_block_destructibleCube.tscn" id="70_fwv3g"]
+[ext_resource type="PackedScene" uid="uid://dy5qma6ff8yd" path="res://Blocks/conveyorBelt_L_middle.tscn" id="70_fwv3g"]
 [ext_resource type="PackedScene" uid="uid://dctah68au68co" path="res://Objects/level_exit.tscn" id="71_76unq"]
 [ext_resource type="PackedScene" uid="uid://drcp4ieuafadr" path="res://Blocks/special_block_spikes_L.tscn" id="72_0o8o0"]
 [ext_resource type="PackedScene" uid="uid://gpqg0klvbb8f" path="res://Blocks/special_block_spikes_R.tscn" id="73_dms85"]
@@ -122,7 +121,7 @@ scenes/16/scene = ExtResource("33_a4lh5")
 scenes/35/scene = ExtResource("37_auh6u")
 scenes/36/scene = ExtResource("38_iiq5q")
 scenes/39/scene = ExtResource("39_0l7y8")
-scenes/40/scene = ExtResource("41_tqgfg")
+scenes/40/scene = ExtResource("70_fwv3g")
 scenes/41/scene = ExtResource("42_7dtsa")
 scenes/42/scene = ExtResource("43_sgdgc")
 scenes/43/scene = ExtResource("44_n0sgf")
@@ -241,7 +240,7 @@ scenes/12/scene = ExtResource("37_auh6u")
 scenes/13/scene = ExtResource("38_iiq5q")
 scenes/14/scene = ExtResource("85_k2xx7")
 scenes/17/scene = ExtResource("39_0l7y8")
-scenes/18/scene = ExtResource("41_tqgfg")
+scenes/18/scene = ExtResource("70_fwv3g")
 scenes/19/scene = ExtResource("42_7dtsa")
 scenes/20/scene = ExtResource("43_sgdgc")
 scenes/21/scene = ExtResource("44_n0sgf")

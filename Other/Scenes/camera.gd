@@ -19,13 +19,14 @@ func handle_camera(delta):
 		if not Input.is_action_pressed("ctrl"):
 			zoom = Vector2(Globals.debug_force_camera_zoom_value, Globals.debug_force_camera_zoom_value)
 			rotation = 0
+			
 			return
 		#position.x = 0
 		#position.y = 0
 	
 	if speed_multiplier == -0.1 : return
 	
-	offset = lerp(offset, target_offset, delta * speed_multiplier)
+	offset = lerp(offset, target_offset + Vector2(Globals.player_direction_x_active, -128), delta * speed_multiplier)
 	if Globals.level_time_seconds > 15 : zoom = lerp(zoom, target_zoom + Globals.camera_add_zoom, delta * speed_multiplier)
 	else : zoom = lerp(zoom, target_zoom, delta * speed_multiplier)
 	rotation_degrees = lerp(rotation_degrees, target_rotation, delta * speed_multiplier * 2)

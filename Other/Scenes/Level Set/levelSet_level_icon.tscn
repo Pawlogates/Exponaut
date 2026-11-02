@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://crpkpw12lktoc"]
 
-[ext_resource type="Script" uid="uid://u5krhs30o3ik" path="res://Scripts/level_icon.gd" id="1_gn7yy"]
+[ext_resource type="Script" uid="uid://u5krhs30o3ik" path="res://Other/Scenes/levelSet_level_icon.gd" id="1_gn7yy"]
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="1_p5ssb"]
 [ext_resource type="Texture2D" uid="uid://cgij2ayo7erbd" path="res://Assets/Graphics/sprites/sprites_userInterface.png" id="2_7sswb"]
 [ext_resource type="AudioStream" uid="uid://br4vgarvwnes0" path="res://Assets/Sounds/sfx/secret.wav" id="4_p5ssb"]
@@ -124,7 +124,7 @@ region = Rect2(192, 512, 64, 64)
 atlas = ExtResource("2_7sswb")
 region = Rect2(0, 928, 64, 64)
 
-[node name="level_icon" type="Button"]
+[node name="level_icon" type="Button" groups=["levelSet_level_icon"]]
 z_index = 5
 offset_left = -32.0
 offset_top = -32.0

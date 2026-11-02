@@ -9,9 +9,11 @@ var d_properties_all : Dictionary
 
 func _ready():
 	await get_tree().create_timer(1, true).timeout
+	if Globals.gameState_justStarted : await get_tree().create_timer(4, true).timeout
 	entity = get_parent()
 	
-	entity.sprite.sprite_frames = load(Globals.l_sprite_entity.pick_random())
+	if Globals.l_sprite_entity : entity.sprite.sprite_frames = load(Globals.l_sprite_entity.pick_random())
+	else : Globals.smo("entity sprite list wasnt ready when it was requested by a randomized entity")
 	
 	var script : GDScript = entity.get_script()
 	
@@ -87,3 +89,6 @@ func _ready():
 				entity.set(property_name, randf_range(2, 24))
 			elif property_name == "text_next_character_cooldown":
 				entity.set(property_name, randf_range(0.01, 2))
+			
+			elif property_name == "entity_editor_preview":
+				entity.set(property_name, false)

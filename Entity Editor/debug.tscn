@@ -1,0 +1,311 @@
+[gd_scene load_steps=21 format=3 uid="uid://6fa5um863ekc"]
+
+[ext_resource type="Script" uid="uid://chbltq2mfgud8" path="res://Scripts/world.gd" id="1_7a0na"]
+[ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_h35e0"]
+[ext_resource type="PackedScene" uid="uid://cdppta5y51e08" path="res://Tilesets/tileset_objects.tscn" id="3_wupxo"]
+[ext_resource type="PackedScene" uid="uid://dfg7r4vdcruea" path="res://Tilesets/tileset_main_precise.tscn" id="4_b31uc"]
+[ext_resource type="PackedScene" uid="uid://oswqe4x5q4gm" path="res://Tilesets/tileset_objects_precise.tscn" id="5_6k4f8"]
+[ext_resource type="Script" uid="uid://cgo2t8cvpa6cp" path="res://Entity Editor/entity_spawn_pos_marker.gd" id="6_5agn5"]
+[ext_resource type="PackedScene" uid="uid://qvxb24kyh4pu" path="res://Other/Scenes/background.tscn" id="6_ky6hs"]
+[ext_resource type="PackedScene" uid="uid://bi5xs4kte6qai" path="res://Other/Scenes/parallax_background_gradient.tscn" id="7_dbdkj"]
+[ext_resource type="PackedScene" uid="uid://cnm366ngimnm3" path="res://Entity Editor/entity_editor_full.tscn" id="7_h35e0"]
+[ext_resource type="PackedScene" uid="uid://bl2wojdbpaurx" path="res://Other/Scenes/music_manager.tscn" id="8_miq6y"]
+[ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="8_wupxo"]
+[ext_resource type="PackedScene" uid="uid://d2xjhu1myvqf5" path="res://Other/Scenes/ambience_manager.tscn" id="9_pknol"]
+[ext_resource type="PackedScene" uid="uid://dogo5oouhpan0" path="res://Entity Editor/entity_editor_player.tscn" id="10_srnaa"]
+[ext_resource type="Material" uid="uid://cibygnkedmq1k" path="res://Other/Materials/tiles_rainbow_slight.tres" id="11_a57tv"]
+[ext_resource type="PackedScene" uid="uid://dux1wg1jiqqc2" path="res://Objects/Decorations/shadow_line_double.tscn" id="14_7a0na"]
+[ext_resource type="PackedScene" uid="uid://2waisg0eocpw" path="res://Entity Editor/entity_editor_camera.tscn" id="16_7a0na"]
+
+[sub_resource type="Animation" id="Animation_aveud"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("whiteBlocks_make_rainbow/Node2D:material:shader_parameter/strength")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_ytae0"]
+resource_name = "fade_in"
+length = 4.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("whiteBlocks_make_rainbow/Node2D:material:shader_parameter/strength")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.25, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 4)
+}
+
+[sub_resource type="Animation" id="Animation_gl8s0"]
+resource_name = "fade_out"
+length = 4.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("whiteBlocks_make_rainbow/Node2D:material:shader_parameter/strength")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.25, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 4)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tyqb8"]
+_data = {
+&"RESET": SubResource("Animation_aveud"),
+&"fade_in": SubResource("Animation_ytae0"),
+&"fade_out": SubResource("Animation_gl8s0")
+}
+
+[node name="World" type="Node2D" groups=["World"]]
+process_mode = 1
+texture_filter = 1
+script = ExtResource("1_7a0na")
+on_start_camera_effect = false
+rl_force_disable = true
+
+[node name="tileset_main" parent="." instance=ExtResource("2_h35e0")]
+layer_0/tile_data = PackedInt32Array(131057, 0, 10, 65521, 0, 10, -15, 0, 10, -65551, 0, 10, -131087, 0, 10, -196623, 0, 10, -262159, 0, 10, -327695, 0, 10, -393231, 0, 10, -458767, 0, 10, -524303, 0, 10, -589839, 0, 10, -655375, 0, 10, 65550, 0, 10, 14, 0, 10, -65522, 0, 10, -131058, 0, 10, -196594, 0, 10, -262130, 0, 10, -327666, 0, 10, -393202, 0, 10, -458738, 0, 10, -524274, 0, 10, -589810, 0, 10, -655346, 0, 10, -720882, 0, 10, -786418, 0, 10, -851954, 0, 10, -720911, 0, 10, -786447, 0, 10, -851983, 0, 10, -851982, 0, 10, -851981, 0, 10, -851980, 0, 10, -851979, 0, 10, -851978, 0, 10, -851977, 0, 10, -851976, 0, 10, -851975, 0, 10, -851974, 0, 10, -851973, 0, 10, -851972, 0, 10, -851971, 0, 10, -851970, 0, 10, -851969, 0, 10, -917504, 0, 10, -917503, 0, 10, -917502, 0, 10, -917501, 0, 10, -917500, 0, 10, -917499, 0, 10, -917498, 0, 10, -917497, 0, 10, -917496, 0, 10, -917495, 0, 10, -917494, 0, 10, -917493, 0, 10, -917492, 0, 10, -917491, 0, 10, -917490, 0, 10, 131086, 0, 10, 131085, 0, 10, 131084, 0, 10, 131083, 0, 10, 131082, 0, 10, 131081, 0, 10, 131080, 0, 10, 131079, 0, 10, 131078, 0, 10, 131077, 0, 10, 131076, 0, 10, 131075, 0, 10, 131074, 0, 10, 131073, 0, 10, 131072, 0, 10, 196607, 0, 10, 196606, 0, 10, 196605, 0, 10, 196604, 0, 10, 196603, 0, 10, 196602, 0, 10, 196601, 0, 10, 196600, 0, 10, 196599, 0, 10, 196598, 0, 10, 196597, 0, 10, 196596, 0, 10, 196595, 0, 10, 196594, 0, 10, 196593, 0, 10)
+
+[node name="tileset_objects" parent="." instance=ExtResource("3_wupxo")]
+position = Vector2(1, 0)
+
+[node name="tileset_main_precise" parent="." instance=ExtResource("4_b31uc")]
+
+[node name="tileset_objects_precise" parent="." instance=ExtResource("5_6k4f8")]
+
+[node name="triggers" type="Node2D" parent="."]
+
+[node name="objects" type="Node2D" parent="."]
+
+[node name="zones" type="Node2D" parent="."]
+
+[node name="background" parent="." instance=ExtResource("6_ky6hs")]
+
+[node name="foreground" parent="." instance=ExtResource("7_dbdkj")]
+unique_name_in_owner = true
+
+[node name="Music Manager" parent="." instance=ExtResource("8_miq6y")]
+
+[node name="Ambience Manager" parent="." instance=ExtResource("9_pknol")]
+
+[node name="Player" parent="." instance=ExtResource("10_srnaa")]
+position = Vector2(-775, -560)
+
+[node name="timer_quicksaves_disabled" type="Timer" parent="."]
+one_shot = true
+
+[node name="whiteBlocks_make_rainbow" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_tyqb8")
+}
+
+[node name="Node2D" type="Node2D" parent="whiteBlocks_make_rainbow"]
+material = ExtResource("11_a57tv")
+
+[node name="Timer" type="Timer" parent="whiteBlocks_make_rainbow"]
+wait_time = 45.0
+
+[node name="entity_spawn_pos_marker" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(64, 64)
+offset_left = -32.0
+offset_top = -189.0
+offset_right = 32.0
+offset_bottom = -125.0
+pivot_offset = Vector2(32, 32)
+color = Color(0.360784, 0, 0, 0.435294)
+script = ExtResource("6_5agn5")
+
+[node name="ColorRect" type="ColorRect" parent="entity_spawn_pos_marker"]
+modulate = Color(1, 0, 0, 0.443137)
+layout_mode = 0
+offset_left = 18.6982
+offset_top = 16.0
+offset_right = 60.6982
+offset_bottom = 21.0
+rotation = 0.832541
+mouse_filter = 2
+
+[node name="ColorRect2" type="ColorRect" parent="entity_spawn_pos_marker"]
+modulate = Color(1, 0, 0, 0.443137)
+layout_mode = 0
+offset_left = 15.3964
+offset_top = 46.839
+offset_right = 57.3964
+offset_bottom = 51.839
+rotation = -0.824579
+mouse_filter = 2
+
+[node name="entity_editor_full" parent="." instance=ExtResource("7_h35e0")]
+offset_left = -960.0
+offset_top = -896.0
+offset_right = -960.0
+offset_bottom = -896.0
+
+[node name="hint_arrow_long" type="Node2D" parent="." groups=["deco_arrow_long", "delete_on_hide"]]
+z_index = -2001
+position = Vector2(685, -400)
+rotation = -1.62321
+
+[node name="ColorRect" type="ColorRect" parent="hint_arrow_long"]
+z_index = 1000
+offset_left = -52.7473
+offset_top = -400.0
+offset_right = 443.253
+offset_bottom = -384.0
+rotation = 0.780024
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="hint_arrow_long"]
+z_index = 1000
+offset_left = 186.253
+offset_top = -79.0
+offset_right = 294.253
+offset_bottom = -63.0
+rotation = 0.216744
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="hint_arrow_long"]
+z_index = 1000
+offset_left = 275.253
+offset_top = -156.0
+offset_right = 383.253
+offset_bottom = -140.0
+rotation = 1.34781
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="shadow" parent="hint_arrow_long" instance=ExtResource("14_7a0na")]
+modulate = Color(1, 1, 1, 0.409)
+z_index = 999
+offset_left = -91.6021
+offset_top = -435.621
+offset_right = -91.6021
+offset_bottom = -435.621
+rotation = 0.762501
+scale = Vector2(3.19503, 1.76241)
+
+[node name="hint_arrow_long2" type="Node2D" parent="." groups=["deco_arrow_long", "delete_on_hide"]]
+position = Vector2(-752, -87)
+rotation = 1.31598
+scale = Vector2(0.5, 0.5)
+
+[node name="ColorRect" type="ColorRect" parent="hint_arrow_long2"]
+z_index = 1000
+offset_left = -52.7473
+offset_top = -400.0
+offset_right = 443.253
+offset_bottom = -384.0
+rotation = 0.780024
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="hint_arrow_long2"]
+z_index = 1000
+offset_left = 186.253
+offset_top = -79.0
+offset_right = 294.253
+offset_bottom = -63.0
+rotation = 0.216744
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="hint_arrow_long2"]
+z_index = 1000
+offset_left = 275.253
+offset_top = -156.0
+offset_right = 383.253
+offset_bottom = -140.0
+rotation = 1.34781
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="shadow" parent="hint_arrow_long2" instance=ExtResource("14_7a0na")]
+modulate = Color(1, 1, 1, 0.409)
+z_index = 999
+offset_left = -91.6021
+offset_top = -435.621
+offset_right = -91.6021
+offset_bottom = -435.621
+rotation = 0.762501
+scale = Vector2(3.19503, 1.76241)
+
+[node name="hint_arrow_long3" type="Node2D" parent="." groups=["deco_arrow_long", "delete_on_hide"]]
+position = Vector2(-564, -11)
+rotation = 1.05418
+scale = Vector2(0.33, 0.33)
+
+[node name="ColorRect" type="ColorRect" parent="hint_arrow_long3"]
+z_index = 1000
+offset_left = -52.7473
+offset_top = -400.0
+offset_right = 443.253
+offset_bottom = -384.0
+rotation = 0.780024
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="hint_arrow_long3"]
+z_index = 1000
+offset_left = 186.253
+offset_top = -79.0
+offset_right = 294.253
+offset_bottom = -63.0
+rotation = 0.216744
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="hint_arrow_long3"]
+z_index = 1000
+offset_left = 275.253
+offset_top = -156.0
+offset_right = 383.253
+offset_bottom = -140.0
+rotation = 1.34781
+color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[node name="shadow" parent="hint_arrow_long3" instance=ExtResource("14_7a0na")]
+modulate = Color(1, 1, 1, 0.409)
+z_index = 999
+offset_left = -91.6021
+offset_top = -435.621
+offset_right = -91.6021
+offset_bottom = -435.621
+rotation = 0.762501
+scale = Vector2(3.19503, 1.76241)
+
+[node name="deco_gears" type="Node2D" parent="." groups=["delete_on_hide"]]
+
+[node name="decoration_gear" parent="deco_gears" instance=ExtResource("8_wupxo")]
+z_index = -10
+position = Vector2(-848, 208)
+
+[node name="decoration_gear2" parent="deco_gears" instance=ExtResource("8_wupxo")]
+z_index = 5
+position = Vector2(480, 320)
+
+[node name="decoration_gear3" parent="deco_gears" instance=ExtResource("8_wupxo")]
+z_index = -10
+position = Vector2(640, 240)
+
+[node name="decoration_gear4" parent="deco_gears" instance=ExtResource("8_wupxo")]
+z_index = 5
+position = Vector2(1056, -608)
+
+[node name="decoration_gear5" parent="deco_gears" instance=ExtResource("8_wupxo")]
+z_index = -10
+position = Vector2(-608, -928)
+
+[node name="decoration_gear6" parent="deco_gears" instance=ExtResource("8_wupxo")]
+z_index = -10
+position = Vector2(992, -240)
+
+[node name="camera" parent="." groups=["entity_editor_camera"] instance=ExtResource("16_7a0na")]
+
+[connection signal="timeout" from="timer_quicksaves_disabled" to="." method="_on_quickload_limiter_timeout"]
+[connection signal="gui_input" from="entity_spawn_pos_marker" to="entity_spawn_pos_marker" method="_on_gui_input"]

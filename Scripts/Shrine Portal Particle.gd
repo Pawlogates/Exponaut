@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var sprite: AnimatedSprite2D = $sprite
+
 
 const SPEED = 800.0
 const JUMP_VELOCITY = -400.0
@@ -14,14 +16,26 @@ var buildSpeed = 1
 
 var portal_target_pos = Vector2(0, 0)
 
+var cooldown_death : float = 10.0
+
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 
 func _ready():
 	scale = Vector2(3, 3)
-	$AnimatedSprite2D.speed_scale = randf_range(0.1, 2)
-	await get_tree().create_timer(10, false).timeout
+	
+	if len(Globals.l_color_all) >= int(cooldown_death * 4):
+		var rolled_color : Color = Globals.l_color_all[int(cooldown_death * 4)]
+		modulate = modulate.blend(rolled_color * 0.66)
+		modulate *= randf_range(0.9, 1.1)
+		modulate.a = 1
+		
+		if Globals.get_random_bool(10) : sprite.material.set_shader_parameter("hue_value", randf_range(0, 1))
+		else : sprite.material = null
+	
+	sprite.speed_scale = randf_range(0.1, 2)
+	await get_tree().create_timer(cooldown_death, false).timeout
 	swarming = false
 
 

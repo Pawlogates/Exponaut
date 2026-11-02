@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="1_sd4uq"]
 [ext_resource type="Texture2D" uid="uid://cgij2ayo7erbd" path="res://Assets/Graphics/sprites/sprites_userInterface.png" id="2_j8vbx"]
-[ext_resource type="Script" uid="uid://x8n15ou3pdrt" path="res://Scripts/levelSet_display_level_info.gd" id="2_rumxb"]
+[ext_resource type="Script" uid="uid://x8n15ou3pdrt" path="res://Other/Scenes/Level Set/levelSet_display_level_info.gd" id="2_rumxb"]
 [ext_resource type="Texture2D" uid="uid://clag2hx0qe4c5" path="res://s1.png" id="2_wfxt5"]
 [ext_resource type="PackedScene" uid="uid://4olk0q7d1acn" path="res://Objects/Decorations/line.tscn" id="5_rumxb"]
 [ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="6_8ag1f"]

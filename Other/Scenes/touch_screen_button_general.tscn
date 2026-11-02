@@ -1,13 +1,24 @@
-[gd_scene load_steps=3 format=3 uid="uid://blbk2lbmdmhcp"]
+[gd_scene load_steps=4 format=3 uid="uid://blbk2lbmdmhcp"]
 
+[ext_resource type="Texture2D" uid="uid://c21c21qparkv8" path="res://Assets/Graphics/icons/default.png" id="1_g0ki2"]
 [ext_resource type="Script" uid="uid://drn21o3l7ombh" path="res://Scripts/touch_screen_button_general.gd" id="1_jwklh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ahu1"]
 size = Vector2(64, 64)
 
 [node name="touch_screen_button_general" type="TouchScreenButton" groups=["mobile_touch_screen_button_general"]]
+texture_normal = ExtResource("1_g0ki2")
 shape = SubResource("RectangleShape2D_8ahu1")
 script = ExtResource("1_jwklh")
 
+[node name="Button" type="Button" parent="."]
+z_index = 10
+offset_right = 128.0
+offset_bottom = 128.0
+flat = true
+
 [connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="released" from="." to="." method="_on_released"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

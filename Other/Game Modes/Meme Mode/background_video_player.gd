@@ -1,8 +1,8 @@
 extends VideoStreamPlayer
 
-@onready var settings = $/root/World/meme_mode_controller/Settings
+@onready var settings = get_tree().get_first_node_in_group("meme_mode_settings")
 
-var video_filepath = "res://background videos/1.ogv"
+var video_filepath = "res://Other/Game Modes/Meme Mode/videos/1.ogv"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,7 +22,7 @@ func randomize_video():
 	var rolled_video = randi_range(1, video_total)
 	while video_total > 0:
 		if rolled_video == video_total:
-			var folder_path = "res://Meme Mode/videos/background videos/" + str(video_total)
+			var folder_path = "res://Other/Game Modes/Meme Mode/videos/background videos/" + str(video_total)
 			var file_type : String
 			if ResourceLoader.exists(folder_path + ".ogv"):
 				file_type = ".ogv"

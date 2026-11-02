@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcvmcsseimor7"
+path="res://.godot/imported/5.mp3-7dfb70c2f747bfd9202c252238530bc9.mp3str"
+
+[deps]
+
+source_file="res://Other/Game Modes/Meme Mode/audio/5.mp3"
+dest_files=["res://.godot/imported/5.mp3-7dfb70c2f747bfd9202c252238530bc9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

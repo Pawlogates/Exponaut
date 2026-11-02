@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://0ktwlorf21cr"
+path="res://.godot/imported/4.mp3-f35fe3bf534efbc5eda1586b8fcb7fa2.mp3str"
+
+[deps]
+
+source_file="res://Other/Game Modes/Meme Mode/audio/4.mp3"
+dest_files=["res://.godot/imported/4.mp3-f35fe3bf534efbc5eda1586b8fcb7fa2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

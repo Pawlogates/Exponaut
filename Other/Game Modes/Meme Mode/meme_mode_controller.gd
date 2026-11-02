@@ -1,15 +1,26 @@
 extends Node2D
 
-@export var spawnAroundThisNode_name = "Player"
+@export var spawnAroundThisNode_name = "example_playerScene"
 var spawn_around_this_node : Node
 
-@onready var settings = $Settings
+@onready var settings : Node
 #@onready var settings = $/root/example_rootScene/arabfunny_controller/Settings
 
 var show_spawners = false #debug
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Globals.gameState_memeMode = true
+	Globals.gameState_level = false
+	Globals.gameState_levelSet_screen = false
+	Globals.gameState_start_screen = false
+	Globals.gameState_tetronaut = false
+	Globals.gameState_entityEditor = false
+	
+	Globals.gameState_changed.emit()
+	
+	settings = get_tree().get_first_node_in_group("meme_mode_settings")
+	
 	spawn_around_this_node = get_parent().get_node(spawnAroundThisNode_name)
 	
 	$meme_mode_timer.wait_time = randf_range(0.25, 4)
@@ -52,6 +63,22 @@ func _ready() -> void:
 	
 	$image_pulse.wait_time = randf_range(1, 30)
 	$image_pulse.start()
+	
+	await Globals.await_timer(0.5)
+	
+	Overlay.animation("black_fade_out", 1.0, false, false, 0, false, "res://Other/Scenes/transition_gears.tscn", 2.0, Vector2(-2, 0))
+	
+	await get_tree().create_timer(0.5, true).timeout
+	
+	if is_instance_valid(Overlay):
+		Globals.set_mouse_mode(true)
+		if is_instance_valid(Overlay.HUD) : Overlay.HUD.visible = false
+	
+	await get_tree().create_timer(8, true).timeout
+	
+	if is_instance_valid(Overlay):
+		Globals.set_mouse_mode(true)
+		if is_instance_valid(Overlay.HUD) : Overlay.HUD.visible = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -139,7 +166,7 @@ func _on_image_static_timeout() -> void:
 	var rolled_img = randi_range(1, img_total)
 	while img_total > 0:
 		if rolled_img == img_total:
-			var file_path = "res://Meme Mode/pictures/common/" + str(img_total)
+			var file_path = "res://Other/Game Modes/Meme Mode/pictures/common/" + str(img_total)
 			var file_type : String
 			if ResourceLoader.exists(file_path + ".png"):
 				file_type = ".png"
@@ -165,9 +192,9 @@ func _on_rotating_effect_3d_timeout() -> void:
 	
 	var scene_rotating_effect_3d = preload("res://Other/Game Modes/Meme Mode/rotating_effect_3d.tscn")
 	var rotating_effect_3d = scene_rotating_effect_3d.instantiate()
-	$"../SubViewportContainer".position = spawn_around_this_node.position
-	$"../SubViewportContainer".material = preload("res://Other/Game Modes/Meme Mode/remove_black.tres")
-	$"../SubViewportContainer/SubViewport".add_child(rotating_effect_3d)
+	get_tree().get_first_node_in_group("meme_mode_rotating_effect_3d_container_SVC").position = spawn_around_this_node.position
+	get_tree().get_first_node_in_group("meme_mode_rotating_effect_3d_container_SVC").material = preload("res://Other/Game Modes/Meme Mode/remove_black.tres")
+	get_tree().get_first_node_in_group("meme_mode_rotating_effect_3d_container_SV").add_child(rotating_effect_3d)
 
 
 func _on_image_falling_down_timeout() -> void:

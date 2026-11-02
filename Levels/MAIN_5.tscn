@@ -43,7 +43,7 @@ light_mask = 512
 scale = Vector2(0.25, 0.25)
 
 [node name="tileset_objects" parent="." index="3" instance=ExtResource("3_c676o")]
-layer_0/tile_data = PackedInt32Array(-327658, 0, 589824, -131060, 1, 131072, -131063, 1, 65536, -655363, 1, 262144)
+layer_0/tile_data = PackedInt32Array(-327658, 3, 131072, -131060, 1, 131072, -131063, 1, 65536, -655363, 1, 262144)
 
 [node name="tileset_objects_precise" parent="." index="4" instance=ExtResource("4_hwcsn")]
 
@@ -383,3 +383,5 @@ scale = Vector2(1, 6)
 camera_add_offset = Vector2(0, 0)
 camera_zoom = true
 camera_add_zoom = Vector2(0, 0)
+
+[connection signal="area_entered" from="tileset_objects/LevelExit" to="tileset_objects/LevelExit" method="_on_area_entered"]

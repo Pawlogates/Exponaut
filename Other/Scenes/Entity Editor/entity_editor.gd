@@ -5,6 +5,9 @@ extends Control
 
 
 func _ready():
+	queue_free() # needs to be fixed properly
+	return
+	
 	Globals.weapon_blocked = true
 	
 	if Globals.weapon["apply_default"] or Globals.gameState_debug: # Apply default values if the entity has never been edited.
@@ -25,7 +28,7 @@ func _ready():
 		# Property of float or int value.
 		if Globals.get("l_" + property_name + "_button_info")["behavior_available_options"] == ["none"]:
 			
-			var behavior_button = load(Globals.scene_entity_editor_behavior_button_int_float).instantiate()
+			var behavior_button = load("res://Other/Scenes/Entity Editor/menu_entity_editor_behavior_button_int_float.tscn").instantiate()
 			
 			behavior_button.type = "int_float"
 			behavior_button.set("behavior_info", Globals.get("l_" + property_name + "_button_info"))
@@ -36,7 +39,7 @@ func _ready():
 		
 		# Property of bool value (technically an Array containing "true" and "false").
 		elif Globals.get("l_" + property_name + "_button_info")["behavior_available_options"] == [true, false]:
-			var behavior_button = load(Globals.scene_entity_editor_behavior_button_bool).instantiate()
+			var behavior_button = load("res://Other/Scenes/Entity Editor/menu_entity_editor_behavior_button_bool.tscn").instantiate()
 			
 			behavior_button.type = "bool"
 			behavior_button.set("behavior_info", Globals.get("l_" + property_name + "_button_info"))
@@ -49,7 +52,7 @@ func _ready():
 		else:
 			if "range" in property_name:
 				# Following code is exactly the same (excluding the type assignment) as the one under the assumption that the property is of numerical type ("int_float").
-				var behavior_button = load(Globals.scene_entity_editor_behavior_button_int_float).instantiate()
+				var behavior_button = load("res://Entity Editor/entity_editor_button_int_float.tscn").instantiate()
 				
 				behavior_button.type = "Array_Vector2_range"
 				behavior_button.set("behavior_info", Globals.get("l_" + property_name + "_button_info"))
@@ -59,7 +62,7 @@ func _ready():
 				container_behavior_buttons.add_child(behavior_button)
 			
 			else:
-				var behavior_button = load(Globals.scene_entity_editor_behavior_button_Array).instantiate()
+				var behavior_button = load("res://Entity Editor/entity_editor_button_Array.tscn").instantiate()
 				
 				behavior_button.type = "Array"
 				behavior_button.set("behavior_info", Globals.get("l_" + property_name + "_button_info"))

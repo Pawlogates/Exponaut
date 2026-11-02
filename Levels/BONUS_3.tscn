@@ -59,8 +59,3 @@ anim_hide_cooldown = 16.0
 [node name="zone_kill" parent="." index="17" instance=ExtResource("9_m37kq")]
 position = Vector2(784, 5600)
 scale = Vector2(96, 16)
-
-[connection signal="area_entered" from="tileset_objects/LevelExit" to="tileset_objects/LevelExit" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@69318" to="tileset_objects/@Area2D@69318" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@69319" to="tileset_objects/@Area2D@69319" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@69320" to="tileset_objects/@Area2D@69320" method="_on_area_entered"]

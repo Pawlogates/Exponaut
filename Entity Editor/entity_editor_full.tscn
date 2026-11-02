@@ -1,0 +1,292 @@
+[gd_scene load_steps=6 format=3 uid="uid://cnm366ngimnm3"]
+
+[ext_resource type="Script" uid="uid://bls4cml41vnth" path="res://Entity Editor/entity_editor_full.gd" id="1_leg0a"]
+[ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="2_dkowj"]
+[ext_resource type="PackedScene" uid="uid://dux1wg1jiqqc2" path="res://Objects/Decorations/shadow_line_double.tscn" id="3_b2n1j"]
+[ext_resource type="PackedScene" uid="uid://dgb361xj37pqy" path="res://Other/Scenes/sfx_manager.tscn" id="3_q3g6h"]
+[ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="4_hp0bv"]
+
+[node name="entity_editor_full" type="Control" groups=["entity_editor"]]
+z_index = 500
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_leg0a")
+
+[node name="container_property_buttons" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 1888.0
+offset_bottom = 1056.0
+columns = 10
+
+[node name="toggle_properties_visible" type="Button" parent="."]
+z_index = 501
+layout_mode = 0
+offset_left = 112.0
+offset_top = 992.0
+offset_right = 532.0
+offset_bottom = 1068.0
+theme = ExtResource("2_dkowj")
+text = "Click here to toggle visibility of the properties
+(or just press Q)."
+
+[node name="shadow" parent="toggle_properties_visible" instance=ExtResource("3_b2n1j")]
+offset_left = -24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 24.0
+scale = Vector2(3.12362, 1.58399)
+
+[node name="cooldown_fade" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+
+[node name="sfx_manager" parent="." instance=ExtResource("3_q3g6h")]
+
+[node name="Label" type="Label" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 512.0
+offset_right = 1408.0
+offset_bottom = 34.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 20
+text = "Click on any rectangle in order to affect the entity behavior."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="display_controls" type="ColorRect" parent="."]
+z_index = 500
+layout_mode = 0
+offset_left = 1568.0
+offset_top = 944.0
+offset_right = 1936.0
+offset_bottom = 1472.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="display_controls"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 160.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 20
+text = "Controls:
+Q - Show / hide the editor
+Z / SPACE - Zoom camera in / out
+ESC - Open menu | Ctrl + R - Restart
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="display_controls"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 357.0
+offset_bottom = 373.417
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 16
+text = "P - Pause / unpause
+E - Spawn a premade entity
+R - Spawn a fully randomized entity
+D - Delete all entities on screen
+H - Hide all buttons on screen
+L - Limit on screen entities to one at a time
+
+Adjust entity spawn rate by pressing - / +
+BACKSPACE - Reset all entity behavior
+back to the base state
+
+S - Save entity behavior to file"
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="display_controls"]
+z_index = 10
+texture_filter = 1
+layout_mode = 0
+offset_left = -48.0
+offset_top = 520.0
+offset_right = 416.0
+offset_bottom = 563.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 12
+text = "Saved entity behavior path:
+C:\\Users\\[USERNAME]\\AppData\\Roaming\\Godot\\app_userdata\\Exponaut"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="display_controls2" type="ColorRect" parent="display_controls"]
+z_index = -1
+layout_mode = 0
+offset_left = -48.0
+offset_top = 416.0
+offset_right = 416.0
+offset_bottom = 568.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="display_controls3" type="ColorRect" parent="display_controls"]
+z_index = -1
+layout_mode = 0
+offset_left = -48.0
+offset_top = 416.0
+offset_right = 145.0
+offset_bottom = 528.0
+rotation = -1.27737
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="decoration_gear" parent="display_controls/display_controls3" instance=ExtResource("4_hp0bv")]
+position = Vector2(34.9708, 5.10349)
+scale = Vector2(0.5, 0.5)
+
+[node name="decoration_gear2" parent="display_controls/display_controls3" instance=ExtResource("4_hp0bv")]
+position = Vector2(499.574, 277.362)
+scale = Vector2(0.25, 0.25)
+
+[node name="display_controls4" type="ColorRect" parent="display_controls"]
+z_index = -1
+layout_mode = 0
+offset_left = 329.0
+offset_top = 129.0
+offset_right = 522.0
+offset_bottom = 241.0
+rotation = 1.27758
+scale = Vector2(1.555, 1)
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label2" type="Label" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.376)
+texture_filter = 1
+layout_mode = 0
+offset_left = 624.0
+offset_top = 200.0
+offset_right = 1296.0
+offset_bottom = 257.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 16
+text = "You can drag the spawn position marker around, as well as the player
+character, by clicking and holding the left mouse button!"
+horizontal_alignment = 1
+
+[node name="btn_cooldown_spawn_entity_increase" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 976.0
+offset_top = 72.0
+offset_right = 1024.0
+offset_bottom = 120.0
+theme = ExtResource("2_dkowj")
+text = "+"
+
+[node name="btn_cooldown_spawn_entity_decrease" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 896.0
+offset_top = 72.0
+offset_right = 944.0
+offset_bottom = 120.0
+theme = ExtResource("2_dkowj")
+text = "-"
+
+[node name="btn_delete_entities_all" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 80.0
+offset_top = 56.0
+offset_right = 452.0
+offset_bottom = 91.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 16
+text = "Click to delete every entity currently on screen."
+
+[node name="Label3" type="Label" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 624.0
+offset_top = 40.0
+offset_right = 1296.0
+offset_bottom = 87.667
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 16
+text = "Change the entity respawn rate."
+horizontal_alignment = 1
+
+[node name="btn_spawn_randomized_entity" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1424.0
+offset_top = 104.0
+offset_right = 1796.0
+offset_bottom = 152.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 16
+text = "Click to spawn a fully randomized entity."
+
+[node name="btn_toggle_limit_entity_count" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 704.0
+offset_top = 136.0
+offset_right = 1216.0
+offset_bottom = 184.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 12
+text = "Click to limit the present entity count to ONE at a time
+(or to disable the limit)."
+
+[node name="btn_reset_entity_properties" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 128.0
+offset_top = 104.0
+offset_right = 400.0
+offset_bottom = 132.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 12
+text = "Click to reset all entity behavior."
+
+[node name="btn_spawn_premade_entity" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1360.0
+offset_top = 56.0
+offset_right = 1839.0
+offset_bottom = 103.0
+theme = ExtResource("2_dkowj")
+theme_override_font_sizes/font_size = 24
+text = "Click to spawn a premade entity."
+
+[node name="cooldown_spawn_entity" type="Timer" parent="."]
+wait_time = 2.5
+autostart = true
+
+[node name="cooldown_check_entity_count" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[node name="steal_focus" type="Button" parent="."]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="pressed" from="toggle_properties_visible" to="." method="_on_toggle_properties_visible_pressed"]
+[connection signal="timeout" from="cooldown_fade" to="." method="_on_cooldown_fade_timeout"]
+[connection signal="pressed" from="btn_cooldown_spawn_entity_increase" to="." method="_on_btn_cooldown_spawn_entity_increase_pressed"]
+[connection signal="pressed" from="btn_cooldown_spawn_entity_decrease" to="." method="_on_btn_cooldown_spawn_entity_decrease_pressed"]
+[connection signal="pressed" from="btn_delete_entities_all" to="." method="_on_btn_delete_entities_all_pressed"]
+[connection signal="pressed" from="btn_spawn_randomized_entity" to="." method="_on_btn_spawn_randomized_entity_pressed"]
+[connection signal="pressed" from="btn_toggle_limit_entity_count" to="." method="_on_btn_toggle_limit_entity_count_pressed"]
+[connection signal="pressed" from="btn_reset_entity_properties" to="." method="_on_btn_reset_entity_properties_pressed"]
+[connection signal="pressed" from="btn_spawn_premade_entity" to="." method="_on_btn_spawn_premade_entity_pressed"]
+[connection signal="timeout" from="cooldown_spawn_entity" to="." method="_on_cooldown_spawn_entity_timeout"]
+[connection signal="timeout" from="cooldown_check_entity_count" to="." method="_on_cooldown_check_entity_count_timeout"]

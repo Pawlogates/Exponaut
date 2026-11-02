@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://dy7m5jtiofcmf"]
+
+[ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="1_5w5jm"]
+[ext_resource type="Script" uid="uid://bmpcj3wgn5w0g" path="res://Other/Editor Tools/Text Manager/character_tool.gd" id="1_45hfr"]
+[ext_resource type="PackedScene" uid="uid://b2a845i4npe34" path="res://Other/Scenes/animation_general.tscn" id="2_sjkrq"]
+[ext_resource type="AudioStream" uid="uid://vm1ccgk5h0ag" path="res://Assets/Sounds/sfx/count.wav" id="4_4ti24"]
+[ext_resource type="PackedScene" uid="uid://bgcgpxrksdo80" path="res://Other/Scenes/animation_gear.tscn" id="4_5w5jm"]
+
+[node name="text_manager_character" type="Control"]
+z_index = 5
+custom_minimum_size = Vector2(10, 40)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 16.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("1_45hfr")
+bg_simple = true
+
+[node name="character" type="RichTextLabel" parent="."]
+light_mask = 2
+visibility_layer = 2
+clip_contents = false
+custom_minimum_size = Vector2(16, 40)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme = ExtResource("1_5w5jm")
+text = "t"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="animation_general" parent="character" instance=ExtResource("2_sjkrq")]
+
+[node name="animation_gear" parent="character" instance=ExtResource("4_5w5jm")]
+
+[node name="bg" type="ColorRect" parent="character"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -10.0
+offset_right = -2.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_4ti24")
+volume_db = -9.74844
+pitch_scale = 0.867584
+
+[node name="cooldown_sfx" type="Timer" parent="."]
+wait_time = 0.167968
+one_shot = true
+
+[connection signal="timeout" from="cooldown_sfx" to="." method="_on_cooldown_sfx_timeout"]

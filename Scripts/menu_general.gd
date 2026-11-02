@@ -318,11 +318,19 @@ func _on_btn_quit_to_main_menu_pressed(block_buttons_time : float = 1.0) -> void
 func _on_btn_quit_game_pressed(block_buttons_time : float = 10.0) -> void:
 	if handle_button_pressed_general(block_buttons_time) : return
 	
+	if Globals.gameState_memeMode:
+		Globals.change_main_scene(Globals.scene_start_screen)
+		return
+	
 	Overlay.animation("black_fade_in", 0.5, false, true)
 	get_tree().quit()
 
 func _on_btn_start_new_game_pressed(block_buttons_time : float = 999.0) -> void:
 	if handle_button_pressed_general(block_buttons_time) : return
+	
+	if Globals.gameState_memeMode:
+		Globals.change_main_scene(Globals.scene_start_screen)
+		return
 	
 	SaveData.wipe_slot(SaveData.slot_current)
 	SaveData.player_name = "none"
@@ -334,13 +342,14 @@ func _on_btn_start_new_game_pressed(block_buttons_time : float = 999.0) -> void:
 	var game_started : bool = false
 	while not game_started:
 		print("checking player name")
-		await get_tree().create_timer(0.5, true).timeout
-		
+		if Globals.gameState_debug : await get_tree().create_timer(0.25, true).timeout
+		else : await get_tree().create_timer(0.5, true).timeout
+		print(SaveData.player_name)
 		if SaveData.player_name != "none":
 			game_started = true
 			
 			await get_tree().create_timer(0.25, true).timeout
-			
+			print(Globals.scene_start_area)
 			if Globals.gameState_portalord : Globals.change_main_scene(Globals.scene_start_area)
 			elif Globals.gameState_roguelord : Globals.change_main_scene(Globals.scene_starship_nexus)
 			elif Globals.gameState_leaderlord : Globals.change_main_scene(Globals.scene_first_level)
@@ -487,3 +496,25 @@ func _on_btn_next_level_pressed() -> void:
 func _on_btn_retry_pressed() -> void:
 	if is_instance_valid(Globals.World):
 		Globals.restart_level()
+
+
+func _on_btn_extras_pressed() -> void:
+	Globals.spawn_menu(Globals.scene_menu_extras, [])
+	Globals.gameState_roguelord = false
+	Globals.gameState_tetronaut = false
+	delete_menu()
+
+func _on_btn_tetronaut_pressed() -> void:
+	Globals.change_main_scene(load("res://Tetronaut/tetronaut.tscn"))
+
+func _on_btn_randomized_entity_showcase_pressed() -> void:
+	Globals.change_main_scene(load("res://Levels/entity_showcase_single.tscn"))
+
+func _on_btn_entity_editor_pressed() -> void:
+	Globals.change_main_scene(load("res://Entity Editor/debug.tscn"))
+
+func _on_btn_level_editor_tutorial_pressed() -> void:
+	Globals.change_main_scene(load("res://Other/Editor Tools/Tutorial/tutorial_start_screen.tscn"))
+
+func _on_btn_meme_mode_pressed() -> void:
+	Globals.change_main_scene(load("res://Other/Game Modes/Meme Mode/example_root_scene.tscn"))

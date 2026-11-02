@@ -1,0 +1,340 @@
+[gd_scene load_steps=118 format=3 uid="uid://dlcrhoknwsjss"]
+
+[ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_1ux3a"]
+[ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_364o4"]
+[ext_resource type="PackedScene" uid="uid://cdppta5y51e08" path="res://Tilesets/tileset_objects.tscn" id="3_2unr4"]
+[ext_resource type="PackedScene" uid="uid://dfg7r4vdcruea" path="res://Tilesets/tileset_main_precise.tscn" id="4_fgwsx"]
+[ext_resource type="PackedScene" uid="uid://oswqe4x5q4gm" path="res://Tilesets/tileset_objects_precise.tscn" id="5_ejmer"]
+[ext_resource type="PackedScene" uid="uid://gfyn23vnn7dt" path="res://Objects/Spikes/spikes_UP.tscn" id="6_ckwuo"]
+[ext_resource type="PackedScene" uid="uid://b0r04vu27ihky" path="res://Blocks/special_block_buttonSpikes_UP.tscn" id="7_mniv4"]
+[ext_resource type="PackedScene" uid="uid://cytasj1drtxdw" path="res://Blocks/special_block_buttonSpikes_L.tscn" id="8_xifk3"]
+[ext_resource type="PackedScene" uid="uid://b0hqcbo1da3sc" path="res://Blocks/special_block_buttonSpikes_R.tscn" id="9_u6f3c"]
+[ext_resource type="PackedScene" uid="uid://uy1qact2xjfv" path="res://Blocks/move_block_h.tscn" id="10_jyab2"]
+[ext_resource type="PackedScene" uid="uid://bc4lqr8ajy0k8" path="res://Objects/Decorations/deco_waterfall_bg.tscn" id="11_aub3r"]
+[ext_resource type="PackedScene" uid="uid://va38cadkefjo" path="res://Blocks/move_block_v.tscn" id="12_i8ajy"]
+[ext_resource type="PackedScene" uid="uid://dwsils121eero" path="res://Objects/Decorations/toxicWater_top.tscn" id="13_ca8w7"]
+[ext_resource type="PackedScene" uid="uid://n0ybyxp34qxe" path="res://Objects/Decorations/deco_chain_H.tscn" id="14_yg3jh"]
+[ext_resource type="PackedScene" uid="uid://bpnieumlyk7ix" path="res://Objects/Decorations/deco_chain_V.tscn" id="15_ht3br"]
+[ext_resource type="PackedScene" uid="uid://bn7os2imtdij8" path="res://Objects/Decorations/deco_tile_chain_V.tscn" id="16_pvn8o"]
+[ext_resource type="PackedScene" uid="uid://djxwn6oxqjm8o" path="res://Objects/Decorations/deco_chainLong_H_bg.tscn" id="17_5xcy0"]
+[ext_resource type="PackedScene" uid="uid://cicdmjrqn10qb" path="res://Objects/Decorations/deco_chainLong_V_bg.tscn" id="18_mty11"]
+[ext_resource type="PackedScene" uid="uid://c5otdvm7o5jdy" path="res://Objects/Decorations/deco_tile_chain_H.tscn" id="19_kgrbl"]
+[ext_resource type="PackedScene" uid="uid://cwylhbfoqohrq" path="res://Objects/one_way_up.tscn" id="20_7skde"]
+[ext_resource type="PackedScene" uid="uid://do4845rlxd1y4" path="res://Blocks/move_block_v_pause.tscn" id="21_1tcnc"]
+[ext_resource type="PackedScene" uid="uid://bdjd80p8f5n7h" path="res://Blocks/move_block_h_pause.tscn" id="22_jsn24"]
+[ext_resource type="PackedScene" uid="uid://c6a6e6sqb52cr" path="res://Blocks/move_block_v2.tscn" id="23_7vkmw"]
+[ext_resource type="PackedScene" uid="uid://cfv0k77wv0jto" path="res://Blocks/move_block_h2.tscn" id="24_7c8mr"]
+[ext_resource type="PackedScene" uid="uid://fsjwmefaqk18" path="res://Blocks/resetButton_blue.tscn" id="25_55hgk"]
+[ext_resource type="PackedScene" uid="uid://dc4sqs8vg7pni" path="res://Blocks/resetButton_green.tscn" id="26_bfgjb"]
+[ext_resource type="PackedScene" uid="uid://bh7qc60j36us4" path="res://Blocks/resetButton_red.tscn" id="27_mfgxl"]
+[ext_resource type="PackedScene" uid="uid://cyr5jm2emqxqe" path="res://Objects/Spikes/spikes_AROUND.tscn" id="28_ui07b"]
+[ext_resource type="PackedScene" uid="uid://nyr7qjtu4enc" path="res://Objects/Decorations/water_top.tscn" id="29_4rtm6"]
+[ext_resource type="PackedScene" uid="uid://cfyac88tfnna7" path="res://Objects/Decorations/deco_clipped_black_circle_2_RIGHT.tscn" id="30_0f1xx"]
+[ext_resource type="PackedScene" uid="uid://ctkto3f1mjxpo" path="res://Objects/Decorations/deco_waterfall.tscn" id="31_832io"]
+[ext_resource type="PackedScene" uid="uid://bkt7biape2erx" path="res://Objects/Decorations/deco_black_circle.tscn" id="32_u2m6x"]
+[ext_resource type="PackedScene" uid="uid://cq5setetvq764" path="res://Objects/one_way_left.tscn" id="33_arv14"]
+[ext_resource type="PackedScene" uid="uid://d0l8ftjh4vi4l" path="res://Objects/one_way_right.tscn" id="34_x8xox"]
+[ext_resource type="PackedScene" uid="uid://do8d15pixb6ma" path="res://Objects/one_way_down.tscn" id="35_e8nnf"]
+[ext_resource type="PackedScene" uid="uid://1vv072mxshuv" path="res://Blocks/special_block_toggleBlock_active.tscn" id="36_ipn5i"]
+[ext_resource type="PackedScene" uid="uid://rbwrv3rfagoa" path="res://Blocks/special_block_toggleBlock_inactive.tscn" id="37_ttfkl"]
+[ext_resource type="PackedScene" uid="uid://dokdy1bmohvt8" path="res://Blocks/conveyorBelt_L_start.tscn" id="38_ox7t1"]
+[ext_resource type="PackedScene" uid="uid://d4gmvberj3p4w" path="res://Objects/checkpoint.tscn" id="39_wiee0"]
+[ext_resource type="PackedScene" uid="uid://dy5qma6ff8yd" path="res://Blocks/conveyorBelt_L_middle.tscn" id="40_qixgj"]
+[ext_resource type="PackedScene" uid="uid://p6n1l7q1hpaw" path="res://Blocks/conveyorBelt_L_end.tscn" id="41_0wqyw"]
+[ext_resource type="PackedScene" uid="uid://ce1g16bi5tcc8" path="res://Blocks/conveyorBelt_R_start.tscn" id="42_qc4c1"]
+[ext_resource type="PackedScene" uid="uid://bvtkevwm7c30c" path="res://Blocks/conveyorBelt_R_middle.tscn" id="43_w71tx"]
+[ext_resource type="PackedScene" uid="uid://c1b5fg4bxpvwo" path="res://Blocks/conveyorBelt_R_end.tscn" id="44_0shi4"]
+[ext_resource type="PackedScene" uid="uid://bfgw2irxn04m4" path="res://Blocks/button_blue.tscn" id="45_ygu3j"]
+[ext_resource type="PackedScene" uid="uid://bqlpknsb0lrf7" path="res://Blocks/button_green.tscn" id="46_p30kg"]
+[ext_resource type="PackedScene" uid="uid://lgxgdhmqe0mu" path="res://Blocks/button_block_blue_UP.tscn" id="47_piab0"]
+[ext_resource type="PackedScene" uid="uid://cry8t6ojcoabt" path="res://Blocks/button_block_blue_DOWN.tscn" id="48_sr4kr"]
+[ext_resource type="PackedScene" uid="uid://bedqky14s4a01" path="res://Blocks/button_block_green_LEFT.tscn" id="49_4vxkf"]
+[ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="50_qutvy"]
+[ext_resource type="PackedScene" uid="uid://dgl6svqvfsnc0" path="res://Blocks/key_block.tscn" id="51_eipqt"]
+[ext_resource type="PackedScene" uid="uid://c0vwjaaj5mb71" path="res://Blocks/special_block.tscn" id="52_x74n7"]
+[ext_resource type="PackedScene" uid="uid://doe182qfejctt" path="res://Objects/Teleporter_blue.tscn" id="53_5jx53"]
+[ext_resource type="PackedScene" uid="uid://qygd1xyixtnc" path="res://Objects/Teleporter_red.tscn" id="54_f3io2"]
+[ext_resource type="PackedScene" uid="uid://bx654itr3jjdo" path="res://Objects/Teleporter_green.tscn" id="55_0l6en"]
+[ext_resource type="PackedScene" uid="uid://b1vo4nnrb00mt" path="res://Objects/Decorations/water_top_dark.tscn" id="56_hx1id"]
+[ext_resource type="PackedScene" uid="uid://dg0wrskruwis0" path="res://Objects/Decorations/deco_waterfall_dark.tscn" id="57_8fsiu"]
+[ext_resource type="PackedScene" uid="uid://cgto07gjwl6aq" path="res://Objects/Decorations/deco_tile_helicopter.tscn" id="58_1ggns"]
+[ext_resource type="PackedScene" uid="uid://dnc0pcllxobv" path="res://Objects/Decorations/deco_tile_lantern.tscn" id="59_jtr5l"]
+[ext_resource type="PackedScene" uid="uid://bjj0ay2o1sxpn" path="res://Objects/Decorations/deco_tile_grass.tscn" id="60_b8316"]
+[ext_resource type="PackedScene" uid="uid://dl5i4pgp0735j" path="res://Objects/Decorations/godrays.tscn" id="61_ragub"]
+[ext_resource type="PackedScene" uid="uid://bvoawdfbl5xyy" path="res://Objects/Decorations/deco_tile_gear.tscn" id="62_ekr7a"]
+[ext_resource type="PackedScene" uid="uid://3ggahom0go77" path="res://Objects/Decorations/deco_smog.tscn" id="63_uyfjc"]
+[ext_resource type="PackedScene" uid="uid://b77cpe5x67bko" path="res://Objects/Decorations/deco_waterBubbles.tscn" id="64_pfu06"]
+[ext_resource type="PackedScene" uid="uid://cbflprsbwlyac" path="res://Objects/Spikes/fire.tscn" id="65_0l2pg"]
+[ext_resource type="PackedScene" uid="uid://cs7hc4rry3lqm" path="res://Blocks/button_red.tscn" id="66_gau58"]
+[ext_resource type="PackedScene" uid="uid://drhvrsgn5k85d" path="res://Objects/Decorations/deco_chainLong_V.tscn" id="67_wmff4"]
+[ext_resource type="PackedScene" uid="uid://b2r3wvp75fxdf" path="res://Objects/Decorations/deco_chainLong_H.tscn" id="68_rukic"]
+[ext_resource type="PackedScene" uid="uid://dctah68au68co" path="res://Objects/level_exit.tscn" id="69_l6j6h"]
+[ext_resource type="PackedScene" uid="uid://drcp4ieuafadr" path="res://Blocks/special_block_spikes_L.tscn" id="70_3joqi"]
+[ext_resource type="PackedScene" uid="uid://gpqg0klvbb8f" path="res://Blocks/special_block_spikes_R.tscn" id="71_u0q41"]
+[ext_resource type="PackedScene" uid="uid://crr2fqhcvmv80" path="res://Blocks/special_block_spikes_UP.tscn" id="72_3phhd"]
+[ext_resource type="PackedScene" uid="uid://c8nt24sv5y1kb" path="res://Blocks/special_block_spikes_DOWN.tscn" id="73_3423q"]
+[ext_resource type="PackedScene" uid="uid://doof5g6lsehx4" path="res://Blocks/special_block_buttonSpikes_DOWN.tscn" id="74_i2y0f"]
+[ext_resource type="PackedScene" uid="uid://dpm11fdo256ld" path="res://Objects/Decorations/deco_toxicWaterfall.tscn" id="75_ta78b"]
+[ext_resource type="PackedScene" uid="uid://ctu8tt5axyxdq" path="res://Triggers/zone_water.tscn" id="76_hcn4j"]
+[ext_resource type="PackedScene" uid="uid://da0htgtcareps" path="res://Triggers/zone_wind_L.tscn" id="77_rn4v1"]
+[ext_resource type="PackedScene" uid="uid://cyx2xypyj6fwx" path="res://Triggers/zone_wind_R.tscn" id="78_c0rgk"]
+[ext_resource type="PackedScene" uid="uid://bmrqly8vl8m48" path="res://Triggers/zone_wind_UP.tscn" id="79_sfjr7"]
+[ext_resource type="PackedScene" uid="uid://blm45t8prhk5g" path="res://Triggers/zone_wind_DOWN.tscn" id="80_f0isk"]
+[ext_resource type="PackedScene" uid="uid://c0qu8d3gh4i0p" path="res://Other/Scenes/Random Decoration/random_decoration_main.tscn" id="81_jvorv"]
+[ext_resource type="PackedScene" uid="uid://bsyt67dvo5nja" path="res://Other/Scenes/Random Decoration/random_decoration_column.tscn" id="82_tf0hn"]
+[ext_resource type="PackedScene" uid="uid://csipyeliwxa3r" path="res://Blocks/random_decoration_block.tscn" id="83_sexjf"]
+[ext_resource type="PackedScene" uid="uid://b80jiixq381qg" path="res://Objects/Decorations/glow_fog_gradient_colorful.tscn" id="84_p4s2c"]
+[ext_resource type="PackedScene" uid="uid://fa1gibclq2wn" path="res://Objects/Decorations/glow_orb_heavy.tscn" id="85_7wnh7"]
+[ext_resource type="PackedScene" uid="uid://chykfjtli3g53" path="res://Objects/Decorations/glow_orb_soft.tscn" id="86_x8022"]
+[ext_resource type="PackedScene" uid="uid://c0uqoiwqio8u8" path="res://Objects/Decorations/glow_shadow_fog.tscn" id="87_d1kx7"]
+[ext_resource type="PackedScene" uid="uid://ij87xy17xpqa" path="res://Objects/Decorations/glow_shadow_orb_heavy.tscn" id="88_2whxc"]
+[ext_resource type="PackedScene" uid="uid://b3qso4fad7rgu" path="res://Objects/Decorations/glow_shadow_orb_soft.tscn" id="89_y3gup"]
+[ext_resource type="PackedScene" uid="uid://3lia8an3pcj8" path="res://Objects/Decorations/wavingDeco_grass.tscn" id="90_61s07"]
+[ext_resource type="PackedScene" uid="uid://d3nhc5l53cc5a" path="res://Objects/Decorations/darkDecoParallax_grass.tscn" id="91_2ic8d"]
+[ext_resource type="PackedScene" uid="uid://cmncqo0vv0lwj" path="res://Objects/Decorations/hanging_deco_vines.tscn" id="92_myvaq"]
+[ext_resource type="PackedScene" uid="uid://flag654itsqj" path="res://Objects/Decorations/rect_gradient.tscn" id="93_mety1"]
+[ext_resource type="PackedScene" uid="uid://d3rvirb8422f7" path="res://Objects/Decorations/deco_clipped_black_circle_2_LEFT.tscn" id="94_ec8dd"]
+[ext_resource type="PackedScene" uid="uid://te8fh170lfh3" path="res://Objects/Decorations/deco_clipped_black_circle_3_LEFT_DOWN.tscn" id="95_rg843"]
+[ext_resource type="PackedScene" uid="uid://dvnkjcyuugq3n" path="res://Objects/Decorations/deco_clipped_black_circle_3_RIGHT_UP.tscn" id="96_m2beh"]
+[ext_resource type="PackedScene" uid="uid://bvlq4mlnesa8a" path="res://Objects/Decorations/deco_black_gear.tscn" id="97_yakk8"]
+[ext_resource type="PackedScene" uid="uid://cvsvcd3o2wh6y" path="res://Objects/Decorations/deco_clipped_black_gear_2_LEFT.tscn" id="98_anupg"]
+[ext_resource type="PackedScene" uid="uid://byymdvbfugma2" path="res://Objects/Decorations/deco_clipped_black_gear_2_RIGHT.tscn" id="99_llbov"]
+[ext_resource type="PackedScene" uid="uid://bwgekhrjg7e48" path="res://Objects/Decorations/deco_clipped_black_gear_3_LEFT_DOWN.tscn" id="100_alj5w"]
+[ext_resource type="PackedScene" uid="uid://2y43xaryl123" path="res://Objects/Decorations/deco_clipped_black_gear_3_RIGHT_UP.tscn" id="101_neacs"]
+[ext_resource type="PackedScene" uid="uid://bk1o70r1mo5kw" path="res://Triggers/trigger_bg_change.tscn" id="102_ewbrl"]
+[ext_resource type="PackedScene" uid="uid://dfnugj71ly62a" path="res://Triggers/trigger_music_change.tscn" id="103_te7gy"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_7p0oe"]
+resource_name = "everything"
+scenes/4/scene = ExtResource("39_wiee0")
+scenes/8/scene = ExtResource("61_ragub")
+scenes/9/scene = ExtResource("69_l6j6h")
+scenes/10/scene = ExtResource("6_ckwuo")
+scenes/11/scene = ExtResource("10_jyab2")
+scenes/12/scene = ExtResource("12_i8ajy")
+scenes/13/scene = ExtResource("20_7skde")
+scenes/14/scene = ExtResource("29_4rtm6")
+scenes/15/scene = ExtResource("31_832io")
+scenes/16/scene = ExtResource("32_u2m6x")
+scenes/35/scene = ExtResource("36_ipn5i")
+scenes/36/scene = ExtResource("37_ttfkl")
+scenes/39/scene = ExtResource("38_ox7t1")
+scenes/40/scene = ExtResource("40_qixgj")
+scenes/41/scene = ExtResource("41_0wqyw")
+scenes/42/scene = ExtResource("42_qc4c1")
+scenes/43/scene = ExtResource("43_w71tx")
+scenes/44/scene = ExtResource("44_0shi4")
+scenes/45/scene = ExtResource("45_ygu3j")
+scenes/46/scene = ExtResource("46_p30kg")
+scenes/47/scene = ExtResource("47_piab0")
+scenes/48/scene = ExtResource("48_sr4kr")
+scenes/49/scene = ExtResource("49_4vxkf")
+scenes/50/scene = ExtResource("50_qutvy")
+scenes/51/scene = ExtResource("51_eipqt")
+scenes/57/scene = ExtResource("52_x74n7")
+scenes/58/scene = ExtResource("53_5jx53")
+scenes/59/scene = ExtResource("54_f3io2")
+scenes/60/scene = ExtResource("55_0l6en")
+scenes/75/scene = ExtResource("56_hx1id")
+scenes/76/scene = ExtResource("57_8fsiu")
+scenes/77/scene = ExtResource("58_1ggns")
+scenes/78/scene = ExtResource("59_jtr5l")
+scenes/79/scene = ExtResource("60_b8316")
+scenes/80/scene = ExtResource("62_ekr7a")
+scenes/81/scene = ExtResource("63_uyfjc")
+scenes/82/scene = ExtResource("64_pfu06")
+scenes/83/scene = ExtResource("65_0l2pg")
+scenes/84/scene = ExtResource("66_gau58")
+scenes/85/scene = ExtResource("67_wmff4")
+scenes/86/scene = ExtResource("68_rukic")
+scenes/94/scene = ExtResource("70_3joqi")
+scenes/95/scene = ExtResource("71_u0q41")
+scenes/96/scene = ExtResource("72_3phhd")
+scenes/97/scene = ExtResource("73_3423q")
+scenes/98/scene = ExtResource("74_i2y0f")
+scenes/99/scene = ExtResource("75_ta78b")
+scenes/100/scene = ExtResource("7_mniv4")
+scenes/101/scene = ExtResource("8_xifk3")
+scenes/102/scene = ExtResource("9_u6f3c")
+scenes/112/scene = ExtResource("11_aub3r")
+scenes/121/scene = ExtResource("13_ca8w7")
+scenes/123/scene = ExtResource("14_yg3jh")
+scenes/124/scene = ExtResource("15_ht3br")
+scenes/125/scene = ExtResource("16_pvn8o")
+scenes/126/scene = ExtResource("17_5xcy0")
+scenes/127/scene = ExtResource("18_mty11")
+scenes/128/scene = ExtResource("19_kgrbl")
+scenes/132/scene = ExtResource("21_1tcnc")
+scenes/133/scene = ExtResource("22_jsn24")
+scenes/134/scene = ExtResource("23_7vkmw")
+scenes/135/scene = ExtResource("24_7c8mr")
+scenes/136/scene = ExtResource("25_55hgk")
+scenes/137/scene = ExtResource("26_bfgjb")
+scenes/138/scene = ExtResource("27_mfgxl")
+scenes/139/scene = ExtResource("28_ui07b")
+scenes/140/scene = ExtResource("30_0f1xx")
+scenes/301/scene = ExtResource("33_arv14")
+scenes/302/scene = ExtResource("34_x8xox")
+scenes/303/scene = ExtResource("35_e8nnf")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_c48iw"]
+resource_name = "collectibles"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_obtod"]
+resource_name = "switches"
+scenes/3/scene = ExtResource("46_p30kg")
+scenes/4/scene = ExtResource("45_ygu3j")
+scenes/5/scene = ExtResource("66_gau58")
+scenes/6/scene = ExtResource("26_bfgjb")
+scenes/7/scene = ExtResource("25_55hgk")
+scenes/8/scene = ExtResource("27_mfgxl")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0vhmv"]
+resource_name = "zones"
+scenes/1/scene = ExtResource("76_hcn4j")
+scenes/2/scene = ExtResource("77_rn4v1")
+scenes/3/scene = ExtResource("78_c0rgk")
+scenes/4/scene = ExtResource("79_sfjr7")
+scenes/5/scene = ExtResource("80_f0isk")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0s6s8"]
+resource_name = "spikes"
+scenes/1/scene = ExtResource("65_0l2pg")
+scenes/2/scene = ExtResource("6_ckwuo")
+scenes/3/scene = ExtResource("28_ui07b")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_2cgr4"]
+resource_name = "enemies"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_8y47s"]
+resource_name = "objects"
+scenes/1/scene = ExtResource("39_wiee0")
+scenes/2/scene = ExtResource("69_l6j6h")
+scenes/3/scene = ExtResource("33_arv14")
+scenes/4/scene = ExtResource("34_x8xox")
+scenes/5/scene = ExtResource("20_7skde")
+scenes/6/scene = ExtResource("35_e8nnf")
+scenes/7/scene = ExtResource("53_5jx53")
+scenes/8/scene = ExtResource("55_0l6en")
+scenes/9/scene = ExtResource("54_f3io2")
+scenes/10/scene = ExtResource("81_jvorv")
+scenes/11/scene = ExtResource("82_tf0hn")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0qiqf"]
+resource_name = "blocks"
+scenes/1/scene = ExtResource("10_jyab2")
+scenes/2/scene = ExtResource("22_jsn24")
+scenes/3/scene = ExtResource("24_7c8mr")
+scenes/4/scene = ExtResource("12_i8ajy")
+scenes/5/scene = ExtResource("21_1tcnc")
+scenes/6/scene = ExtResource("23_7vkmw")
+scenes/7/scene = ExtResource("49_4vxkf")
+scenes/8/scene = ExtResource("50_qutvy")
+scenes/9/scene = ExtResource("48_sr4kr")
+scenes/10/scene = ExtResource("47_piab0")
+scenes/11/scene = ExtResource("51_eipqt")
+scenes/12/scene = ExtResource("36_ipn5i")
+scenes/13/scene = ExtResource("37_ttfkl")
+scenes/14/scene = ExtResource("83_sexjf")
+scenes/17/scene = ExtResource("38_ox7t1")
+scenes/18/scene = ExtResource("40_qixgj")
+scenes/19/scene = ExtResource("41_0wqyw")
+scenes/20/scene = ExtResource("42_qc4c1")
+scenes/21/scene = ExtResource("43_w71tx")
+scenes/22/scene = ExtResource("44_0shi4")
+scenes/23/scene = ExtResource("52_x74n7")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_c37fx"]
+resource_name = "boxes"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_403s6"]
+resource_name = "decorations"
+scenes/5/scene = ExtResource("14_yg3jh")
+scenes/6/scene = ExtResource("15_ht3br")
+scenes/7/scene = ExtResource("68_rukic")
+scenes/8/scene = ExtResource("67_wmff4")
+scenes/9/scene = ExtResource("17_5xcy0")
+scenes/10/scene = ExtResource("18_mty11")
+scenes/11/scene = ExtResource("29_4rtm6")
+scenes/12/scene = ExtResource("56_hx1id")
+scenes/13/scene = ExtResource("31_832io")
+scenes/14/scene = ExtResource("57_8fsiu")
+scenes/15/scene = ExtResource("11_aub3r")
+scenes/16/scene = ExtResource("61_ragub")
+scenes/18/scene = ExtResource("19_kgrbl")
+scenes/19/scene = ExtResource("16_pvn8o")
+scenes/20/scene = ExtResource("62_ekr7a")
+scenes/21/scene = ExtResource("60_b8316")
+scenes/22/scene = ExtResource("58_1ggns")
+scenes/23/scene = ExtResource("59_jtr5l")
+scenes/24/scene = ExtResource("75_ta78b")
+scenes/26/scene = ExtResource("64_pfu06")
+scenes/27/scene = ExtResource("84_p4s2c")
+scenes/28/scene = ExtResource("85_7wnh7")
+scenes/29/scene = ExtResource("86_x8022")
+scenes/30/scene = ExtResource("87_d1kx7")
+scenes/31/scene = ExtResource("88_2whxc")
+scenes/32/scene = ExtResource("89_y3gup")
+scenes/33/scene = ExtResource("90_61s07")
+scenes/34/scene = ExtResource("91_2ic8d")
+scenes/35/scene = ExtResource("92_myvaq")
+scenes/36/scene = ExtResource("13_ca8w7")
+scenes/37/scene = ExtResource("93_mety1")
+scenes/50/scene = ExtResource("32_u2m6x")
+scenes/51/scene = ExtResource("94_ec8dd")
+scenes/52/scene = ExtResource("30_0f1xx")
+scenes/53/scene = ExtResource("95_rg843")
+scenes/54/scene = ExtResource("96_m2beh")
+scenes/55/scene = ExtResource("97_yakk8")
+scenes/56/scene = ExtResource("98_anupg")
+scenes/57/scene = ExtResource("99_llbov")
+scenes/58/scene = ExtResource("100_alj5w")
+scenes/59/scene = ExtResource("101_neacs")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ocwdt"]
+resource_name = "weapons"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ej41k"]
+resource_name = "gifts"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ayso7"]
+resource_name = "friendlies"
+
+[sub_resource type="TileSet" id="TileSet_8dv7h"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetScenesCollectionSource_7p0oe")
+sources/1 = SubResource("TileSetScenesCollectionSource_c48iw")
+sources/2 = SubResource("TileSetScenesCollectionSource_2cgr4")
+sources/4 = SubResource("TileSetScenesCollectionSource_0qiqf")
+sources/5 = SubResource("TileSetScenesCollectionSource_c37fx")
+sources/6 = SubResource("TileSetScenesCollectionSource_403s6")
+sources/7 = SubResource("TileSetScenesCollectionSource_ocwdt")
+sources/8 = SubResource("TileSetScenesCollectionSource_ej41k")
+sources/9 = SubResource("TileSetScenesCollectionSource_ayso7")
+sources/10 = SubResource("TileSetScenesCollectionSource_obtod")
+sources/3 = SubResource("TileSetScenesCollectionSource_8y47s")
+sources/11 = SubResource("TileSetScenesCollectionSource_0vhmv")
+sources/12 = SubResource("TileSetScenesCollectionSource_0s6s8")
+
+[node name="World" instance=ExtResource("1_1ux3a")]
+
+[node name="tileset_main" parent="." index="0" instance=ExtResource("2_364o4")]
+layer_0/tile_data = PackedInt32Array(131071, 0, 10, 65536, 0, 10, 131070, 0, 10, 131069, 0, 10, 65537, 0, 10, 65538, 0, 10, 131068, 0, 10, 65539, 0, 10, 196604, 0, 1, 131075, 131072, 1, 196611, 131072, 2, 196605, 65536, 1, 196606, 65536, 1, 196607, 65536, 1, 131072, 65536, 1, 131073, 65536, 1, 131074, 65536, 1, 262143, 65536, 2, 196608, 65536, 2, 196609, 65536, 2, 196610, 65536, 2, 262140, 0, 2, 262141, 65536, 2, 262142, 65536, 2, 131064, 0, 10, 131065, 0, 10, 131066, 0, 10, 131067, 0, 10, 65540, 0, 10, 65541, 0, 10, 65542, 0, 10, 65543, 0, 10, 65544, 0, 10, 65545, 0, 10, 65546, 0, 10, 65547, 0, 10, 65548, 0, 10, 12, 0, 10, -65523, 0, 10, -65522, 0, 10, -131058, 0, 10, -196593, 0, 10, -196592, 0, 10, -196591, 0, 10, -196590, 0, 10, -196589, 0, 10, -196588, 0, 10, -196587, 0, 10, -196586, 0, 10, -196585, 0, 10)
+
+[node name="tileset_objects" parent="." index="1" instance=ExtResource("3_2unr4")]
+layer_0/tile_data = PackedInt32Array(-655358, 1, 131072, -589822, 1, 131072, -524286, 1, 131072, -655357, 1, 131072, -589821, 1, 131072, -524285, 1, 131072, -655356, 1, 131072, -589820, 5, 65536, -524284, 1, 131072, -655355, 1, 131072, -589819, 5, 65536, -524283, 1, 131072, -655354, 1, 131072, -589818, 5, 65536, -524282, 1, 131072, -655353, 1, 131072, -589817, 5, 65536, -524281, 1, 131072, -655352, 1, 131072, -589816, 5, 65536, -524280, 1, 131072, -655351, 1, 131072, -589815, 5, 65536, -524279, 1, 131072, -655350, 1, 131072, -589814, 5, 65536, -524278, 1, 131072, -655349, 1, 131072, -589813, 5, 65536, -524277, 1, 131072, -655348, 1, 131072, -589812, 5, 65536, -524276, 1, 131072, -655347, 1, 131072, -589811, 1, 131072, -524275, 1, 131072, -655346, 1, 131072, -589810, 1, 131072, -524274, 1, 131072, -655345, 1, 131072, -589809, 1, 131072, -524273, 1, 131072, -655344, 1, 131072, -589808, 1, 131072, -524272, 1, 131072, -655343, 1, 131072, -589807, 1, 131072, -524271, 1, 131072, -655342, 1, 131072, -589806, 1, 131072, -524270, 1, 131072, -327658, 3, 131072, -393194, 3, 131072, -458730, 3, 131072, -524266, 3, 131072, -131091, 3, 131072, -393228, 1, 131072, -327692, 1, 131072, -393227, 1, 131072, -327691, 1, 131072, -393226, 1, 131072, -327690, 1, 131072, -393225, 1, 131072, -327689, 1, 131072, -393224, 1, 131072, -327688, 1, 131072, -393223, 1, 131072, -327687, 1, 131072, -393222, 1, 131072, -327686, 1, 131072, -393221, 1, 131072, -327685, 1, 131072, -393220, 1, 131072, -327684, 1, 131072, -393219, 1, 131072, -327683, 1, 131072, -393218, 1, 131072, -327682, 1, 131072, -393217, 1, 131072, -327681, 1, 131072, -458752, 1, 131072, -393216, 1, 131072, -458751, 1, 131072, -393215, 1, 131072, -458750, 1, 131072, -393214, 1, 131072, -458749, 1, 131072, -393213, 1, 131072, -458748, 1, 131072, -393212, 1, 131072, -458747, 1, 131072, -393211, 1, 131072, -655367, 1, 131072, -655366, 1, 131072, -655365, 1, 131072, -655364, 1, 131072, -655363, 1, 131072, -655362, 1, 131072, -655361, 1, 131072, -720896, 1, 131072, -720895, 1, 131072, -720894, 1, 131072, -720893, 1, 131072, -720892, 1, 131072, -720891, 1, 131072, -720890, 1, 131072, -393208, 1, 131072, -327672, 1, 131072, -262136, 1, 131072, -196600, 1, 131072, -131064, 1, 131072, -65528, 1, 131072, -393207, 1, 131072, -327671, 1, 131072, -262135, 1, 131072, -196599, 1, 131072, -131063, 1, 131072, -65527, 1, 131072)
+
+[node name="tileset_main_precise" parent="." index="2" instance=ExtResource("4_fgwsx")]
+
+[node name="tileset_objects_precise" parent="." index="3" instance=ExtResource("5_ejmer")]
+tile_set = SubResource("TileSet_8dv7h")
+
+[node name="triggers" type="Node2D" parent="." index="4"]
+
+[node name="trigger_bgChange" parent="triggers" index="0" instance=ExtResource("102_ewbrl")]
+
+[node name="trigger_musicChange" parent="triggers" index="1" instance=ExtResource("103_te7gy")]
+
+[node name="objects" type="Node2D" parent="." index="5"]
+
+[node name="zones" type="Node2D" parent="." index="6"]

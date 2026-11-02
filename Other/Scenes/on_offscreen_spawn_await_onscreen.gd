@@ -10,6 +10,8 @@ var position : Vector2
 
 
 func _ready() -> void:
+	if Globals.gameState_roguelord : queue_free()
+	
 	if is_instance_valid(Globals.World):
 		if not (get_parent().get_parent().is_in_group("World") or get_parent().get_parent().is_in_group("tileset")):
 			queue_free()
@@ -107,6 +109,7 @@ func scene_unload():
 	#if Globals.level_time > 10.0 or Globals.World.level_type == "debug" : Globals.unloader_spawn_message_object()
 	
 	if "is_ready" in master_node : master_node.is_ready = false
+	Globals.smo("deleted spawner... " + str(master_node.scene_file_path))
 	master_node.queue_free()
 
 
@@ -131,8 +134,10 @@ func delete_if_not_level_object():
 		# Exception for decoration that's not part of the level.
 		if not (get_parent().get_parent().is_in_group("World") or get_parent().get_parent().is_in_group("tileset")):
 			queue_free()
+			#Globals.smo("deleted spawner")
 			return
 	
 	else:
 		queue_free()
+		#Globals.smo("deleted spawner")
 		return

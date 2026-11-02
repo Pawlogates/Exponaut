@@ -25,6 +25,10 @@ extends CharacterBody2D
 @export var dash_hitbox_pos_offset : Vector2 = Vector2(-1, -1)
 
 
+var sprite_start_pos : Vector2 = Vector2(-1, -1)
+var sprite_start_scale : Vector2 = Vector2(-1, -1)
+
+
 var entity_name : String = "Player"
 
 var base_speed = speed
@@ -185,6 +189,9 @@ func _ready():
 	if dash_hitbox_size == Vector2(-1, -1) : dash_hitbox_size = collision_size / 2
 	if dash_hitbox_pos_offset == Vector2(-1, -1) : dash_hitbox_pos_offset = collision_size / 2
 	
+	if sprite_start_pos == Vector2(-1, -1) : sprite_start_pos = sprite.position
+	if sprite_start_scale == Vector2(-1, -1) : sprite_start_scale = sprite.scale
+	
 	World = Globals.reassign_general()[0]
 	
 	camera.position_smoothing_speed *= camera_speed_multiplier
@@ -236,6 +243,8 @@ func _process(delta):
 	
 	if Input.is_action_just_pressed("alt"):
 		get_tree().call_group("anim_sync", "sync")
+		if Globals.node_exists("randomized_level"):
+			get_tree().get_first_node_in_group("randomized_level").queue_free()
 		#for loader in get_tree().get_nodes_in_group("loader"):
 			#loader._on_cooldown_check_if_visible_timeout()
 	
@@ -304,7 +313,7 @@ func _process(delta):
 	handle_friction(delta)
 	handle_air_slowdown(delta)
 	
-	if not debug_movement:
+	if not debug_movement and Globals.level_time_seconds > 4:
 		# DASHING LOGIC
 		if can_dash:
 			handle_dash()
@@ -988,7 +997,7 @@ func handle_attack_main():
 
 # Attack (main and secondary): - [START]
 func handle_attack_secondary():
-	if Input.is_action_pressed("e"):
+	if Input.is_action_pressed("E"):
 		if block_movement : return
 		if Input.is_action_just_pressed("decrease"):
 			if block_movement : return
@@ -1019,7 +1028,7 @@ func handle_attack_secondary():
 			
 			Globals.spawn_message_object(Globals.weapon_secondary)
 	
-	if Input.is_action_just_pressed("e"):
+	if Input.is_action_just_pressed("E"):
 		if block_movement : return
 		Globals.weapon_secondary = Globals.qs_list_weapon_name.pick_random()
 		while Globals.get_suffix(Globals.weapon_secondary) != "none" : Globals.weapon_secondary = Globals.qs_list_weapon_name.pick_random()
@@ -1167,7 +1176,7 @@ func _on_cooldown_secondaryAttack_timeout():
 var stuck = false
 
 func handle_stuck():
-	if debug_movement or Globals.gameState_debug : return
+	if debug_movement: return
 	
 	if stuck:
 		raycast_top.target_position.x = 16 * Globals.player_direction_x_active
@@ -1734,13 +1743,15 @@ func stop_attack_melee():
 	sprite.play("walk")
 	
 	sprite.rotation = 0
-	sprite.position.y = -40
+	sprite.position.y = sprite_start_pos.y
 	#sprite.modulate = Color.RED
 
 var attack_melee_current_id : String = "none"
 var attack_melee_damage_value : int = 25 # This value is often changed right before an attack.
 
 func handle_attack_melee(): # The word "handle" refers to a function being executed every frame.
+	if Globals.level_time_seconds < 4 : return
+	
 	if not Globals.mobile_touch_controls_active:
 		if Input.is_action_just_pressed("attack_main"):
 			if block_movement : return
@@ -1969,6 +1980,7 @@ func set_hitbox(state : bool = true):
 func debug_info():
 	#print(str(Engine.get_frames_per_second()))
 	if Globals.gameState_debug or Globals.debug_mode:
+		#Globals.smo(Globals.get_node_count("entity"))
 		if Globals.weapon_secondary == "none" : Globals.weapon_secondary = "tie_charged"
 
 
@@ -1979,7 +1991,7 @@ func on_refreshed0_5():
 				speed /= 4
 				gravity /= 4
 	
-	#if Input.is_action_pressed("e"):
+	#if Input.is_action_pressed("E"):
 		#for x in Globals.get_nodes("loader_chunk"):
 			#print(x.list_scene_data)
 	
@@ -1988,6 +2000,19 @@ func on_refreshed0_5():
 
 func on_refreshed1_0():
 	debug_info()
+	
+	if sprite.position != sprite_start_pos:
+		if Globals.get_random_bool(25):
+			sprite.position = sprite_start_pos
+	
+	#print(Globals.get_node_count("level_exit"))
+	if velocity.y > 4000:
+		#Globals.level_finished.emit()
+		#Globals.exit_activated.emit()
+		if Globals.get_node_count("level_exit") > 0:
+			#get_tree().get_first_node_in_group("level_exit").activate()
+			Globals.level_finished.emit()
+			Globals.exit_activated.emit()
 	
 	#if Globals.get_random_bool(5):
 		#Globals.smo(str(Globals.get_entity_count()), 2, World, position, Vector2(12, 12))
@@ -2005,4 +2030,4 @@ func on_refreshed2_0():
 	pass
 
 func on_refreshed4_0():
-	pass
+	if not dash_active : can_dash = true

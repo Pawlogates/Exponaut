@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3 uid="uid://cel7am3an0xp4"]
+
+[ext_resource type="Script" uid="uid://dlcnrlolcw30k" path="res://Other/Editor Tools/Tutorial/menu_select_tutorial_btn.gd" id="1_2m6sp"]
+[ext_resource type="Theme" uid="uid://d14ynkscdpslh" path="res://Other/Themes/main.tres" id="2_ni31p"]
+[ext_resource type="Texture2D" uid="uid://b8k51csjwge74" path="res://Assets/Graphics/icons/on_floor_bounce.png" id="3_qvqsx"]
+[ext_resource type="PackedScene" uid="uid://dux1wg1jiqqc2" path="res://Objects/Decorations/shadow_line_double.tscn" id="4_qvqsx"]
+
+[node name="tutorial" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 360.0
+offset_bottom = 96.0
+size_flags_vertical = 3
+script = ExtResource("1_2m6sp")
+
+[node name="btn_start_tutorial" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ni31p")
+theme_override_font_sizes/font_size = 20
+text = "How to create a new level?"
+
+[node name="btn_start_tutorial_bg" type="Button" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = -16.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_ni31p")
+theme_override_font_sizes/font_size = 20
+text = "How to create a new level?"
+
+[node name="icon" type="Sprite2D" parent="."]
+position = Vector2(-24, 48)
+texture = ExtResource("3_qvqsx")
+
+[node name="shadow" parent="." instance=ExtResource("4_qvqsx")]
+modulate = Color(1, 1, 1, 0.364706)
+z_index = -5
+offset_left = -112.0
+offset_top = 40.0
+offset_right = -112.0
+offset_bottom = 40.0
+scale = Vector2(2.75, 1.5)
+
+[node name="shadow2" parent="." instance=ExtResource("4_qvqsx")]
+modulate = Color(1, 1, 1, 0.364706)
+z_index = 0
+offset_left = 32.0
+offset_top = 64.0
+offset_right = 32.0
+offset_bottom = 64.0
+scale = Vector2(2, 0.75)
+
+[node name="bg" type="ColorRect" parent="."]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.682, 0, 0, 0.396)
+
+[connection signal="mouse_entered" from="btn_start_tutorial" to="." method="_on_btn_start_tutorial_mouse_entered"]
+[connection signal="mouse_exited" from="btn_start_tutorial" to="." method="_on_btn_start_tutorial_mouse_exited"]
+[connection signal="pressed" from="btn_start_tutorial" to="." method="_on_btn_start_tutorial_pressed"]

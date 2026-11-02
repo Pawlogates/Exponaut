@@ -576,13 +576,3 @@ position = Vector2(7232, -736)
 message_text = "You gotta be quick! The buttons don't work forever..."
 
 [node name="zones" type="Node2D" parent="." index="6"]
-
-[connection signal="area_entered" from="tileset_objects/LevelExit" to="tileset_objects/LevelExit" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@231717" to="tileset_objects/@Area2D@231717" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@231718" to="tileset_objects/@Area2D@231718" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@231719" to="tileset_objects/@Area2D@231719" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@231720" to="tileset_objects/@Area2D@231720" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@231721" to="tileset_objects/@Area2D@231721" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@231722" to="tileset_objects/@Area2D@231722" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@231723" to="tileset_objects/@Area2D@231723" method="_on_area_entered"]
-[connection signal="area_entered" from="tileset_objects/@Area2D@231724" to="tileset_objects/@Area2D@231724" method="_on_area_entered"]

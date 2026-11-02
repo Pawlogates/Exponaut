@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://j2i2jftj1ger" path="res://Assets/Graphics/sprites/packed/boxes/piggybank.tres" id="2_y51hu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w657n"]
-size = Vector2(64, 64)
+size = Vector2(54, 54)
 
 [node name="piggybank_coins_timed" instance=ExtResource("1_7yagp")]
 collectable = false

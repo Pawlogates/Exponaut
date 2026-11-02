@@ -443,7 +443,6 @@ position = Vector2(-1824, -1056)
 [node name="gem_level_portal" parent="." index="85" instance=ExtResource("24_j4wbg")]
 z_index = 2
 position = Vector2(-6688, -1920)
-health_value = 1
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://5ykb23ewx1om"
 on_death_spawn_entity_quantity = 10
@@ -451,7 +450,6 @@ on_death_spawn_entity_quantity = 10
 [node name="gem_level_portal2" parent="." index="86" instance=ExtResource("24_j4wbg")]
 z_index = 2
 position = Vector2(-2400, 128)
-health_value = 1
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://cdpdpup0uxl3d"
 on_death_spawn_entity_quantity = 7
@@ -464,7 +462,6 @@ breakable_advanced_portal_level_id = "MAIN_2"
 [node name="gem_level_portal3" parent="." index="87" instance=ExtResource("24_j4wbg")]
 z_index = 2
 position = Vector2(-2304, -2080)
-health_value = 1
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://cuxplgh41ahnt"
 on_death_spawn_entity_quantity = 25
@@ -474,7 +471,6 @@ breakable_advanced_portal_level_id = "MAIN_3"
 [node name="gem_level_portal4" parent="." index="88" instance=ExtResource("24_j4wbg")]
 z_index = 2
 position = Vector2(2656, -2496)
-health_value = 1
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://cuxplgh41ahnt"
 on_death_spawn_entity_quantity = 5
@@ -487,7 +483,6 @@ breakable_advanced_portal_level_id = "MAIN_4"
 [node name="gem_level_portal5" parent="." index="89" instance=ExtResource("24_j4wbg")]
 z_index = 2
 position = Vector2(5152, -928)
-health_value = 1
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://ck8hejss7023o"
 on_death_spawn_entity_quantity = 10
@@ -499,7 +494,6 @@ breakable_advanced_portal_level_id = "MAIN_5"
 [node name="gem_level_portal6" parent="." index="90" instance=ExtResource("24_j4wbg")]
 z_index = 2
 position = Vector2(4736, -4704)
-health_value = 1
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://b5ij2v01jbsf6"
 on_death_spawn_entity_quantity = 20

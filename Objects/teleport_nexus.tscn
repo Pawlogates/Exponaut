@@ -1,0 +1,188 @@
+[gd_scene load_steps=9 format=3 uid="uid://d20rl32qfy421"]
+
+[ext_resource type="Script" uid="uid://cdm6hvrd1x3xc" path="res://Scripts/level_exit.gd" id="1_clfyd"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_kjshs"]
+[ext_resource type="Texture2D" uid="uid://cssc22wddrc4e" path="res://Assets/Graphics/sprites/sprites_other.png" id="2_roemv"]
+[ext_resource type="PackedScene" uid="uid://drbm0wuk71bi" path="res://Other/Scenes/scan_stuck.tscn" id="4_kjshs"]
+[ext_resource type="PackedScene" uid="uid://b2a845i4npe34" path="res://Other/Scenes/animation_general.tscn" id="5_3ku5a"]
+[ext_resource type="PackedScene" uid="uid://bgcgpxrksdo80" path="res://Other/Scenes/animation_gear.tscn" id="6_mbeos"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8h05s"]
+size = Vector2(32, 32)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t2jqn"]
+shader = ExtResource("2_kjshs")
+shader_parameter/hue_value = 1.125
+
+[node name="teleporter_nexus" type="Area2D" groups=["level_exit"]]
+z_index = 1
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_clfyd")
+type = "teleport_nexus"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+shape = SubResource("RectangleShape2D_8h05s")
+debug_color = Color(0, 0.6, 0.701961, 0.419608)
+
+[node name="scan_stuck" parent="." instance=ExtResource("4_kjshs")]
+
+[node name="bg" type="Sprite2D" parent="."]
+modulate = Color(12.707, 4.42, 5.525, 1)
+material = SubResource("ShaderMaterial_t2jqn")
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="animation_general2" parent="bg" instance=ExtResource("5_3ku5a")]
+autoplay = "shake_slight"
+speed_scale = 0.5
+
+[node name="animation_gear2" parent="bg" instance=ExtResource("6_mbeos")]
+autoplay = "rotate"
+
+[node name="rotating_orbs" type="Node2D" parent="bg"]
+
+[node name="rotating_orb" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(32, 32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb2" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(0, 48)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb3" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(-32, 32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb4" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(-48, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb5" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(-32, -32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb6" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(0, -48)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb7" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(32, -32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb8" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(48, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="animation_general" parent="bg/rotating_orbs" instance=ExtResource("5_3ku5a")]
+autoplay = "loop_scale"
+
+[node name="animation_gear" parent="bg/rotating_orbs" instance=ExtResource("6_mbeos")]
+autoplay = "rotate_back"
+speed_scale = -0.5
+
+[node name="bg2" type="Sprite2D" parent="."]
+modulate = Color(4.42, 2.762, 1.658, 1)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="animation_general2" parent="bg2" instance=ExtResource("5_3ku5a")]
+autoplay = "shake_slight"
+speed_scale = 0.5
+
+[node name="animation_gear2" parent="bg2" instance=ExtResource("6_mbeos")]
+autoplay = "rotate"
+
+[node name="rotating_orbs" type="Node2D" parent="bg2"]
+
+[node name="rotating_orb" type="Sprite2D" parent="bg2/rotating_orbs"]
+position = Vector2(32, 32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb2" type="Sprite2D" parent="bg2/rotating_orbs"]
+position = Vector2(0, 48)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb3" type="Sprite2D" parent="bg2/rotating_orbs"]
+position = Vector2(-32, 32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb4" type="Sprite2D" parent="bg2/rotating_orbs"]
+position = Vector2(-48, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb5" type="Sprite2D" parent="bg2/rotating_orbs"]
+position = Vector2(-32, -32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb6" type="Sprite2D" parent="bg2/rotating_orbs"]
+position = Vector2(0, -48)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb7" type="Sprite2D" parent="bg2/rotating_orbs"]
+position = Vector2(32, -32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb8" type="Sprite2D" parent="bg2/rotating_orbs"]
+position = Vector2(48, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_roemv")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="animation_general" parent="bg2/rotating_orbs" instance=ExtResource("5_3ku5a")]
+autoplay = "loop_scale"
+
+[node name="animation_gear" parent="bg2/rotating_orbs" instance=ExtResource("6_mbeos")]
+autoplay = "rotate_back"
+speed_scale = -0.5
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

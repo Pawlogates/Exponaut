@@ -130,6 +130,8 @@ func on_player_respawned():
 
 
 func correct_chunk():
+	if Globals.gameState_roguelord : return
+	
 	await Globals.await_timer(randf_range(0.5, 2.0))
 	
 	if is_instance_valid(chunk):

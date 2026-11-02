@@ -61,7 +61,8 @@ var bg_instant_transitions = true
 var bg_instant_offset = true
 
 
-# Roguelord: - [START]:
+# Randomized level: - [START]:
+@export var rl_force_disable : bool = false
 @export var rl_property_pickup_bool_quantity : int = 0
 @export var rl_property_pickup_int_float_quantity : int = 0
 @export var rl_property_pickup_Vector2_quantity : int = 0
@@ -69,11 +70,10 @@ var bg_instant_offset = true
 @export var rl_property_pickup_range_int_float_quantity : int = 0
 @export var rl_property_pickup_range_vector2_quantity : int = 0
 
-@export var rl_level_size : Vector2 = Vector2(1200, 600)
 @export var rl_item_pickup_weapon_quantity : int = 0
 @export var rl_collectible_quantity : int = 0
 @export var rl_enemy_quantity : int = 0
-# Roguelord: - [START]:
+# Randomized level: - [START]:
 
 
 @export var night = 0.0 # This variable affects the day-night cycle's visual and gameplay effects.
@@ -140,31 +140,136 @@ var is_ready : bool = false
 
 var camera_effect_direction : Vector2 = Vector2(0, 0)
 
+@export var level_boundary_left : int = -1
+@export var level_boundary_top : int = -1
+@export var level_boundary_right : int = -1
+@export var level_boundary_bottom : int = -1
+
+@export var level_size : Vector2 = Vector2(-1, -1)
+
+@export var is_nexus : bool = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	Globals.camera_add_zoom = camera_add_zoom
+	# Game state must always be changed right after changing the main scene (scene tree root).
+	Globals.gameState_level = true
+	Globals.gameState_roguelord = true
+	Globals.gameState_levelSet_screen = false
+	Globals.gameState_start_screen = false
+	Globals.gameState_tetronaut = false
+	Globals.gameState_entityEditor = false
+	Globals.gameState_memeMode = false
 	
+	Globals.gameState_changed.emit()
+	
+	Globals.exit_activated.connect(on_exit_activated)
+	Globals.level_finished.connect(on_level_finished)
+	
+	
+	level_filepath = scene_file_path
+	
+	if Globals.next_level_filepath != "none":
+		if level_filepath == Globals.next_level_filepath:
+			Globals.next_level_filepath = "none"
+	
+	Globals.camera_add_zoom = camera_add_zoom
 	Globals.level_time_seconds = 0
 	
-	var tileset_main_used_rect : Rect2i = tileset_main.get_used_rect()
-	camera_boundary_left = tileset_main_used_rect.position.x * 64 + 64
-	camera_boundary_top = tileset_main_used_rect.position.y * 64 + 64
-	camera_boundary_right = tileset_main_used_rect.size.x * 64 + camera_boundary_left - 64
-	camera_boundary_bottom = tileset_main_used_rect.size.y * 64 + camera_boundary_top - 64
+	if Globals.is_list_null([level_boundary_left, level_boundary_top, level_boundary_right, level_boundary_bottom]):
+		var tileset_main_used_rect : Rect2i = tileset_main.get_used_rect()
+		level_boundary_left = tileset_main_used_rect.position.x * 64
+		level_boundary_top = tileset_main_used_rect.position.y * 64
+		level_boundary_right = tileset_main_used_rect.size.x * 64 + level_boundary_left # its based off of a boundary that was arbitrarily increased by 64
+		level_boundary_bottom = tileset_main_used_rect.size.y * 64 + level_boundary_top
+	
+	if not Globals.is_list_null([level_boundary_left, level_boundary_top, level_boundary_right, level_boundary_bottom]):
+		if level_size == Vector2(-1, -1) : level_size = Vector2(abs(level_boundary_right) + abs(level_boundary_left), abs(level_boundary_bottom) + abs(level_boundary_top))
 	
 	
-	if Globals.gameState_justStarted:
+	print(level_boundary_left / 64, " ", level_boundary_right / 64)
+	print(level_boundary_top / 64, " ", level_boundary_bottom / 64)
+	
+	if abs(level_boundary_right) + abs(level_boundary_left) > 2400 and abs(level_boundary_bottom) + abs(level_boundary_top) > 1600:
+		camera_boundary_left = level_boundary_left - 32
+		camera_boundary_top = level_boundary_top - 32
+		camera_boundary_right = level_boundary_right + 32
+		camera_boundary_bottom = level_boundary_bottom + 32
+	
+	if Globals.gameState_roguelord and not rl_force_disable:
+		if not is_nexus:
+			if abs(Globals.World.level_boundary_right) + abs(Globals.World.level_boundary_left) > 4800:
+				var level_exit : Node = load("res://Objects/level_exit.tscn").instantiate()
+				level_exit.position.x = randi_range(-256, 256)
+				level_exit.position.y = randi_range(-128, 128)
+				add_child(level_exit)
+				
+				rl_collectible_quantity = randi_range(4, 256)
+				rl_enemy_quantity = randi_range(1, 8)
+				rl_item_pickup_weapon_quantity = randi_range(0, 32)
+			
+			elif abs(Globals.World.level_boundary_right) + abs(Globals.World.level_boundary_left) > 2400:
+				rl_collectible_quantity = randi_range(2, 128)
+				rl_enemy_quantity = randi_range(1, 4)
+				rl_item_pickup_weapon_quantity = randi_range(0, 16)
+			
+			else:
+				var randomized_level : Node = load("res://Other/Scenes/Random Decoration/randomized_level.tscn").instantiate()
+				add_child(randomized_level)
+				level_size *= randf_range(1, 2)
+				
+				rl_collectible_quantity = randi_range(1, 64)
+				rl_enemy_quantity = randi_range(1, 16)
+				rl_item_pickup_weapon_quantity = randi_range(0, 8)
+			
+			rl_enemy_quantity = rl_enemy_quantity + Globals.player_level * 2
+			
+			rl_property_pickup_bool_quantity = randi_range(0, 4)
+			rl_property_pickup_int_float_quantity = randi_range(0, 4)
+			rl_property_pickup_Vector2_quantity = randi_range(0, 4)
+			rl_property_pickup_Array_quantity = randi_range(0, 4)
+			rl_property_pickup_range_int_float_quantity = randi_range(0, 4)
+			rl_property_pickup_range_vector2_quantity = randi_range(0, 4)
+	
+	if not rl_force_disable:
+		if rl_collectible_quantity:
+			for pickup in range(rl_collectible_quantity):
+				
+				if Globals.get_random_bool(99):
+					if Globals.get_random_bool(33) : Globals.spawn_scenes(self, load("res://Collectibles/apple_floating.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
+					else : Globals.spawn_scenes(self, load("res://Collectibles/apple.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
+					
+				else:
+					if Globals.get_random_bool(33) : Globals.spawn_scenes(self, load("res://Collectibles/apple_floating.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
+					else : Globals.spawn_scenes(self, load("res://Collectibles/apple.tscn"), randi_range(1, 12), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
+			
+			# A rare posibility of spawning more items.
+			while not Globals.get_random_bool(99):
+				if Globals.get_random_bool(33) : Globals.spawn_scenes(self, load("res://Collectibles/apple_floating.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
+				else : Globals.spawn_scenes(self, load("res://Collectibles/apple.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
+			
+		if rl_enemy_quantity:
+			rl_spawn_scenes("res://Enemies/glades_walker", randi_range(1, rl_enemy_quantity))
+		
+		if rl_item_pickup_weapon_quantity:
+			for pickup in range(rl_item_pickup_weapon_quantity):
+				if Globals.get_random_bool(75) : continue
+				Globals.spawn_scenes(self, load("res://Collectibles/random_item_weapon.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(1, 1) * -0.5, 1, ["on_spawn_delete_if_stuck"], [true])
+		
+		if rl_property_pickup_bool_quantity:
+			for pickup in range(rl_property_pickup_bool_quantity):
+				if Globals.get_random_bool(75) : continue
+				Globals.spawn_scenes(self, load("res://Other/Scenes/Entity Editor/menu_entity_editor_behavior_button_bool.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(1, 1) * -0.5, 1, ["rl_pickup", "on_spawn_delete_if_stuck"], [true, true])
+	
+	
+	if randomized_deco_fade_offset == Vector2(-1, -1):
+		randomized_deco_fade_offset = Vector2(randf_range(-1, 1), randf_range(-1, 1))
+	
+	if Globals.debug_mode:
 		debug_hide_screen_transitions = true
 		debug_force_camera_zoom = true
-		debug_force_camera_zoom_value = 0.25
+		debug_force_camera_zoom_value = 0.1
 		debug_show_unloader_range = true
-	
-	else:
-		debug_hide_screen_transitions = false
-		debug_force_camera_zoom = false
-		debug_force_camera_zoom_value = 1.0
-		debug_show_unloader_range = false
 	
 	
 	if Globals.debug_mode or Globals.gameState_debug:
@@ -174,18 +279,6 @@ func _ready():
 			debug_force_camera_zoom = true
 			debug_force_camera_zoom_value = 0.25
 			debug_show_unloader_range = true
-	
-	# Game state must always be changed right after changing the main scene (scene tree root).
-	Globals.gameState_level = true
-	Globals.gameState_levelSet_screen = false
-	Globals.gameState_start_screen = false
-	
-	Globals.gameState_changed.emit()
-	
-	Globals.exit_activated.connect(on_exit_activated)
-	Globals.level_finished.connect(on_level_finished)
-	
-	level_filepath = scene_file_path
 	
 	Globals.level_entity_count = Globals.get_node_count("entity")
 	
@@ -278,10 +371,6 @@ func _ready():
 	#weather_rain = Globals.get_random_bool(75)
 	#weather_leaves = true
 	
-	if Globals.game_state_roguelord:
-		Player.position.x += randi_range(-1000, 1000)
-		Player.position.y += randi_range(-400, 100)
-	
 	level_start_time = Time.get_ticks_msec()
 	
 	set_process(false)
@@ -290,26 +379,6 @@ func _ready():
 	if Globals.node_exists("entity_editor_preview"):
 		get_tree().get_first_node_in_group("entity_editor_preview").reassign_general()
 	
-	if rl_collectible_quantity:
-		for pickup in range(rl_collectible_quantity):
-			Globals.spawn_scenes(self, load("res://Collectibles/apple.tscn"), 1, Vector2(randf_range(-rl_level_size.x, rl_level_size.x), randf_range(-rl_level_size.y, rl_level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
-	
-	if rl_enemy_quantity:
-		rl_enemy_quantity = rl_enemy_quantity + Globals.player_level * 2
-		rl_spawn_scenes("res://Enemies/glades_walker", randi_range(1, rl_enemy_quantity))
-	
-	if rl_item_pickup_weapon_quantity:
-		for pickup in range(rl_item_pickup_weapon_quantity):
-			if Globals.get_random_bool(75) : continue
-			Globals.spawn_scenes(self, load("res://Collectibles/random_item_weapon.tscn"), 1, Vector2(randf_range(-rl_level_size.x, rl_level_size.x), randf_range(-rl_level_size.y, rl_level_size.y)), -1, Color(0, 0, 0, 0), Vector2(1, 1) * -0.5, 1, ["on_spawn_delete_if_stuck"], [true])
-	
-	if rl_property_pickup_bool_quantity:
-		for pickup in range(rl_property_pickup_bool_quantity):
-			if Globals.get_random_bool(75) : continue
-			Globals.spawn_scenes(self, load("res://Other/Scenes/Entity Editor/menu_entity_editor_behavior_button_bool.tscn"), 1, Vector2(randf_range(-rl_level_size.x, rl_level_size.x), randf_range(-rl_level_size.y, rl_level_size.y)), -1, Color(0, 0, 0, 0), Vector2(1, 1) * -0.5, 1, ["rl_pickup", "on_spawn_delete_if_stuck"], [true, true])
-	
-	if randomized_deco_fade_offset == Vector2(-1, -1):
-		randomized_deco_fade_offset = Vector2(randf_range(-1, 1), randf_range(-1, 1))
 	
 	Globals.level_collected_collectibles = 0
 	
@@ -412,7 +481,7 @@ func _ready():
 	if not level_type == "levelSet" and Globals.transition_triggered and Globals.transition_next != -1:
 		var level_transition_target = get_tree().get_first_node_in_group("level_transition" + str(Globals.transition_next))
 		
-		Player.position = level_transition_target.position + level_transition_target.transition_pos_offset
+		if is_instance_valid(Player) : Player.position = level_transition_target.position + level_transition_target.transition_pos_offset
 		print("transition", Globals.transition_next)
 		
 		camera_effect_direction = level_transition_target.camera_effect_direction
@@ -527,7 +596,7 @@ func _ready():
 	
 	if not Globals.gameState_justStarted : Overlay.animation("black_fade_out", 1.0, false, false, 0, false, "res://Other/Scenes/transition_gears.tscn", 2.0, Vector2(-2, 0))
 	
-	if Globals.game_state_roguelord : Globals.spawn_message_object("A new wave has started! Current wave level: %s." % Globals.player_level, 1.0)
+	if Globals.gameState_roguelord : Globals.spawn_message_object("A new wave has started! Current wave level: %s." % Globals.player_level, 1.0)
 	
 	if is_instance_valid(Globals.Player):
 		Player.block_movement_full = false
@@ -539,16 +608,24 @@ func _ready():
 	
 	Overlay.screen_hide()
 	
-	await get_tree().create_timer(randf_range(15.0, 45.0), false).timeout
+	#if Globals.gameState_roguelord:
+		#Player.velocity.x += randi_range(-1000, 1000)
+		#Player.velocity.y += randi_range(-1200, 200)
+		#Player.position.x += randi_range(-1000, 1000)
+		#Player.position.y += randi_range(-400, 100)
+	
+	await get_tree().create_timer(randf_range(4.0, 24.0), false).timeout
 	
 	Globals.debug_show_unloader_range = false
 	Globals.debug_force_camera_zoom = false
 	Globals.debug_force_camera_zoom_value = 1.0
 	Globals.debug_hide_screen_transitions = false
 	
-	if Globals.game_state_roguelord:
-		await get_tree().create_timer(randf_range(24, 48 + Globals.player_level * 8), false).timeout
-		Globals.restart_level()
+	if Globals.gameState_roguelord and not Globals.gameState_entityEditor:
+		await get_tree().create_timer(randf_range(24, 48 + Globals.player_level * 4), false).timeout
+		#Globals.reload_level_scene(false)
+		Globals.level_finished.emit()
+		Globals.exit_activated.emit()
 
 
 #MAIN START
@@ -1166,7 +1243,7 @@ func rl_spawn_scenes(scene_filepath : String, quantity : int = 1):
 		if rarity > 1 : new_scene_filepath = scene_filepath + str(rarity) + ".tscn"
 		else : new_scene_filepath = scene_filepath + ".tscn"
 		
-		Globals.spawn_scenes(self, new_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-rl_level_size.x, rl_level_size.x), randf_range(-rl_level_size.y, rl_level_size.y)), Vector2(randf_range(-rl_level_size.x, rl_level_size.x), randf_range(-rl_level_size.y, rl_level_size.y))])
+		Globals.spawn_scenes(self, new_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
 
 
 func set_triggers_camera(state : bool = true):

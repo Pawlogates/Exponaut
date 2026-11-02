@@ -78,6 +78,7 @@ target_level_filepath = "uid://m5yjfpg2pwtw"
 transition_next = 2
 
 [node name="piggybank_orb_green" parent="." index="19" instance=ExtResource("9_wccvk")]
+material = null
 position = Vector2(-1216, 3648)
 breakable_on_hit_player_velocity_y = -3000
 breakable_on_hit_player_velocity_y_jump = -3000

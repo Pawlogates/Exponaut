@@ -83,7 +83,7 @@ func create_chunk():
 			#if scene.entity_type == "block":
 				#print("YES ", scene.entity_type, " ", scene.is_in_group("level_object"), " ", scene.never_unload, " ", scene.effect_thrownAway_active, " ", scene.reset_puzzle, " ", scene.reset_puzzle_inside_zone, " ", scene.entity_editor_preview, " ", scene.on_collected_unlock_item_name)
 			
-			if scene.never_unload or scene.effect_thrownAway_active or scene.reset_puzzle or scene.reset_puzzle_inside_zone or scene.entity_editor_preview or scene.on_collected_unlock_item_name != "none":
+			if scene.use_own_unloader or scene.never_unload or scene.effect_thrownAway_active or scene.reset_puzzle or scene.reset_puzzle_inside_zone or scene.entity_editor_preview or scene.on_collected_unlock_item_name != "none":
 				continue
 		
 		#if scene.is_in_group("entity") : print(scene.start_pos)

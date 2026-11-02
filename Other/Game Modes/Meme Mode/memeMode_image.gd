@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-@onready var settings = $/root/World/meme_mode_controller/Settings
+@onready var settings = get_tree().get_first_node_in_group("meme_mode_settings")
 
-var image_filepath : String = "res://Meme Mode/pictures/1.png"
+var image_filepath : String = "res://Other/Game Modes/Meme Mode/pictures/1.png"
 
 var isBasicEmojiSpam = false
 
@@ -121,7 +121,7 @@ func _ready():
 			var rolled_video = randi_range(1, video_total)
 			while video_total > 0:
 				if rolled_video == video_total:
-					var file_path = "res://Meme Mode/videos/" + str(video_total)
+					var file_path = "res://Other/Game Modes/Meme Mode/videos/" + str(video_total)
 					var file_type : String
 					var not_found = false
 					if ResourceLoader.exists(file_path + ".ogv"):
@@ -131,7 +131,7 @@ func _ready():
 						
 					if not_found:
 						print("failed loading a file: " + file_path)
-						video_filepath = "res://Meme Mode/videos/1.ogv"
+						video_filepath = "res://Other/Game Modes/Meme Mode/videos/1.ogv"
 					else:
 						print("loading file: " + file_path + file_type)
 						video_filepath = file_path + file_type
@@ -150,7 +150,7 @@ func _ready():
 				var rolled_video = randi_range(1, video_total)
 				while video_total > 0:
 					if rolled_video == video_total:
-						var file_path = "res://Meme Mode/videos/gifs/" + str(video_total)
+						var file_path = "res://Other/Game Modes/Meme Mode/videos/gifs/" + str(video_total)
 						var file_type : String
 						var not_found = false
 						if ResourceLoader.exists(file_path + ".ogv"):
@@ -160,7 +160,7 @@ func _ready():
 						
 						if not_found:
 							print("failed loading a file: " + file_path)
-							video_filepath = "res://Meme Mode/videos/1.ogv"
+							video_filepath = "res://Other/Game Modes/Meme Mode/videos/1.ogv"
 						else:
 							print("loading file: " + file_path + file_type)
 							video_filepath = file_path + file_type
@@ -171,7 +171,7 @@ func _ready():
 				var rolled_video = randi_range(1, video_total)
 				while video_total > 0:
 					if rolled_video == video_total:
-						var file_path = "res://Meme Mode/videos/greenscreens/" + str(video_total)
+						var file_path = "res://Other/Game Modes/Meme Mode/videos/greenscreens/" + str(video_total)
 						var file_type : String
 						var not_found = false
 						if ResourceLoader.exists(file_path + ".ogv"):
@@ -181,7 +181,7 @@ func _ready():
 						
 						if not_found:
 							print("failed loading a file: " + file_path)
-							video_filepath = "res://Meme Mode/videos/1.ogv"
+							video_filepath = "res://Other/Game Modes/Meme Mode/videos/1.ogv"
 						else:
 							print("loading file: " + file_path + file_type)
 							video_filepath = file_path + file_type
@@ -245,7 +245,7 @@ func _ready():
 			var rolled_gif = randi_range(1, gif_total)
 			while gif_total > 0:
 				if rolled_gif == gif_total:
-					var file_path = "res://Meme Mode/videos/gifs/common/" + str(gif_total)
+					var file_path = "res://Other/Game Modes/Meme Mode/videos/gifs/common/" + str(gif_total)
 					var file_type : String
 					if ResourceLoader.exists(file_path + ".ogv"):
 						file_type = ".ogv"

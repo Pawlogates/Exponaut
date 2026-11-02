@@ -87,28 +87,40 @@ text_manager_message = "[/]Settings"
 decoration_base_size_multiplier = Vector2(0.455, 1)
 on_hover_message_text = "Not reimplemented after being broken by the refactor. bummer!!"
 
-[node name="btn_quit_to_main_menu" parent="container_buttons" index="9" groups=["UI_button_quit_to_main_menu"] instance=ExtResource("2_0mlty")]
+[node name="btn_extras" parent="container_buttons" index="9" groups=["UI_button_extras"] instance=ExtResource("2_0mlty")]
+z_index = 15
+layout_mode = 2
+theme = ExtResource("3_4o7a4")
+text_manager_message = "[anim_rotate_around_y_fade_out]Extras"
+text_manager_cooldown_create_message = 1.0
+text_manager_cooldown_next_character = 0.1
+text_manager_character_anim_speed_scale = 2.0
+text_manager_character_anim_backwards = true
+decoration_base_size_multiplier = Vector2(0.46, 1)
+on_hover_message_text = "Not reimplemented after being broken by the refactor. bummer!!"
+
+[node name="btn_quit_to_main_menu" parent="container_buttons" index="10" groups=["UI_button_quit_to_main_menu"] instance=ExtResource("2_0mlty")]
 z_index = 20
 layout_mode = 2
 text_manager_message = "[/]Quit to Main Menu"
 decoration_base_size_multiplier = Vector2(0.7, 1)
 on_hover_message_text = "How funny would it be to-"
 
-[node name="btn_quit_game" parent="container_buttons" index="10" groups=["UI_button_quit_game"] instance=ExtResource("2_0mlty")]
+[node name="btn_quit_game" parent="container_buttons" index="11" groups=["UI_button_quit_game"] instance=ExtResource("2_0mlty")]
 z_index = 25
 layout_mode = 2
 text_manager_message = "[/]Quit Game"
 decoration_base_size_multiplier = Vector2(0.44, 1)
 on_hover_message_text = "Thanks for playing Exponaut!"
 
-[node name="btn_close" parent="container_buttons" index="11" groups=["UI_button_close"] instance=ExtResource("2_0mlty")]
+[node name="btn_close" parent="container_buttons" index="12" groups=["UI_button_close"] instance=ExtResource("2_0mlty")]
 z_index = 25
 layout_mode = 2
 text_manager_message = "[/]Close"
 decoration_base_size_multiplier = Vector2(0.4, 1)
 on_hover_message_text = "Closes the MENU. You thought pressing ESC would do that? lil fella how silly of you"
 
-[node name="btn_next_level" parent="container_buttons" index="12" groups=["UI_button_next_level"] instance=ExtResource("2_0mlty")]
+[node name="btn_next_level" parent="container_buttons" index="13" groups=["UI_button_next_level"] instance=ExtResource("2_0mlty")]
 z_index = 25
 layout_mode = 2
 text_manager_message = "[anim_rotate_away_up_right]Next Level"
@@ -117,7 +129,7 @@ text_manager_character_anim_backwards = true
 decoration_base_size_multiplier = Vector2(0.4, 1)
 on_hover_message_text = "I mean I guess this score could be worse..."
 
-[node name="btn_retry" parent="container_buttons" index="13" groups=["UI_button_retry"] instance=ExtResource("2_0mlty")]
+[node name="btn_retry" parent="container_buttons" index="14" groups=["UI_button_retry"] instance=ExtResource("2_0mlty")]
 z_index = 25
 layout_mode = 2
 text_manager_message = "Retry"
@@ -126,7 +138,7 @@ text_manager_character_anim_backwards = true
 decoration_base_size_multiplier = Vector2(0.4, 1)
 on_hover_message_text = "Improve that score!"
 
-[node name="btn_touch_controls" parent="container_buttons" index="14" groups=["UI_button_touch_controls"] instance=ExtResource("2_0mlty")]
+[node name="btn_touch_controls" parent="container_buttons" index="15" groups=["UI_button_touch_controls"] instance=ExtResource("2_0mlty")]
 modulate = Color(0.87798, 0.696571, 0, 1)
 z_index = 25
 layout_mode = 2
@@ -150,6 +162,7 @@ offset_left = 1536.0
 offset_top = 64.0
 offset_right = 1856.0
 offset_bottom = 224.0
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="display_version" index="0"]
 layout_mode = 0
@@ -193,6 +206,7 @@ color = Color(0, 0, 0, 0.364706)
 [connection signal="pressed" from="container_buttons/btn_back_to_overworld" to="." method="_on_btn_back_to_overworld_pressed" binds= [10.0]]
 [connection signal="pressed" from="container_buttons/btn_score_attack_mode" to="." method="_on_btn_enable_score_attack_mode_pressed" binds= [0.5]]
 [connection signal="pressed" from="container_buttons/btn_settings" to="." method="_on_btn_settings_pressed" binds= [2.0]]
+[connection signal="pressed" from="container_buttons/btn_extras" to="." method="_on_btn_extras_pressed"]
 [connection signal="pressed" from="container_buttons/btn_quit_to_main_menu" to="." method="_on_btn_quit_to_main_menu_pressed" binds= [10.0]]
 [connection signal="pressed" from="container_buttons/btn_quit_game" to="." method="_on_btn_quit_game_pressed" binds= [10.0]]
 [connection signal="pressed" from="container_buttons/btn_close" to="." method="_on_btn_close_pressed"]

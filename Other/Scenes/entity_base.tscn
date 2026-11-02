@@ -1,5 +1,6 @@
-[gd_scene load_steps=17 format=3 uid="uid://wgtcgh1uo037"]
+[gd_scene load_steps=19 format=3 uid="uid://wgtcgh1uo037"]
 
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="1_hrlxm"]
 [ext_resource type="Script" uid="uid://bk66d2tjq15q" path="res://Scripts/entity.gd" id="1_wx0ek"]
 [ext_resource type="PackedScene" uid="uid://v151qvyxpbng" path="res://Other/Scenes/sprite.tscn" id="2_1y7wk"]
 [ext_resource type="PackedScene" uid="uid://b2a845i4npe34" path="res://Other/Scenes/animation_general.tscn" id="3_1y7wk"]
@@ -12,6 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://cpt80jo2eec4m" path="res://Other/Scenes/scan_always_active.tscn" id="9_buqog"]
 [ext_resource type="PackedScene" uid="uid://drbm0wuk71bi" path="res://Other/Scenes/scan_stuck.tscn" id="10_5wk4g"]
 [ext_resource type="PackedScene" uid="uid://dsctrhykwjmwb" path="res://Other/Scenes/on_offscreen_spawn_await_onscreen.tscn" id="11_uskie"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7gk3"]
+shader = ExtResource("1_hrlxm")
+shader_parameter/hue_value = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ep4j2"]
 size = Vector2(60, 60)
@@ -27,6 +32,7 @@ size = Vector2(2048, 2048)
 
 [node name="base" type="CharacterBody2D" groups=["entity", "level_object", "persistent"]]
 z_index = -1
+material = SubResource("ShaderMaterial_m7gk3")
 collision_layer = 4
 floor_constant_speed = true
 floor_max_angle = 1.0472

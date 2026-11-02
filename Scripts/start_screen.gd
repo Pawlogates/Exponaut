@@ -8,6 +8,10 @@ func _ready():
 	Globals.gameState_start_screen = true
 	Globals.gameState_levelSet_screen = false
 	Globals.gameState_level = false
+	Globals.gameState_roguelord = true
+	Globals.gameState_tetronaut = false
+	Globals.gameState_entityEditor = false
+	Globals.gameState_memeMode = false
 	Globals.gameState_changed.emit()
 	
 	await Overlay.animation("black_fade_out", 1.0, false, true)
@@ -30,6 +34,8 @@ func _ready():
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	
 	await get_tree().create_timer(1.0, true).timeout
+	
+	Globals.gameState_roguelord = true
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("9"):

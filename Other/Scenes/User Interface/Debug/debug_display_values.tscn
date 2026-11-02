@@ -7,13 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://b5onnei6gn30p" path="res://Other/Scenes/animation_ui.tscn" id="4_qdv36"]
 
 [node name="debug_display_values" type="CanvasLayer" groups=["debug_display_values"]]
-layer = 127
+layer = 102
 script = ExtResource("1_6cpwm")
 
 [node name="names" type="VBoxContainer" parent="."]
 offset_left = 1280.0
 offset_right = 1320.0
 offset_bottom = 736.0
+mouse_filter = 2
 theme = ExtResource("2_osdyr")
 
 [node name="1" type="Label" parent="names"]
@@ -100,6 +101,7 @@ theme_override_font_sizes/font_size = 16
 offset_left = 1568.0
 offset_right = 1608.0
 offset_bottom = 736.0
+mouse_filter = 2
 theme = ExtResource("2_osdyr")
 
 [node name="1" type="Label" parent="values"]
@@ -190,10 +192,11 @@ autostart = true
 offset_left = 1200.0
 offset_right = 1664.0
 offset_bottom = 896.0
+mouse_filter = 2
 color = Color(0.273, 0.12, 0.048, 0.3)
 
 [node name="close" type="Button" parent="."]
-z_index = 25
+z_index = 1003
 material = ExtResource("3_aw5x6")
 anchors_preset = 1
 anchor_left = 1.0
@@ -202,6 +205,42 @@ offset_left = -256.0
 offset_right = -232.0
 offset_bottom = 24.0
 grow_horizontal = 0
+theme = ExtResource("3_me5a5")
+theme_override_font_sizes/font_size = 16
+text = "X"
+
+[node name="bg" type="Button" parent="close"]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -27.0
+offset_top = -3.0
+offset_right = -3.0
+offset_bottom = 21.0
+grow_horizontal = 0
+scale = Vector2(1.25, 1.25)
+mouse_filter = 2
+theme = ExtResource("3_me5a5")
+theme_override_font_sizes/font_size = 16
+text = "X"
+
+[node name="bg2" type="Button" parent="close"]
+modulate = Color(100, 100, 100, 1)
+z_index = -2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -29.0
+offset_top = -5.0
+offset_right = -5.0
+offset_bottom = 19.0
+grow_horizontal = 0
+scale = Vector2(1.4, 1.4)
+mouse_filter = 2
 theme = ExtResource("3_me5a5")
 theme_override_font_sizes/font_size = 16
 text = "X"

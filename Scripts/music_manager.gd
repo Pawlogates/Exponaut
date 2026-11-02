@@ -126,7 +126,7 @@ func _ready():
 		randomize_cooldown_toggle_fade("all")
 		start_cooldown_toggle_fade("all")
 	
-	if Globals.game_state_roguelord:
+	if Globals.gameState_roguelord:
 		if Globals.get_random_bool(33) : layer1.stop()
 		
 		if Globals.get_random_bool(25) : await get_tree().create_timer(1.0, true).timeout

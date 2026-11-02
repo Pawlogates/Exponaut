@@ -88,7 +88,7 @@ var transition_color_active = false
 
 @onready var cooldown_check_fade: Timer = $cooldown_check_fade
 
-var fade_multiplier : float = 1.0
+var fade_multiplier : float = 0.5
 var first_time : bool = true
 
 # Not the case for now: # Note: If the filepath value is left as default ("bg_empty.png"), the layer will be deleted on "_ready()".
@@ -141,7 +141,7 @@ func _ready():
 			if node is Label:
 				node.visible = false
 	
-	fade_multiplier = 20.0
+	#fade_multiplier = 20.0
 	
 	for layer_node_name in list_l_A_node_name:
 		var bg_layer = get_node(layer_node_name)
@@ -158,7 +158,7 @@ func _ready():
 	
 	await get_tree().create_timer(1.0, true).timeout
 	
-	fade_multiplier = 1.0
+	#fade_multiplier = 1.0
 	
 	if randomize_texture_filepath_all:
 		_on_cooldown_randomize_texture_filepath_timeout()
@@ -219,8 +219,9 @@ func on_trigger_bg_change_entered():
 	
 	toggle_layer_id()
 	
-	for trigger in get_tree().get_nodes_in_group("trigger_bg_change"):
-		trigger.modulate = Color.PURPLE
+	if is_inside_tree():
+		for trigger in get_tree().get_nodes_in_group("trigger_bg_change"):
+			trigger.modulate = Color.PURPLE
 	
 	await get_tree().create_timer(0.25, true).timeout
 	bg_update_texture_filepath()
@@ -228,7 +229,7 @@ func on_trigger_bg_change_entered():
 	bg_fade_active = true
 	for trigger in get_tree().get_nodes_in_group("trigger_bg_change"):
 		trigger.modulate = Color.GREEN
-	await get_tree().create_timer(2, true).timeout
+	await get_tree().create_timer(4, true).timeout
 	bg_fade_active = false
 	for trigger in get_tree().get_nodes_in_group("trigger_bg_change"):
 		trigger.modulate = Color.WHITE
@@ -371,6 +372,7 @@ func toggle_layer_id():
 
 
 func bg_update_texture_filepath():
+	if Globals.bg_main_filepath == null : return
 	if not ResourceLoader.exists(Globals.bg_main_filepath) : return
 	
 	Globals.dm("Updating textures for all Background layers.", "LIME_GREEN")

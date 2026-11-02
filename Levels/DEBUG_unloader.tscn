@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3 uid="uid://bx3hv5h7cm0d0"]
+[gd_scene load_steps=118 format=3 uid="uid://bx3hv5h7cm0d0"]
 
 [ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_h8u5g"]
 [ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_ytl2i"]
@@ -23,7 +23,6 @@
 [ext_resource type="PackedScene" uid="uid://cwylhbfoqohrq" path="res://Objects/one_way_up.tscn" id="21_fs5j1"]
 [ext_resource type="PackedScene" uid="uid://do4845rlxd1y4" path="res://Blocks/move_block_v_pause.tscn" id="22_15a1m"]
 [ext_resource type="PackedScene" uid="uid://bdjd80p8f5n7h" path="res://Blocks/move_block_h_pause.tscn" id="23_008a1"]
-[ext_resource type="PackedScene" uid="uid://c6a6e6sqb52cr" path="res://Blocks/move_block_v2.tscn" id="24_shkvn"]
 [ext_resource type="PackedScene" uid="uid://cfv0k77wv0jto" path="res://Blocks/move_block_h2.tscn" id="25_s8nj3"]
 [ext_resource type="PackedScene" uid="uid://fsjwmefaqk18" path="res://Blocks/resetButton_blue.tscn" id="26_j23y6"]
 [ext_resource type="PackedScene" uid="uid://dc4sqs8vg7pni" path="res://Blocks/resetButton_green.tscn" id="27_nb27q"]
@@ -52,7 +51,7 @@
 [ext_resource type="PackedScene" uid="uid://bedqky14s4a01" path="res://Blocks/button_block_green_LEFT.tscn" id="50_ewflj"]
 [ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="51_slbu3"]
 [ext_resource type="PackedScene" uid="uid://dgl6svqvfsnc0" path="res://Blocks/key_block.tscn" id="52_rkspf"]
-[ext_resource type="PackedScene" uid="uid://bms6jdadro303" path="res://Blocks/special_block.tscn" id="53_ykmgg"]
+[ext_resource type="PackedScene" uid="uid://c0vwjaaj5mb71" path="res://Blocks/special_block.tscn" id="53_ykmgg"]
 [ext_resource type="PackedScene" uid="uid://doe182qfejctt" path="res://Objects/Teleporter_blue.tscn" id="54_qw63h"]
 [ext_resource type="PackedScene" uid="uid://qygd1xyixtnc" path="res://Objects/Teleporter_red.tscn" id="55_fa1pu"]
 [ext_resource type="PackedScene" uid="uid://bx654itr3jjdo" path="res://Objects/Teleporter_green.tscn" id="56_1dymg"]
@@ -69,7 +68,7 @@
 [ext_resource type="PackedScene" uid="uid://cs7hc4rry3lqm" path="res://Blocks/button_red.tscn" id="67_aroun"]
 [ext_resource type="PackedScene" uid="uid://drhvrsgn5k85d" path="res://Objects/Decorations/deco_chainLong_V.tscn" id="68_gc083"]
 [ext_resource type="PackedScene" uid="uid://b2r3wvp75fxdf" path="res://Objects/Decorations/deco_chainLong_H.tscn" id="69_ib8gw"]
-[ext_resource type="PackedScene" uid="uid://tro6l8nm38dv" path="res://Blocks/special_block_destructibleCube.tscn" id="70_vqqw7"]
+[ext_resource type="PackedScene" uid="uid://c6a6e6sqb52cr" path="res://Blocks/move_block_v2.tscn" id="70_vqqw7"]
 [ext_resource type="PackedScene" uid="uid://dctah68au68co" path="res://Objects/level_exit.tscn" id="71_8t8gg"]
 [ext_resource type="PackedScene" uid="uid://drcp4ieuafadr" path="res://Blocks/special_block_spikes_L.tscn" id="72_dq66r"]
 [ext_resource type="PackedScene" uid="uid://gpqg0klvbb8f" path="res://Blocks/special_block_spikes_R.tscn" id="73_w732m"]
@@ -168,7 +167,7 @@ scenes/127/scene = ExtResource("19_iflyp")
 scenes/128/scene = ExtResource("20_ocv34")
 scenes/132/scene = ExtResource("22_15a1m")
 scenes/133/scene = ExtResource("23_008a1")
-scenes/134/scene = ExtResource("24_shkvn")
+scenes/134/scene = ExtResource("70_vqqw7")
 scenes/135/scene = ExtResource("25_s8nj3")
 scenes/136/scene = ExtResource("26_j23y6")
 scenes/137/scene = ExtResource("27_nb27q")
@@ -229,7 +228,7 @@ scenes/2/scene = ExtResource("23_008a1")
 scenes/3/scene = ExtResource("25_s8nj3")
 scenes/4/scene = ExtResource("13_0tw5r")
 scenes/5/scene = ExtResource("22_15a1m")
-scenes/6/scene = ExtResource("24_shkvn")
+scenes/6/scene = ExtResource("70_vqqw7")
 scenes/7/scene = ExtResource("50_ewflj")
 scenes/8/scene = ExtResource("51_slbu3")
 scenes/9/scene = ExtResource("49_fu18f")
@@ -347,7 +346,7 @@ layer_4/tile_data = PackedInt32Array(393273, 458752, 12, 589767, 327680, 8053063
 
 [node name="tileset_objects" parent="." index="3" instance=ExtResource("5_tf8vv")]
 position = Vector2(1, 0)
-layer_0/tile_data = PackedInt32Array(-196635, 2, 983040, -458732, 2, 983040, -1114125, 2, 1114112, -1048592, 2, 1048576, -458730, 2, 1245184, -1048552, 2, 1048576, -720901, 6, 1572864, -655365, 6, 1572864, -589829, 6, 1572864, -524293, 6, 1572864, -458757, 6, 1572864, -393221, 6, 1572864, -327685, 6, 1572864, -262149, 6, 1572864, -196613, 6, 1572864, -720907, 6, 1572864, -655371, 6, 1572864, -589835, 6, 1572864, -786419, 6, 1572864, -720883, 6, 1572864, -655347, 6, 1572864, -589811, 6, 1572864, -524275, 6, 1572864, -458739, 6, 1572864, -393203, 6, 1572864, -327667, 6, 1572864, -196602, 6, 1572864, -196622, 6, 1572864, -196621, 6, 1572864, -196620, 6, 1572864, -196619, 6, 1572864, -196618, 6, 1572864, -196617, 6, 1572864, -196616, 6, 1572864, -655356, 6, 1572864, -589820, 6, 1572864, -524284, 6, 1572864, -458748, 6, 1572864, -131065, 6, 1572864, -65529, 6, 1572864, 7, 6, 1572864, -131064, 6, 1572864, -65528, 6, 1572864, 8, 6, 1572864, -131063, 6, 1572864, -65527, 6, 1572864, 9, 6, 1572864)
+layer_0/tile_data = PackedInt32Array(-196635, 2, 983040, -458732, 2, 983040, -1114125, 2, 1114112, -1048592, 2, 1048576, -458730, 2, 1245184, -1048552, 2, 1048576, -720901, 6, 1572864, -655365, 6, 1572864, -589829, 6, 1572864, -524293, 6, 1572864, -458757, 6, 1572864, -393221, 6, 1572864, -327685, 6, 1572864, -262149, 6, 1572864, -196613, 6, 1572864, -720907, 6, 1572864, -655371, 6, 1572864, -589835, 6, 1572864, -786419, 6, 1572864, -720883, 6, 1572864, -655347, 6, 1572864, -589811, 6, 1572864, -524275, 6, 1572864, -458739, 6, 1572864, -393203, 6, 1572864, -327667, 6, 1572864, -196602, 6, 1572864, -196622, 6, 1572864, -196621, 6, 1572864, -196620, 6, 1572864, -196619, 6, 1572864, -196618, 6, 1572864, -196617, 6, 1572864, -196616, 6, 1572864, -655356, 6, 1572864, -589820, 6, 1572864, -524284, 6, 1572864, -458748, 6, 1572864, -131065, 6, 1572864, -65529, 6, 1572864, 7, 6, 1572864, -131064, 6, 1572864, -65528, 6, 1572864, 8, 6, 1572864, -131063, 6, 1572864, -65527, 6, 1572864, 9, 6, 1572864, -720910, 3, 131072, -655374, 3, 131072, -589838, 3, 131072, -720909, 3, 131072, -655373, 3, 131072, -589837, 3, 131072, 13, 3, 131072)
 
 [node name="tileset_objects_precise" parent="." index="4" instance=ExtResource("6_q5g8w")]
 tile_set = SubResource("TileSet_8dv7h")

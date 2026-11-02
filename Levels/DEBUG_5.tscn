@@ -48,12 +48,10 @@ camera_target_zoom = Vector2(8, 8)
 position = Vector2(544, -224)
 message_text = "Press Q or MIDDLE MOUSE BUTTON to open the entity editor! Here, you can customize various aspects of your \"projectile\". See what you made, by pressing X or LEFT MOUSE BUTTON!"
 anim_hide_cooldown = 16.0
-pause_duration = 4.0
 camera_target_zoom = Vector2(8, 8)
 
 [node name="info_sign3" parent="." index="17" instance=ExtResource("10_ropq8")]
 position = Vector2(-1056, -544)
 message_text = "Press Q or MIDDLE MOUSE BUTTON to open the entity editor! Here, you can customize various aspects of your \"projectile\". See what you made, by pressing X or LEFT MOUSE BUTTON!"
 anim_hide_cooldown = 16.0
-pause_duration = 4.0
 camera_target_zoom = Vector2(8, 8)

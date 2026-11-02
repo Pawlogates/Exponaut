@@ -9,11 +9,11 @@ var number_activated : int = 0 # The number of times this trigger was touched by
 @export var randomize_bg_back : bool = false
 @export var randomize_bg_back2 : bool = false
 
-@export_file("*.png") var bg_main_filepath : String = "res://Assets/Graphics/backgrounds/bg_empty.png"
-@export_file("*.png") var bg_front_filepath : String = "res://Assets/Graphics/backgrounds/bg_empty.png"
-@export_file("*.png") var bg_front2_filepath : String = "res://Assets/Graphics/backgrounds/bg_empty.png"
-@export_file("*.png") var bg_back_filepath : String = "res://Assets/Graphics/backgrounds/bg_empty.png"
-@export_file("*.png") var bg_back2_filepath : String = "res://Assets/Graphics/backgrounds/bg_empty.png"
+@export_file("*.png") var bg_main_filepath : String = "res://Assets/Graphics/backgrounds/fg_clouds2.png"
+@export_file("*.png") var bg_front_filepath : String = "res://Assets/Graphics/backgrounds/fg_clouds.png"
+@export_file("*.png") var bg_front2_filepath : String = "res://Assets/Graphics/backgrounds/fg_jungle_alt.png"
+@export_file("*.png") var bg_back_filepath : String = "res://Assets/Graphics/backgrounds/fg_jungle2.png"
+@export_file("*.png") var bg_back2_filepath : String = "res://Assets/Graphics/backgrounds/bg_forest_dark.png"
 
 @export var bg_main_repeat_y : bool = false
 @export var bg_front_repeat_y : bool = false
@@ -32,6 +32,10 @@ var dirpath : String = Globals.d_backgrounds + "/"
 
 
 func _ready():
+	if Globals.gameState_roguelord and not Globals.World.is_nexus:
+		pass
+		
+	
 	if randomize_bg_main:
 		if Globals.get_random_bool(10) : bg_main_filepath = dirpath + "bg_empty.png"
 		else : bg_main_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
@@ -48,7 +52,7 @@ func _ready():
 		if Globals.get_random_bool(10) : bg_back2_filepath = dirpath + "bg_empty.png"
 		else : bg_back2_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
 	
-	await Globals.await_timer(10)
+	await Globals.await_timer(4)
 	
 	monitorable = true
 	monitoring = true

@@ -6,15 +6,15 @@ var major_greenscreen_rate : float = 1
 
 var total_pictures = 20
 var total_common = 10
-var total_audio = 20
-var total_music = 10
+var total_audio = 5
+var total_music = 5
 var total_common_music = 5
-var total_videos = 10
-var total_gifs = 10
-var total_common_gifs = 5
-var total_greenscreens = 10
-var total_major = 10
-var total_background_videos = 10
+var total_videos = 3
+var total_gifs = 3
+var total_common_gifs = 3
+var total_greenscreens = 1
+var total_major = 1
+var total_background_videos = 5
 
 
 @onready var label = $Label

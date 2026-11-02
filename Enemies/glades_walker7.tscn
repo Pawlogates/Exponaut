@@ -822,14 +822,15 @@ _data = {
 
 [node name="glades_walker" instance=ExtResource("1_bgxky")]
 collision_layer = 0
-on_death_effect_thrownAway = true
-on_death_decoration_nodes_effect_thrownAway = true
 collectable = false
 hittable = true
 movement_type = "move_x"
 speed = 50
 family = "enemy"
 damage_from_entity = true
+damage_from_player = true
+damage_to_entity = true
+damage_to_player = true
 pushable_by_entity = false
 pushable_by_player = false
 can_move = true
@@ -854,6 +855,8 @@ on_hit_spawn_entity2_scene_filepath = "uid://1ryqdsnja4rm"
 breakable = true
 start_animation = "none"
 can_change_sprite_anim = true
+on_death_effect_thrownAway = true
+on_death_decoration_nodes_effect_thrownAway = true
 on_alt_walk_alt_show_text = true
 on_alt_walk_alt_text_message = "[anim_rotate_around_y_fade_out]++++++++++"
 on_alt_walk_alt_text_delete_cooldown = 1.0
@@ -871,12 +874,12 @@ self_modulate = Color(1, 1, 6.077, 1)
 sprite_frames = ExtResource("2_103ep")
 animation = &"damage"
 
-[node name="animation_general" parent="sprite" index="9"]
+[node name="animation_general" parent="sprite" index="17"]
 libraries = {
 &"": SubResource("AnimationLibrary_5w5jm")
 }
 
-[node name="animation_color" parent="sprite" index="10"]
+[node name="animation_color" parent="sprite" index="18"]
 libraries = {
 &"": SubResource("AnimationLibrary_recw2")
 }
@@ -891,7 +894,7 @@ z_index = -4
 position = Vector2(15, 2)
 scale = Vector2(0.085, 0.085)
 
-[node name="scan_visible" parent="." index="10"]
+[node name="scan_visible" parent="." index="11"]
 modulate = Color(1, 1, 1, 0.01)
 
 [node name="CollisionShape2D" parent="scan_reset_puzzle_coverage" index="0"]

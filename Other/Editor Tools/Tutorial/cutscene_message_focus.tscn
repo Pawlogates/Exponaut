@@ -1,0 +1,246 @@
+[gd_scene load_steps=9 format=3 uid="uid://cgmk53xcdsmhi"]
+
+[ext_resource type="Script" uid="uid://b6c65hiqa3lmv" path="res://Other/Editor Tools/Tutorial/cutscene_message_focus.gd" id="1_1jfg4"]
+[ext_resource type="PackedScene" uid="uid://iqc2mtekiuud" path="res://Other/Editor Tools/Text Manager/text_manager_tool.tscn" id="2_sf5el"]
+[ext_resource type="PackedScene" uid="uid://wy6nwo2heb78" path="res://Objects/Decorations/shadow_line.tscn" id="3_td07m"]
+[ext_resource type="Theme" uid="uid://d14ynkscdpslh" path="res://Other/Themes/main.tres" id="4_qn3wc"]
+[ext_resource type="PackedScene" uid="uid://dux1wg1jiqqc2" path="res://Objects/Decorations/shadow_line_double.tscn" id="5_3mj01"]
+
+[sub_resource type="Animation" id="Animation_c28ke"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("focus_root/focus:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(10, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("focus_root/focus:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(10, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_qn3wc"]
+resource_name = "zoom_in_fade_in"
+length = 4.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("focus_root/focus:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(10, -0.25, 0, 0.25, 0, 1, -5, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 4)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("focus_root/focus:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(10, -0.25, 0, 0.25, 0, 1, -5, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 4)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s14yv"]
+_data = {
+&"RESET": SubResource("Animation_c28ke"),
+&"zoom_in_fade_in": SubResource("Animation_qn3wc")
+}
+
+[node name="cutscene_message_focus" type="Node2D" groups=["cutscene"]]
+z_index = 2001
+script = ExtResource("1_1jfg4")
+
+[node name="message_main" parent="." instance=ExtResource("2_sf5el")]
+offset_left = -1024.0
+offset_top = -320.0
+offset_right = 1024.0
+offset_bottom = 192.0
+text_full = "[anim_fade_in_down]example message[anim_rotate_around_y_fade_out]123456789"
+text_animation_sync = false
+cooldown_next_character = -1.0
+cooldown_create_message = 1.0
+character_anim_backwards = true
+character_bg_simple = true
+
+[node name="animation_cutscene" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_s14yv")
+}
+
+[node name="focus_root" type="Node2D" parent="."]
+
+[node name="focus" type="Node2D" parent="focus_root"]
+scale = Vector2(10, 10)
+
+[node name="shadow" parent="focus_root/focus" instance=ExtResource("3_td07m")]
+scale = Vector2(14.6221, 17.7709)
+
+[node name="shadow2" parent="focus_root/focus" instance=ExtResource("3_td07m")]
+rotation = -0.393236
+scale = Vector2(14.6221, 17.7709)
+
+[node name="shadow3" parent="focus_root/focus" instance=ExtResource("3_td07m")]
+rotation = -1.06516
+scale = Vector2(14.6221, 17.7709)
+
+[node name="shadow4" parent="focus_root/focus" instance=ExtResource("3_td07m")]
+rotation = -1.75713
+scale = Vector2(14.6221, 17.7709)
+
+[node name="shadow5" parent="focus_root/focus" instance=ExtResource("3_td07m")]
+offset_left = 1.52588e-05
+offset_right = 1.52588e-05
+rotation = -3.00803
+scale = Vector2(14.6221, 17.7709)
+
+[node name="shadow6" parent="focus_root/focus" instance=ExtResource("3_td07m")]
+rotation = -3.82159
+scale = Vector2(14.6221, 17.7709)
+
+[node name="shadow7" parent="focus_root/focus" instance=ExtResource("3_td07m")]
+offset_top = -6.10352e-05
+offset_bottom = -6.10352e-05
+rotation = -5.02088
+scale = Vector2(14.6221, 17.7709)
+
+[node name="ColorRect" type="ColorRect" parent="focus_root/focus"]
+offset_left = 844.0
+offset_top = -4214.0
+offset_right = 6290.0
+offset_bottom = 4420.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="focus_root/focus"]
+offset_left = -7673.0
+offset_top = -9948.8
+offset_right = 4211.0
+offset_bottom = -1314.8
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="focus_root/focus"]
+offset_left = -13829.8
+offset_top = -2588.8
+offset_right = -1945.8
+offset_bottom = 6045.2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="focus_root/focus"]
+offset_left = -4089.0
+offset_top = 1251.2
+offset_right = 7795.0
+offset_bottom = 9885.2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="focus_root/focus"]
+offset_left = 824.5
+offset_top = 506.8
+offset_right = 5208.5
+offset_bottom = 2548.8
+rotation = 1.15363
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="focus_root/focus"]
+offset_left = -99.8001
+offset_top = 1444.9
+offset_right = 4284.2
+offset_bottom = 3486.9
+rotation = 2.40246
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="focus_root/focus"]
+offset_left = -1029.9
+offset_top = 595.0
+offset_right = 3354.1
+offset_bottom = 2637.0
+rotation = 3.22416
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="focus_root/focus"]
+offset_left = -1194.0
+offset_top = -559.2
+offset_right = 3190.0
+offset_bottom = 1482.8
+rotation = 4.30286
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="focus_root/focus"]
+offset_left = 83.0
+offset_top = -1119.5
+offset_right = 4467.0
+offset_bottom = 922.5
+rotation = 5.15496
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="btn_continue" type="Button" parent="."]
+z_index = 3001
+offset_left = -128.0
+offset_top = 96.0
+offset_right = 128.0
+offset_bottom = 160.0
+theme = ExtResource("4_qn3wc")
+text = "Click to continue..."
+
+[node name="shadow" parent="btn_continue" instance=ExtResource("5_3mj01")]
+z_index = -6
+layout_mode = 0
+offset_left = -20.0
+offset_top = 48.0
+offset_right = -20.0
+offset_bottom = 48.0
+scale = Vector2(1.6, 0.75)
+
+[node name="shadow2" parent="btn_continue" instance=ExtResource("5_3mj01")]
+modulate = Color(1, 1, 1, 0.227451)
+z_index = 5
+layout_mode = 0
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 8.0
+offset_bottom = 28.0
+scale = Vector2(1.33, 0.75)
+
+[node name="bg_rect" type="ColorRect" parent="btn_continue"]
+z_index = -5
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 258.0
+offset_bottom = 66.0
+mouse_filter = 2
+color = Color(0.43, 0.43, 0.43, 0.662745)
+
+[node name="bg_shadow" parent="." instance=ExtResource("5_3mj01")]
+modulate = Color(1, 1, 1, 0.368627)
+offset_left = -575.0
+offset_top = -280.0
+offset_right = -575.0
+offset_bottom = -280.0
+scale = Vector2(6, 4)
+
+[connection signal="pressed" from="btn_continue" to="." method="_on_btn_continue_pressed"]

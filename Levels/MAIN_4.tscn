@@ -43,7 +43,7 @@ scale = Vector2(0.25, 0.25)
 layer_2/tile_data = PackedInt32Array(-1245147, 458752, 17, -1310683, 589824, 17, -1376219, 589824, 17, -1638362, 524288, 17, -1114072, 524288, 17, -1048536, 720896, 17, -1245144, 458752, 17, -1179608, 655360, 17, -720856, 589824, 17, -1179629, 458752, 17, -1114093, 720896, 17, -1048557, 458752, 17, -983021, 720896, 17, -655341, 589824, 17, -720877, 720896, 17, -851924, 720896, 17, -4063202, 524288, 17, -4063201, 458752, 17, -3997665, 589824, 17, -3538909, 458752, 17, -3145691, 524288, 17, -3080155, 589824, 17, -3407834, 458752, 17, -3342298, 720896, 17, -3801048, 720896, 17, -3932118, 524288, 17, -3932117, 720896, 17, -4063186, 655360, 17)
 
 [node name="tileset_objects" parent="." index="3" instance=ExtResource("3_v8lxj")]
-layer_0/tile_data = PackedInt32Array(-65514, 0, 589824, -131063, 1, 65536, -983031, 1, 65536)
+layer_0/tile_data = PackedInt32Array(-65514, 3, 131072, -131063, 1, 65536, -983031, 1, 65536)
 
 [node name="tileset_objects_precise" parent="." index="4" instance=ExtResource("4_pm605")]
 layer_0/tile_data = PackedInt32Array(-3735491, 1, 262144, -3080132, 3, 327680, -3342278, 3, 327680)
@@ -262,3 +262,5 @@ position = Vector2(1344, -192)
 scale = Vector2(6, 8)
 reset_camera_offset = true
 reset_camera_zoom = true
+
+[connection signal="area_entered" from="tileset_objects/LevelExit" to="tileset_objects/LevelExit" method="_on_area_entered"]

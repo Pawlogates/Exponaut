@@ -14,7 +14,7 @@ func _physics_process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	
 	
-	if Globals.is_valid_entity(area, ["entity"]):
+	if Globals.is_node_valid_entity(area, ["entity"]):
 		
 		if active : return
 		
@@ -25,7 +25,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		
 		entities_inside.append(target)
 	
-	elif Globals.is_valid_entity(area, ["Player"]):
+	elif Globals.is_node_valid_entity(area, ["Player"]):
 		
 		for entity in entities_inside:
 			if not is_instance_valid(entity) : continue

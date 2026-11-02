@@ -6,16 +6,16 @@
 [node name="gem_level_portal" instance=ExtResource("1_vjqak")]
 collectable = false
 hittable = true
-health_value = 25
+health_value = 1
 damage_from_player = true
 ignore_gravity = false
-on_hit_death = true
+on_death_rotate_sprite_range = [-30, 30]
 breakable = true
 breakable_advanced_portal_on_death_open = true
-breakable_advanced_portal_level_id = "MAIN_1"
+breakable_advanced_portal_level_id = "random"
 on_hit_gain_movement = "normal"
-on_death_anim_name = "general/rotate_away_up_right_scale_up"
-on_hit_disable_anim = true
+on_death_block_movement = true
+on_death_anim_name = "general/rotate_away_up_right"
 entity_name = "gem_level_portal"
 entity_type = "box"
 

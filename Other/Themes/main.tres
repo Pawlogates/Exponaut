@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=2 format=3 uid="uid://d14ynkscdpslh"]
 
-[ext_resource type="FontFile" uid="uid://d1oohuvc70avn" path="res://Other/Fonts/Saira_SemiExpanded-Regular.ttf" id="1_q1pjd"]
+[ext_resource type="FontFile" uid="uid://lvrd1x5lxqb8" path="res://Other/Fonts/SairaStencil_SemiCondensed-Medium.ttf" id="1_q1pjd"]
 
 [resource]
 default_font = ExtResource("1_q1pjd")

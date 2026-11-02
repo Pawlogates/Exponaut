@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3 uid="uid://pi4k0pevr5lr"]
+[gd_scene load_steps=118 format=3 uid="uid://pi4k0pevr5lr"]
 
 [ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_juslg"]
 [ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_mgyby"]
@@ -37,7 +37,6 @@
 [ext_resource type="PackedScene" uid="uid://do8d15pixb6ma" path="res://Objects/one_way_down.tscn" id="35_o1f57"]
 [ext_resource type="PackedScene" uid="uid://1vv072mxshuv" path="res://Blocks/special_block_toggleBlock_active.tscn" id="36_6sj7i"]
 [ext_resource type="PackedScene" uid="uid://rbwrv3rfagoa" path="res://Blocks/special_block_toggleBlock_inactive.tscn" id="37_lbbgr"]
-[ext_resource type="PackedScene" uid="uid://dokdy1bmohvt8" path="res://Blocks/conveyorBelt_L_start.tscn" id="38_n78br"]
 [ext_resource type="PackedScene" uid="uid://d4gmvberj3p4w" path="res://Objects/checkpoint.tscn" id="39_liph8"]
 [ext_resource type="PackedScene" uid="uid://dy5qma6ff8yd" path="res://Blocks/conveyorBelt_L_middle.tscn" id="40_1ubq7"]
 [ext_resource type="PackedScene" uid="uid://p6n1l7q1hpaw" path="res://Blocks/conveyorBelt_L_end.tscn" id="41_61tal"]
@@ -51,7 +50,7 @@
 [ext_resource type="PackedScene" uid="uid://bedqky14s4a01" path="res://Blocks/button_block_green_LEFT.tscn" id="49_f2ojd"]
 [ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="50_4pbm7"]
 [ext_resource type="PackedScene" uid="uid://dgl6svqvfsnc0" path="res://Blocks/key_block.tscn" id="51_jfhkf"]
-[ext_resource type="PackedScene" uid="uid://bms6jdadro303" path="res://Blocks/special_block.tscn" id="52_uwy6h"]
+[ext_resource type="PackedScene" uid="uid://c0vwjaaj5mb71" path="res://Blocks/special_block.tscn" id="52_uwy6h"]
 [ext_resource type="PackedScene" uid="uid://doe182qfejctt" path="res://Objects/Teleporter_blue.tscn" id="53_xokwd"]
 [ext_resource type="PackedScene" uid="uid://qygd1xyixtnc" path="res://Objects/Teleporter_red.tscn" id="54_kchej"]
 [ext_resource type="PackedScene" uid="uid://bx654itr3jjdo" path="res://Objects/Teleporter_green.tscn" id="55_ngjr5"]
@@ -68,7 +67,7 @@
 [ext_resource type="PackedScene" uid="uid://cs7hc4rry3lqm" path="res://Blocks/button_red.tscn" id="66_hchr0"]
 [ext_resource type="PackedScene" uid="uid://drhvrsgn5k85d" path="res://Objects/Decorations/deco_chainLong_V.tscn" id="67_rju3q"]
 [ext_resource type="PackedScene" uid="uid://b2r3wvp75fxdf" path="res://Objects/Decorations/deco_chainLong_H.tscn" id="68_x0ytu"]
-[ext_resource type="PackedScene" uid="uid://tro6l8nm38dv" path="res://Blocks/special_block_destructibleCube.tscn" id="69_nnj5f"]
+[ext_resource type="PackedScene" uid="uid://dokdy1bmohvt8" path="res://Blocks/conveyorBelt_L_start.tscn" id="69_nnj5f"]
 [ext_resource type="PackedScene" uid="uid://dctah68au68co" path="res://Objects/level_exit.tscn" id="70_4e54g"]
 [ext_resource type="PackedScene" uid="uid://drcp4ieuafadr" path="res://Blocks/special_block_spikes_L.tscn" id="71_g0hvq"]
 [ext_resource type="PackedScene" uid="uid://gpqg0klvbb8f" path="res://Blocks/special_block_spikes_R.tscn" id="72_p26s5"]
@@ -119,7 +118,7 @@ scenes/15/scene = ExtResource("31_amavs")
 scenes/16/scene = ExtResource("32_hw8fi")
 scenes/35/scene = ExtResource("36_6sj7i")
 scenes/36/scene = ExtResource("37_lbbgr")
-scenes/39/scene = ExtResource("38_n78br")
+scenes/39/scene = ExtResource("69_nnj5f")
 scenes/40/scene = ExtResource("40_1ubq7")
 scenes/41/scene = ExtResource("41_61tal")
 scenes/42/scene = ExtResource("42_5robt")
@@ -238,7 +237,7 @@ scenes/11/scene = ExtResource("51_jfhkf")
 scenes/12/scene = ExtResource("36_6sj7i")
 scenes/13/scene = ExtResource("37_lbbgr")
 scenes/14/scene = ExtResource("84_fwqas")
-scenes/17/scene = ExtResource("38_n78br")
+scenes/17/scene = ExtResource("69_nnj5f")
 scenes/18/scene = ExtResource("40_1ubq7")
 scenes/19/scene = ExtResource("41_61tal")
 scenes/20/scene = ExtResource("42_5robt")
@@ -322,9 +321,10 @@ sources/12 = SubResource("TileSetScenesCollectionSource_0s6s8")
 [node name="World" instance=ExtResource("1_juslg")]
 
 [node name="tileset_main" parent="." index="0" instance=ExtResource("2_mgyby")]
-layer_0/tile_data = PackedInt32Array(131071, 65536, 0, 65536, 65536, 0, 131070, 65536, 0, 131069, 65536, 0, 65537, 65536, 0, 65538, 65536, 0, 131068, 0, 0, 65539, 131072, 0, 196604, 0, 1, 131075, 131072, 1, 196611, 131072, 2, 196605, 65536, 1, 196606, 65536, 1, 196607, 65536, 1, 131072, 65536, 1, 131073, 65536, 1, 131074, 65536, 1, 262143, 65536, 2, 196608, 65536, 2, 196609, 65536, 2, 196610, 65536, 2, 262140, 0, 2, 262141, 65536, 2, 262142, 65536, 2)
+layer_0/tile_data = PackedInt32Array(262125, 131072, 1, 327661, 131072, 1, 262126, 131072, 1, 327662, 131072, 1, 262127, 131072, 1, 327663, 131072, 1, 393189, 131072, 1, 393190, 131072, 1, 393191, 131072, 1, 393192, 131072, 1, 393193, 131072, 1, 393194, 131072, 1, 393195, 131072, 1, 393196, 131072, 1, 393197, 131072, 1, 393198, 131072, 1, 393199, 131072, 1, 393200, 131072, 1, 393201, 131072, 1, 393202, 131072, 1, 393203, 131072, 1, 393204, 131072, 1, 393205, 131072, 1)
 
 [node name="tileset_objects" parent="." index="1" instance=ExtResource("3_fjyeo")]
+layer_0/tile_data = PackedInt32Array(-393219, 3, 131072, -327675, 3, 131072, -393213, 3, 131072, -524287, 3, 131072, -393209, 3, 131072, -393208, 3, 131072, -393207, 3, 131072, -393206, 3, 131072, -393205, 3, 131072, -393204, 3, 131072, -524283, 3, 131072, -524282, 3, 131072, -524281, 3, 131072, -524280, 3, 131072, -720893, 3, 131072, -720892, 3, 131072, -720891, 3, 131072, -720890, 3, 131072, -655353, 3, 131072, -655352, 3, 131072, -655351, 3, 131072, -655350, 3, 131072, -655349, 3, 131072, -655348, 3, 131072, -589811, 3, 131072, -589810, 3, 131072, -589809, 3, 131072, -196603, 3, 131072, -196602, 3, 131072, -196601, 3, 131072, -196600, 3, 131072, -196599, 3, 131072, -196598, 3, 131072, -196597, 3, 131072, -196596, 3, 131072, -196595, 3, 131072, -196594, 3, 131072, -458761, 3, 131072, -393225, 3, 131072, -327689, 3, 131072, -262153, 3, 131072, -196617, 3, 131072, -131081, 3, 131072, -65545, 3, 131072, -9, 3, 131072)
 
 [node name="tileset_main_precise" parent="." index="2" instance=ExtResource("4_cpsnd")]
 

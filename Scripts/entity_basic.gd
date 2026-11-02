@@ -392,6 +392,7 @@ var never_unload : bool = false
 @export var collidable_cooldown = 0.05
 
 @export var on_death_rotate_sprite : int = 0
+@export var on_death_rotate_sprite_range : Array = [-1, -1]
 @export var hittable_if_dead : bool = false
 
 # Behavior triggered on entity death:
@@ -1044,6 +1045,7 @@ func remove_if_corpse():
 
 # Executes on entity being added to the scene tree.
 func basic_on_spawn():
+	print("ON SPAWN")
 	if is_instance_valid(glow_light):
 		if sprite_glow_light : glow_light.visible = true
 		else : glow_light.queue_free()
@@ -1057,7 +1059,7 @@ func basic_on_spawn():
 	if direction_active_x < 0 : scan_ledge.position.x = -32
 	elif direction_active_x > 0 : scan_ledge.position.x = 32
 	
-	basic_on_inactive()
+	#basic_on_inactive()
 	
 	delete_unneeded_nodes()
 	
@@ -1111,6 +1113,7 @@ func basic_on_spawn():
 
 # Executes on entity entering the camera view.
 func basic_on_inactive():
+	print(entity_editor_preview, " ", always_active, " ", is_ready)
 	if entity_editor_preview : return
 	if always_active : return
 	if not is_ready : print("Attempted to set an entity state to inactive, but the entity was not yet ready (its 'is_ready' property is false).") ; return
@@ -1150,15 +1153,16 @@ func basic_on_inactive():
 
 # Executes on entity leaving the camera view.
 func basic_on_active():
+	print("ON ACTIVE ATTEMPT")
 	if entity_editor_preview : return
 	if dead or collected : return
 	if not enabled : return
-	
+	print("ON ACTIVE")
 	Globals.dm(str("Entity %s has been made ACTIVE." % entity_name), "ORANGE")
 	
 	set_process(true)
 	set_physics_process(true)
-	
+	print("ON ACTIVE FR")
 	#set_process_input(true)
 	#set_process_internal(true)
 	#set_process_unhandled_input(true)
@@ -1269,7 +1273,7 @@ func delete_unneeded_nodes():
 		$scan_ledge.queue_free()
 	
 	if not can_move:
-		$scan_stuck.queue_free()
+		if is_instance_valid(scan_stuck) : scan_stuck.queue_free()
 
 
 func save():

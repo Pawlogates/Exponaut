@@ -503,13 +503,10 @@ _data = {
 &"rotate_around_y_fade_out": SubResource("Animation_75qk4")
 }
 
-[node name="togglebot" instance=ExtResource("1_6qv3i")]
+[node name="togglebot" groups=["randomized_entity"] instance=ExtResource("1_6qv3i")]
 collision_layer = 0
-on_death_effect_thrownAway = true
-on_death_decoration_nodes_effect_thrownAway = true
 collectable = false
 hittable = true
-health_value = 100
 score_value = 100
 movement_type = "move_x"
 speed = 100
@@ -529,18 +526,20 @@ anim_alternate_walk = true
 anim_alternate_walk_hittable_only_during = true
 start_animation = "none"
 can_change_sprite_anim = true
+on_death_effect_thrownAway = true
+on_death_decoration_nodes_effect_thrownAway = true
 idle_sfx = true
 idle_sfx_randomize_cooldown = true
 on_wall_sprite_anim_reflect_straight = true
 entity_name = "togglebot"
 entity_type = "enemy"
 
-[node name="sprite" parent="." index="0"]
+[node name="sprite" parent="." index="1"]
 sprite_frames = ExtResource("2_obhb2")
-animation = &"walk_alt"
-frame_progress = 0.0560121
+animation = &"walk"
+frame_progress = 0.610132
 
-[node name="animation_general" parent="sprite" index="9"]
+[node name="animation_general" parent="sprite" index="17"]
 libraries = {
 &"": SubResource("AnimationLibrary_5w5jm")
 }
@@ -561,4 +560,4 @@ modulate = Color(1, 1, 1, 0.01)
 [node name="CollisionShape2D" parent="scan_reset_puzzle_coverage" index="0"]
 debug_color = Color(0.87254, 0.318312, 0.37752, 0)
 
-[node name="entity_randomizator" parent="." index="27" instance=ExtResource("4_obhb2")]
+[node name="entity_randomizator" parent="." index="24" instance=ExtResource("4_obhb2")]

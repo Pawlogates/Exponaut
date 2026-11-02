@@ -1,5 +1,12 @@
 extends Area2D
 
+@onready var animation_level_portal: AnimationPlayer = $animation_level_portal
+@onready var portal_orb_up: AnimatedSprite2D = $portal_orb_up
+@onready var portal_orb_down: AnimatedSprite2D = $portal_orb_down
+@onready var sfx_manager: Node2D = $sfx_manager
+
+var display_level_info : Node
+
 var active = false
 var entered = false
 
@@ -7,89 +14,57 @@ var entered = false
 var level_filePath : String = "none"
 @export var particle_quantity = 25
 
-var level_info : Array
-
-var shrineGem_portal_level_number = -1
-var level_displayedName = "unassigned"
-var topRankScore = -1
-var level_completionState = -1
-var level_score = -1
-
-var level_rank = "D"
-var level_rank_value = 1
-
 @export var checkpoint_offset = Vector2(320, -64)
 
+var cooldown_open_portal : float = 10.0
+
 func _ready():
+	cooldown_open_portal = 7.5 + randf_range(0.01, 2.5)
+	
 	#if Globals.level_number == -1 : level_id = "DEBUG_7"
 	
 	await get_tree().create_timer(0.5, true).timeout
 	
 	if level_id == "random":
 		level_filePath = "res://Levels/" + Globals.get_files("res://Levels/").pick_random()
-		#level_info = SaveData.get("info_"+level_id)
-		#shrineGem_portal_level_number = int(level_id.split("_")[-1])
-		level_displayedName = level_filePath.replace(".tscn", "")
-		#topRankScore = SaveData.get("info_"+level_id)[4]
-		#level_completionState = SaveData.get("saved_"+level_id)[0]
-		#level_score = SaveData.get("saved_"+level_id)[1]
-		#level_rank = SaveData.calculate_rank_level(level_id)[0]
 	
 	else:
 		level_filePath = str("res://Levels/%s.tscn" % level_id)
-		level_info = SaveData.get("info_"+level_id)
-		shrineGem_portal_level_number = int(level_id.split("_")[-1])
-		level_displayedName = SaveData.get("info_"+level_id)[0]
-		topRankScore = SaveData.get("info_"+level_id)[4]
-		level_completionState = SaveData.get("saved_"+level_id)[0]
-		level_score = SaveData.get("saved_"+level_id)[1]
-		level_rank = SaveData.calculate_rank_level(level_id)[0]
-	
-	print(level_rank)
-	print(level_score)
-	print(level_displayedName)
 	
 	#level_completionState = LevelTransition.get_node("%SaveData").get("state_" + level_id)
 	#level_score = LevelTransition.get_node("%SaveData").get("score_" + level_id)
 	
-	%rank.text = str(level_rank)
-	print(level_rank)
-	print(%rank.text)
-	%score.text = str(level_score)
-	%name.text = str(level_displayedName)
-	
-	if level_completionState == 0:
-		pass
-	elif level_completionState == 1:
-		%icon_levelFinished.visible = true
-		%unbeaten_label.visible = false
-	elif level_completionState == 2:
-		%icon_levelAllBigApplesCollected.visible = true
-		%unbeaten_label.visible = false
-	elif level_completionState == 3:
-		%icon_levelAllCollectiblesCollected.visible = true
-		%unbeaten_label.visible = false
-	
-	
 	for particle in particle_quantity:
 		var portal_particle = Globals.scene_portal_particle.instantiate()
 		portal_particle.position = Vector2(randf_range(-5000, 5000), randf_range(-5000, 5000))
+		portal_particle.cooldown_death = cooldown_open_portal
 		#portal_particle.modulate.b = randf_range(0.1, 1)
 		add_child(portal_particle)
 	
-	if not Globals.gameState_debug and not Globals.debug_mode : await get_tree().create_timer(10, false).timeout
+	if Globals.debug_mode : await get_tree().create_timer(2.5, false).timeout
+	else : await get_tree().create_timer(cooldown_open_portal, false).timeout
 	
-	$AnimationPlayer.play("portal_open")
-	$AnimationPlayer2.play("fadeIn_info")
+	active = true
+	
+	animation_level_portal.play("portal_open")
+	sfx_manager.sfx_play(Globals.sfx_medium_effect1, 4, 1)
+	
+	display_level_info = load("res://Objects/object_level_info.tscn").instantiate()
+	display_level_info.position = position
+	display_level_info.position.y += -320
+	display_level_info.level_filePath = level_filePath
+	display_level_info.level_id = level_id
+	Globals.World.add_child(display_level_info)
 
-#func _process(delta: float) -> void:
-	#pass
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("alt"):
+		active = true
 
 
 func _on_area_entered(area):
-	if Globals.level_time_seconds < 30 : return
+	if Globals.level_time_seconds < 15 : return
 	
-	if not active and not Globals.gameState_debug and not Globals.debug_mode:
+	if not active:
 		print("Entered a shrine portal but it was inactive.")
 		return
 	
@@ -107,7 +82,16 @@ func _on_area_entered(area):
 	print("portal offset: ", checkpoint_offset)
 	checkpoint_activated(checkpoint_offset)
 	
-	Globals.change_main_scene(level_filePath)
+	if Globals.gameState_roguelord:
+		if not Globals.World.is_nexus:
+			Globals.next_level_filepath = level_filePath
+			Globals.change_main_scene(Globals.scene_biome_transition_items)
+		
+		else:
+			Globals.change_main_scene(level_filePath)
+	
+	else:
+		Globals.change_main_scene(level_filePath)
 
 #func _physics_process(delta: float) -> void:
 	#print(level_info)
@@ -119,10 +103,6 @@ func checkpoint_activated(pos_offset : Vector2 = Vector2(320, -64)):
 		if Globals.Player.velocity.x <= 0 : entered_direction = 1
 		else : entered_direction = -1
 		SaveData.save_playerData(true, position + Vector2(pos_offset.x * entered_direction, pos_offset.y)) # The argument affects whether or not the saved overworld position will also be updated.
-
-
-func _on_timer_timeout():
-	active = true
 
 
 #SAVE

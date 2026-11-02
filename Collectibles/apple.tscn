@@ -27,3 +27,6 @@ modulate = Color(1, 1, 1, 0.01)
 
 [node name="CollisionShape2D" parent="scan_reset_puzzle_coverage" index="0"]
 debug_color = Color(0, 0.6, 0.7, 0.01)
+
+[node name="scan_stuck" parent="." index="21"]
+scale = Vector2(0.45, 0.45)

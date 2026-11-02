@@ -191,6 +191,8 @@ const sfx_medium_effect2 : String = d_sfx + "/" + "medium_effect2.wav"
 const sfx_medium_effect3 : String = d_sfx + "/" + "medium_effect3.wav"
 const sfx_medium_effect4 : String = d_sfx + "/" + "medium_effect4.wav"
 
+const l_sfx : Array = [sfx_player_jump, sfx_player_wall_jump, sfx_player_shoot, sfx_player_damage, sfx_player_heal, sfx_mechanical, sfx_mechanical3, sfx_powerUp, sfx_powerUp2, sfx_beam_enabled, sfx_combo_streak_finished, sfx_combo_tier_increased, sfx_electric_disabled2, sfx_effect_teleport, sfx_collect3, sfx_slash, sfx_break, sfx_footstep_mechanical, sfx_secret]
+
 
 # Other files:
 const material_rainbow = preload("res://Other/Materials/rainbow.tres")
@@ -251,6 +253,7 @@ const scene_animation_gear = preload("res://Other/Scenes/animation_gear.tscn")
 var scene_menu_main = load("res://Other/Scenes/User Interface/Menus/menu_main.tscn")
 var scene_menu_settings = load("res://Other/Scenes/User Interface/Menus/menu_settings.tscn")
 var scene_menu_select_levelSet = load("res://Other/Scenes/User Interface/Menus/menu_select_levelSet.tscn")
+var scene_menu_extras = load("res://Other/Scenes/User Interface/Menus/menu_extras.tscn")
 var scene_effect_score_value = load("res://Other/Scenes/display_score.tscn")
 var scene_effect_combo_score_value = load("res://Other/Scenes/display_combo_score.tscn")
 var scene_effect_score_bonus = load("res://Other/Scenes/score_value.tscn")
@@ -290,9 +293,11 @@ var entity_editor_icon_on_timeout_death_cooldown = "res://Assets/Graphics/icons/
 
 # Entity editor - [END]
 
-var scene_start_area = preload("res://Levels/overworld_factory.tscn")
-var scene_starship_nexus = load("res://Levels/nexus_starship.tscn")
-var scene_first_level = preload("res://Levels/MAIN_1.tscn")
+var scene_start_area = "res://Levels/overworld_factory.tscn"
+var scene_starship_nexus = "res://Levels/nexus_starship.tscn"
+var scene_first_level = "res://Levels/MAIN_1.tscn"
+
+var scene_biome_transition_items = "res://Levels/nexus_transition_items.tscn"
 
 
 # Various lists (General):
@@ -308,7 +313,7 @@ func _ready() -> void:
 	
 	# Entity Editor - [START]
 	
-	if false:
+	if gameState_roguelord:
 		var f_entity_editor_preview = load("res://Other/Scenes/entity_editor_preview.tscn").instantiate()
 		f_entity_editor_preview.entity_editor_preview = true
 		
@@ -398,7 +403,13 @@ func _ready() -> void:
 	
 	Globals.server_to_dirpath(Globals.d_recordings_online)
 
+
+signal LMB
+
 func _physics_process(delta):
+	if Input.is_action_just_pressed("LMB"):
+		LMB.emit()
+	
 	get_mouse_position()
 	handle_zoom(delta)
 	
@@ -410,12 +421,14 @@ func _physics_process(delta):
 		SaveData.player_name = "none"
 		
 		if debug_mode:
-			message_debug("Debug mode is active.")
+			message("Debug mode activated. You can toggle debug player movement with ALT + C, as well as use numerous debug helper features, by pressing 1, 2, 3, etc. while holding the ALT key.", 0, Vector2(0, -584), 16, 2)
+			message_debug("Debug mode enabled.")
 			Overlay.animation("white_fade_out", 2.0)
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			
 		else:
-			message_debug("Debug mode is disabled.")
+			message("Debug mode disabled.")
+			message_debug("Debug mode disabled.")
 			Overlay.animation("black_fade_out", 2.0)
 			Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 		
@@ -426,12 +439,14 @@ func _physics_process(delta):
 		gameState_debug = opposite_bool(gameState_debug)
 		
 		if gameState_debug:
+			message("Debug game state activated. You now have access to (among other things) general debug commands triggered by pressing the NUMBER KEYS. The effect of each NUMBER KEY is context-sensitive, and changes most often when the main scene is changed (like entering a LEVEL from a MENU).", 0, Vector2(0, -640), 16, 2)
 			message_debug("Debug game state is active.")
 			Overlay.animation("white_fade_out", 2.0)
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			
 		else:
-			message_debug("Debug game state is disabled.")
+			message("Debug game state disabled.")
+			message_debug("Debug game state is inactive.")
 			Overlay.animation("black_fade_out", 2.0)
 			Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	
@@ -439,7 +454,9 @@ func _physics_process(delta):
 		get_tree().debug_collisions_hint = opposite_bool(get_tree().debug_collisions_hint)
 		dm("Debug collision visibility has been set to: " + str(get_tree().debug_collisions_hint), clamp(int(get_tree().debug_collisions_hint) * 5, 1, 5))
 		
-		if World.has_node("background") : World.get_node("background").queue_free()
+		if is_instance_valid(World):
+			if World.has_node("background"):
+				World.get_node("background").queue_free()
 
 func _input(event: InputEvent) -> void:
 	handle_actions() # Handles global functions executed on triggering an action.
@@ -452,7 +469,8 @@ func _input(event: InputEvent) -> void:
 func handle_actions():
 	if Input.is_action_just_pressed("restart"):
 		if not Input.is_action_pressed("alt"):
-			reload_level_scene(false)
+			if not (gameState_entityEditor and not Input.is_action_pressed("ctrl")):
+				reload_level_scene(false)
 	
 	if Input.is_action_just_pressed("menu_start_screen"):
 		change_main_scene(scene_start_screen)
@@ -888,13 +906,15 @@ var gameState_start_screen = false
 var gameState_debug = true # This should only ever be equal to "true" if the game is currently being edited.
 
 var gameState_typing = false # Should be true when the player is inputting text. Used to block the function of "letter" keys, like "P", used to pause the game.
-var gameState_justStarted = true
+var gameState_justStarted = true # This is only true if the game has been running for a few seconds in total.
 
-var gameState_portalord : bool = true
+var gameState_portalord : bool = false
 var gameState_leaderlord : bool = false
-var gameState_roguelord : bool = false
+var gameState_roguelord : bool = true
 
 var gameState_tetronaut : bool = false
+var gameState_entityEditor : bool = false
+var gameState_memeMode : bool = false
 
 
 # Sound effects manager should be the main way used to play short sounds. Note that each entity has its own sound manager, and that the world node has a single music manager, as well as one ambience manager.
@@ -1421,6 +1441,14 @@ func handle_spawn_menu(manual_request : bool = false):
 	elif gameState_start_screen:
 		spawn_menu(scene_menu_main, ["settings", "leaderboard", "resume", "level_set_screen", "next_level", "retry", "score_attack_mode", "back_to_overworld", "quit_to_main_menu", "close", "touch_controls"])
 		return
+	
+	elif gameState_tetronaut:
+		if manual_request : spawn_menu(scene_menu_main, ["settings", "leaderboard", "resume", "level_set_screen", "next_level", "retry", "score_attack_mode", "back_to_overworld", "quit_to_main_menu", "close", "touch_controls"])
+		return
+	
+	elif gameState_memeMode:
+		if manual_request : spawn_menu(scene_menu_main, ["settings", "leaderboard", "resume", "level_set_screen", "next_level", "retry", "score_attack_mode", "back_to_overworld", "quit_to_main_menu", "close", "touch_controls"])
+		return
 
 
 func set_gameState(disable_all : bool = true, level : bool = false, levelSet_screen : bool = false, start_screen : bool = false, typing : bool = false, justStarted : bool = false):
@@ -1601,13 +1629,13 @@ func handle_toggle_debug_movement():
 
 func get_filepath(file):
 	if file is String and file == "none" : return "none"
-	
-	if file == null:
-		return "null"
+	if file == null : return "null"
 	
 	else:
 		if file is Resource : return file.get_path()
-		elif file is String : return load(file).get_path()
+		elif file is String:
+			if load(file) != null:
+				return load(file).get_path()
 
 
 func reload_level_scene(keep_player_pos : bool = false):
@@ -2102,12 +2130,10 @@ func reload_scene_files_general():
 		ResourceLoader.load(scene, "PackedScene", 2)
 
 # Roguelord - [START]
-var game_state_roguelord : bool = false
-
 var player_level : int = 1
 var player_experience : int = 0
 var world_evolution : float = 0.01
-
+var next_level_filepath : String = "none"
 # Roguelord - [END]
 
 
@@ -2165,8 +2191,10 @@ func on_debug4():
 	debug_spawn_message_object_level_object_count()
 
 func debug_spawn_message_object_level_object_count():
-	spawn_message_object("Entities: " + str(get_node_count("entity")) + " (" + str(len(get_tree().get_nodes_in_group("loader"))) + " loaders, " + str(len(get_tree().get_nodes_in_group("loader_chunk"))) + " loader chunks.", 1.0, main_scene, Globals.Player.camera.position + Globals.Player.position)
-	spawn_message_object("Total nodes in the scene tree: " + str(get_tree().get_node_count()), 2.5, main_scene, Globals.Player.camera.position + Globals.Player.position + Vector2(0, 128), Vector2(-0.5, -0.5))
+	if not is_instance_valid(Player) : return
+	
+	spawn_message_object("Entities: " + str(get_node_count("entity")) + " (" + str(len(get_tree().get_nodes_in_group("loader"))) + " loaders, " + str(len(get_tree().get_nodes_in_group("loader_chunk"))) + " loader chunks.", 1.0, main_scene, Player.camera.position + Player.position)
+	spawn_message_object("Total nodes in the scene tree: " + str(get_tree().get_node_count()), 2.5, main_scene, Player.camera.position + Player.position + Vector2(0, 128), Vector2(-0.5, -0.5))
 
 func unloader_spawn_message_object():
 	await get_tree().create_timer(randf_range(0.25, 0.5), false).timeout
@@ -2214,3 +2242,20 @@ func back_to_overworld():
 	await Overlay.animation("black_fade_in", 1.0, false, true)
 	Globals.transition_triggered = false
 	get_tree().change_scene_to_packed(load(saved_level))
+
+
+func is_list_null(list : Array):
+	for property in list:
+		if (property is int and property == -1) or (property is float and property == -1) or (property is String and property == "none") or property == null : continue
+		else : return false
+	
+	return true
+
+
+func simulate_input(f_name : String, f_pressed : bool = true):
+	if f_pressed:
+		Input.action_press(f_name)
+	else:
+		Input.action_release(f_name)
+		
+		print("Simulated an input: ", f_name)

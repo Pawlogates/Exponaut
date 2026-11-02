@@ -260,7 +260,7 @@ func handle_rl_pickup():
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	if not Globals.is_valid_entity(area) : return
+	if not Globals.is_node_valid_entity(area) : return
 	
 	Globals.weapon_main_unlocks[property_name][0] = true
 	

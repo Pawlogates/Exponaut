@@ -1,7 +1,7 @@
 extends Node2D
 
-@onready var square: ColorRect = $square
-@onready var back: Sprite2D = $back
+@onready var square: ColorRect = get_node("square")
+@onready var back: Sprite2D = get_node("back")
 @onready var front: ColorRect = $front
 
 @onready var container_decoration: Node2D = $container_decoration
@@ -9,7 +9,7 @@ extends Node2D
 @onready var container_rectangle: Node2D = $container_rectangle
 
 @onready var scan_visible: VisibleOnScreenNotifier2D = $scan_visible
-@onready var debug_marker: ColorRect = $debug_marker
+@onready var debug_marker: ColorRect =get_node("debug_marker")
 
 
 @export_enum("dirt", "stone", "wood", "brick") var deco_type : String = "dirt"

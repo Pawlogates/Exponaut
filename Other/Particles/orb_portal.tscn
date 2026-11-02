@@ -1,7 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://doh5qck6pr2i7"]
+[gd_scene load_steps=8 format=3 uid="uid://doh5qck6pr2i7"]
 
 [ext_resource type="Script" uid="uid://b00c5iot7tfej" path="res://Scripts/Shrine Portal Particle.gd" id="1_xnqb2"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_3hdf6"]
 [ext_resource type="Texture2D" uid="uid://cssc22wddrc4e" path="res://Assets/Graphics/sprites/sprites_other.png" id="2_67su7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3hdf6"]
+shader = ExtResource("2_3hdf6")
+shader_parameter/hue_value = 0.4
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gr5qc"]
 atlas = ExtResource("2_67su7")
@@ -28,7 +33,8 @@ animations = [{
 [node name="Shrine Portal Particle" type="CharacterBody2D"]
 script = ExtResource("1_xnqb2")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_3hdf6")
 sprite_frames = SubResource("SpriteFrames_y2cdm")
 autoplay = "default"
 frame_progress = 0.825576

@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 # This script is one of the very few from before the refactor, that are still used in the game. Please don't look at this...
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 @onready var shot_main = $Area2D
 @onready var charged_shot_buffer = $Timer
 
@@ -50,14 +52,20 @@ var direction_active_x : int = 1
 
 
 func _ready():
-	set_name("player_projectile_phaser")
+	set_name("player_projectile_phaser") # why?
+	
+	animation_player.speed_scale = 1.5
+	
+	await Globals.await_timer(1)
+	
+	animation_player.speed_scale /= 4
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	if projectile_shot:
 		if projectile_hitbox.disabled:
-			modulate = Color.BLACK
-			sprite.modulate.a = 0.5
+			modulate = Color.DARK_BLUE * 0.75
+			sprite.modulate.a = 1
 		else:
 			modulate = Color.WHITE
 			sprite.modulate.a = 1

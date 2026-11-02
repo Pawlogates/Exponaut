@@ -20,6 +20,17 @@ func _ready():
 	bg.material.set_shader_parameter("hue_value", randf_range(0, 1))
 	active = true
 
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("alt"):
+		if is_instance_valid(Globals.Player):
+			if is_instance_valid(Globals.Player.camera):
+				Globals.Player.camera.effect(Vector2(0, 0), Vector2(1, 1), 0.0, 0.5)
+		
+		Overlay.animation("black_transparent_fade_out")
+		
+		if is_instance_valid(Globals.Player) and "set_hitbox" in Globals.Player:
+				Globals.Player.block_movement = false
+				Globals.Player.set_hitbox(true)
 
 func message_show(message_text, pause_duration : float = 4.0, message_add_pos : Vector2 = Vector2(0, 0), anim_hide_cooldown : float = 8.0, anim_speed_scale : float = 1.0, camera_target_offset : Vector2 = Vector2(128, 64), camera_target_zoom : Vector2 = Vector2(3, 3), camera_target_rotation : float = 10.0, camera_start_speed_multiplier : float = 0.01):
 	if not active : return
@@ -61,7 +72,7 @@ func message_show(message_text, pause_duration : float = 4.0, message_add_pos : 
 	if pause_duration: # Set to "0.0" to disable all pause and camera-related effects.
 		Globals.effect_melee_freeze(pause_duration * 0.75)
 		Globals.Player.block_movement = true
-		Globals.Player.set_hitbox(false)
+		if not Globals.gameState_entityEditor : Globals.Player.set_hitbox(false)
 		Globals.World.set_triggers_camera(false)
 		
 		Overlay.animation("black_transparent_fade_in")
@@ -75,7 +86,7 @@ func message_show(message_text, pause_duration : float = 4.0, message_add_pos : 
 		Overlay.animation("black_transparent_fade_out")
 		
 		Globals.Player.block_movement = false
-		Globals.Player.set_hitbox(true)
+		if not Globals.gameState_entityEditor : Globals.Player.set_hitbox(true)
 		
 		await get_tree().create_timer(4.0, true).timeout
 		

@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpaj7b26h36wq"]
+
+[ext_resource type="Script" uid="uid://bolu5hxvxi0da" path="res://Other/Scenes/hint_scroll_down.gd" id="1_qkjmu"]
+[ext_resource type="PackedScene" uid="uid://cd1ras6qhwjqa" path="res://Other/Scenes/animation_all.tscn" id="2_8bcwu"]
+[ext_resource type="Texture2D" uid="uid://c61ibs417d5ae" path="res://Assets/Graphics/other/glow_orb_strong.png" id="3_ja7ui"]
+
+[node name="hint_arrow" type="Node2D"]
+light_mask = 0
+z_index = 250
+script = ExtResource("1_qkjmu")
+
+[node name="hint" type="Node2D" parent="."]
+light_mask = 0
+
+[node name="animation_all" parent="hint" instance=ExtResource("2_8bcwu")]
+autoplay = "general/loop_up_down_slight"
+
+[node name="main" type="Node2D" parent="hint"]
+light_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="hint/main"]
+light_mask = 0
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 59.0
+offset_bottom = 6.0
+rotation = -0.523599
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="hint/main"]
+light_mask = 0
+offset_left = -45.0
+offset_top = -32.0
+offset_right = 15.0
+offset_bottom = -24.0
+rotation = 0.523599
+metadata/_edit_use_anchors_ = true
+
+[node name="bg" type="Node2D" parent="hint"]
+modulate = Color(0, 0, 0, 1)
+light_mask = 0
+z_index = -1
+position = Vector2(0, -4)
+
+[node name="ColorRect" type="ColorRect" parent="hint/bg"]
+light_mask = 0
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 59.0
+offset_bottom = 6.0
+rotation = -0.523599
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="hint/bg"]
+light_mask = 0
+offset_left = -45.0
+offset_top = -32.0
+offset_right = 15.0
+offset_bottom = -24.0
+rotation = 0.523599
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="hint"]
+modulate = Color(0, 0, 0, 1)
+light_mask = 0
+z_index = -1
+offset_left = -64.0
+offset_top = -68.0
+offset_right = 64.0
+offset_bottom = 60.0
+texture = ExtResource("3_ja7ui")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true

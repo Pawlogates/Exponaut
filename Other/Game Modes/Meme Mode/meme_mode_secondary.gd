@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-var circle_filepath = "res://Meme Mode/pictures/secondary/c1.png"
-var arrow_filepath = "res://Meme Mode/pictures/secondary/a1.png"
+var circle_filepath = "res://Other/Game Modes/Meme Mode/pictures/secondary/c1.png"
+var arrow_filepath = "res://Other/Game Modes/Meme Mode/pictures/secondary/a1.png"
 
 var is_arrow = false #By default it's a circle.
 
@@ -87,7 +87,7 @@ func _ready():
 		var rolled_circle = randi_range(1, circle_total)
 		while circle_total > 0:
 			if rolled_circle == circle_total:
-				var file_path = "res://Meme Mode/pictures/secondary/c" + str(circle_total)
+				var file_path = "res://Other/Game Modes/Meme Mode/pictures/secondary/c" + str(circle_total)
 				var file_type : String
 				if ResourceLoader.exists(file_path + ".png"):
 					file_type = ".png"
@@ -111,7 +111,7 @@ func _ready():
 		var rolled_arrow = randi_range(1, arrow_total)
 		while arrow_total > 0:
 			if rolled_arrow == arrow_total:
-				var file_path = "res://Meme Mode/pictures/secondary/a" + str(arrow_total)
+				var file_path = "res://Other/Game Modes/Meme Mode/pictures/secondary/a" + str(arrow_total)
 				var file_type : String
 				if ResourceLoader.exists(file_path + ".png"):
 					file_type = ".png"

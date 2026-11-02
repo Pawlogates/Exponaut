@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcu0b45nrqcur"]
+
+[ext_resource type="TileSet" uid="uid://sc8ivsx8w1as" path="res://Tilesets/tileset_randomized_deco.tres" id="1_aacrh"]
+[ext_resource type="Script" uid="uid://ccnhb7wffhwhx" path="res://Other/Scenes/Random Decoration/randomized_level.gd" id="2_wa50a"]
+[ext_resource type="PackedScene" uid="uid://dctah68au68co" path="res://Objects/level_exit.tscn" id="3_eulow"]
+
+[node name="randomized_level" type="TileMapLayer" groups=["randomized_level"]]
+tile_set = ExtResource("1_aacrh")
+script = ExtResource("2_wa50a")
+
+[node name="LevelExit" parent="." instance=ExtResource("3_eulow")]
+position = Vector2(-1, 5568)
+
+[node name="LevelExit2" parent="." instance=ExtResource("3_eulow")]
+position = Vector2(-1, 11760)

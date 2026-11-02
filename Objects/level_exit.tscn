@@ -1,13 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://dctah68au68co"]
+[gd_scene load_steps=8 format=3 uid="uid://dctah68au68co"]
 
 [ext_resource type="Script" uid="uid://cdm6hvrd1x3xc" path="res://Scripts/level_exit.gd" id="1_rcdj4"]
 [ext_resource type="Texture2D" uid="uid://cssc22wddrc4e" path="res://Assets/Graphics/sprites/sprites_other.png" id="2_11kag"]
+[ext_resource type="PackedScene" uid="uid://b2a845i4npe34" path="res://Other/Scenes/animation_general.tscn" id="3_3qanx"]
+[ext_resource type="PackedScene" uid="uid://bgcgpxrksdo80" path="res://Other/Scenes/animation_gear.tscn" id="4_ph8bg"]
+[ext_resource type="PackedScene" uid="uid://drbm0wuk71bi" path="res://Other/Scenes/scan_stuck.tscn" id="5_ph8bg"]
+[ext_resource type="PackedScene" uid="uid://dgb361xj37pqy" path="res://Other/Scenes/sfx_manager.tscn" id="6_h7rqj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8h05s"]
 size = Vector2(32, 32)
 
 [node name="LevelExit" type="Area2D" groups=["level_exit"]]
 z_index = 1
+position = Vector2(-1, -1)
 collision_layer = 0
 collision_mask = 8
 script = ExtResource("1_rcdj4")
@@ -17,9 +22,85 @@ z_index = 1
 shape = SubResource("RectangleShape2D_8h05s")
 debug_color = Color(0, 0.6, 0.701961, 0.419608)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="bg" type="Sprite2D" parent="."]
 texture = ExtResource("2_11kag")
 region_enabled = true
 region_rect = Rect2(0, 768, 64, 64)
+
+[node name="animation_general2" parent="bg" instance=ExtResource("3_3qanx")]
+autoplay = "shake_slight"
+speed_scale = 0.5
+
+[node name="animation_gear2" parent="bg" instance=ExtResource("4_ph8bg")]
+autoplay = "rotate"
+
+[node name="rotating_orbs" type="Node2D" parent="bg"]
+
+[node name="rotating_orb" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(32, 32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11kag")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb2" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(0, 48)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11kag")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb3" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(-32, 32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11kag")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb4" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(-48, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11kag")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb5" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(-32, -32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11kag")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb6" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(0, -48)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11kag")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb7" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(32, -32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11kag")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="rotating_orb8" type="Sprite2D" parent="bg/rotating_orbs"]
+position = Vector2(48, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11kag")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 64)
+
+[node name="animation_general" parent="bg/rotating_orbs" instance=ExtResource("3_3qanx")]
+autoplay = "loop_scale"
+
+[node name="animation_gear" parent="bg/rotating_orbs" instance=ExtResource("4_ph8bg")]
+autoplay = "rotate_back"
+speed_scale = -0.5
+
+[node name="scan_stuck" parent="." instance=ExtResource("5_ph8bg")]
+
+[node name="sfx_manager" parent="." instance=ExtResource("6_h7rqj")]
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

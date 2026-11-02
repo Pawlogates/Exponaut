@@ -14,7 +14,9 @@ func _ready():
 	Globals.combo_refreshed.connect(on_combo_refreshed)
 	
 	if Globals.gameState_tetronaut:
-		combo_tier_requirement_multiplier = 25
+		combo_tier_requirement_multiplier = 5
+	else:
+		combo_tier_requirement_multiplier = 1
 
 func check_combo_tier():
 	if Globals.combo_streak > 100 * combo_tier_requirement_multiplier:
@@ -65,6 +67,11 @@ func reset_combo_tier():
 	
 	Globals.level_score += Globals.combo_score
 	Globals.combo_score = 0
+	
+	if Globals.gameState_tetronaut:
+		combo_tier_requirement_multiplier = 5
+	else:
+		combo_tier_requirement_multiplier = 1
 
 
 func refresh_combo_streak_timer(duration : float = 2.5):

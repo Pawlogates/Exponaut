@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://bftpinyt3ba4w"]
+[gd_scene load_steps=10 format=3 uid="uid://bftpinyt3ba4w"]
 
 [ext_resource type="Script" uid="uid://bo73bryxhfnk8" path="res://Other/Scenes/display_information.gd" id="1_fvvwl"]
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="1_ky7ft"]
+[ext_resource type="Theme" uid="uid://d14ynkscdpslh" path="res://Other/Themes/main.tres" id="2_hik14"]
 [ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="3_2twy5"]
 [ext_resource type="PackedScene" uid="uid://41015ioi3b3" path="res://Other/Scenes/User Interface/Menus/menu_single_button_display_information.tscn" id="3_fvvwl"]
 [ext_resource type="Theme" uid="uid://cfdyinxw562my" path="res://Other/Themes/text_score_display.tres" id="5_rgd4f"]
@@ -50,7 +51,7 @@ offset_right = -16.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_ky7ft")
+theme = ExtResource("2_hik14")
 theme_override_constants/paragraph_spacing = -4
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
@@ -80,7 +81,7 @@ offset_right = -16.0
 offset_bottom = 52.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_ky7ft")
+theme = ExtResource("2_hik14")
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 10
@@ -281,7 +282,7 @@ offset_right = 336.0
 offset_bottom = 592.0
 theme = ExtResource("1_ky7ft")
 underline = 1
-uri = "https://discord.gg/TCYFZfZ373"
+uri = "https://discord.gg/WcRBss5pXp"
 
 [node name="menu_single_button" parent="." instance=ExtResource("3_fvvwl")]
 layout_mode = 1

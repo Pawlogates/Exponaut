@@ -10,6 +10,8 @@ extends Control
 @export var bg_simple = false
 @export var bg_simple_color = Color("BLACK")
 
+@export var special_font_if_number : bool = false
+
 var character_text = "-"
 var letter_x = 20
 var letter_y = 40
@@ -65,16 +67,18 @@ func _ready() -> void:
 	if is_inside_tree() : await get_tree().create_timer(0.5, true).timeout
 	
 	if not theme:
-		if character.text.is_valid_int():
-			custom_minimum_size.x = 24
-			character.theme = load("res://Other/Themes/text_score_display.tres")
+		if special_font_if_number:
+			if character.text.is_valid_int():
+				custom_minimum_size.x = 24
+				character.theme = load("res://Other/Themes/text_score_display.tres")
 	else:
 		character.theme = theme
 		character.position += Vector2(4, 8)
-		character["theme_override_font_sizes/normal_font_size"] = 28
+		#character["theme_override_font_sizes/normal_font_size"] = 28
 		custom_minimum_size.x = 20
 	
-	if Globals.debug_mode : bg.color = Globals.l_color_all.pick_random()
+	if Globals.debug_mode:
+		if is_instance_valid(bg) : bg.color = Globals.l_color_all.pick_random()
 	
 	#if character.text == "m" or character.text == "C":
 		#custom_minimum_size.x = 28
@@ -97,9 +101,11 @@ func _ready() -> void:
 	
 	#if not character["theme_override_font_sizes/normal_font_size"] == 46 and not character.text.is_valid_int():
 	
-	if character.text in ["i", "t", "l", "r"] : custom_minimum_size.x = 10
-	elif character.text in ["d", "k", "n"] : custom_minimum_size.x = 12
-	elif character.text in ["o", "a", "e", "c", "g", "p", "s", "h"] : custom_minimum_size.x = 14
+	if character.text in ["l"] : custom_minimum_size.x = 8
+	elif character.text in ["i", "t", "r"] : custom_minimum_size.x = 10
+	elif character.text in ["d", "k", "n", "e", "c"] : custom_minimum_size.x = 12
+	elif character.text in ["o", "a", "g", "p", "s", "h"] : custom_minimum_size.x = 14
+	elif character.text in ["m", "n", "w"] : custom_minimum_size.x = 18
 	
 	#custom_minimum_size.y = 28
 	#custom_maximum_size.y = 28

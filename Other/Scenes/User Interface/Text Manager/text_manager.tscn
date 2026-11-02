@@ -1,8 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://iqc2mtwkiuud"]
+[gd_scene load_steps=3 format=3 uid="uid://iqc2mtwkiuud"]
 
 [ext_resource type="Script" uid="uid://cnwuviale8kcj" path="res://Scripts/text_manager.gd" id="1_0cl1k"]
+[ext_resource type="Theme" uid="uid://d14ynkscdpslh" path="res://Other/Themes/main.tres" id="2_1yaww"]
 
-[node name="text_manager" type="Control"]
+[node name="text_manager" type="Control" groups=["text_manager"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_0cl1k")
+character_theme = ExtResource("2_1yaww")
 
 [node name="row1" type="HBoxContainer" parent="."]
 layout_mode = 1
