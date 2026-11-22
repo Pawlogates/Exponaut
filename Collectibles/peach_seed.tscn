@@ -9,11 +9,17 @@ size = Vector2(32, 32)
 
 [node name="peach_seed" instance=ExtResource("1_qiseb")]
 scale = Vector2(0.5, 0.5)
+hittable = true
 score_value = 100
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity = true
+damage_to_entity_contact = false
+damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
 on_floor_change_direction_x = true
-on_floor_bounce = true
 start_animation = "none"
 on_collected_anim_name = "general/rotate_away_up_right_scale_up"
 anim_advance_position_x = false

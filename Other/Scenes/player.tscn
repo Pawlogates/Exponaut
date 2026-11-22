@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cn1csrscxdsn4" path="res://Assets/Graphics/other/glow_orb.png" id="8_cfian"]
 [ext_resource type="PackedScene" uid="uid://b7mca5p5so5m" path="res://Other/Scenes/decoration_collision_particles.tscn" id="10_fgj3w"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fshcs"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwqpd"]
 size = Vector2(40, 112)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ct51a"]
@@ -23,7 +23,7 @@ size = Vector2(40, 112)
 size = Vector2(64, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e3et0"]
-size = Vector2(96, 192)
+size = Vector2(128, 192)
 
 [node name="Player" type="CharacterBody2D" groups=["Player", "player_root"]]
 z_index = 1
@@ -37,16 +37,16 @@ script = ExtResource("1_gy5p5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 z_index = 100
-shape = SubResource("RectangleShape2D_fshcs")
+shape = SubResource("RectangleShape2D_uwqpd")
 debug_color = Color(0.135035, 0.638434, 0.297034, 0.42)
 
 [node name="sprite" parent="." instance=ExtResource("2_uwqpd")]
+texture_filter = 2
 position = Vector2(0, -40)
 scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("2_2jh15")
 animation = &"damage"
 frame_progress = 0.685728
-outline_width = 2
 
 [node name="cooldown_crouch_walk" type="Timer" parent="sprite"]
 wait_time = 0.4
@@ -76,6 +76,7 @@ one_shot = true
 position_smoothing_speed = 2.0
 
 [node name="hitbox_main" type="Area2D" parent="." groups=["Player", "player_hitbox"]]
+z_index = 251
 collision_layer = 72
 collision_mask = 8
 input_pickable = false
@@ -216,10 +217,10 @@ collision_mask = 8
 
 [node name="collision" type="CollisionShape2D" parent="attack_melee/attack/hitbox"]
 shape = SubResource("RectangleShape2D_fgj3w")
+debug_color = Color(0.845002, 0.361636, 0.303102, 0.42)
 
 [node name="decoration_collision_particles" parent="attack_melee/attack/hitbox/collision" instance=ExtResource("10_fgj3w")]
 visible = false
-position = Vector2(-40, 0)
 
 [node name="hitbox_extra" type="Area2D" parent="attack_melee/attack"]
 position = Vector2(-8, 0)
@@ -230,10 +231,11 @@ collision_mask = 8
 position = Vector2(40, -32)
 shape = SubResource("RectangleShape2D_e3et0")
 disabled = true
+debug_color = Color(0.699917, 0.341782, 0.890817, 0.42)
 
 [node name="decoration_collision_extra_particles" parent="attack_melee/attack/hitbox_extra/collision_extra" instance=ExtResource("10_fgj3w")]
 visible = false
-position = Vector2(-40, 0)
+modulate = Color(1, 1.25, 1, 1)
 particle_base_scale = Vector2(0.75, 0.75)
 
 [node name="attack_throw" type="Node2D" parent="."]

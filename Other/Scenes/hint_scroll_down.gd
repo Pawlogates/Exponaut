@@ -10,6 +10,6 @@ func _ready() -> void:
 	animation_all.play("general/loop_up_down_slight")
 	animation_all.advance(position.x / 100)
 
-func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("tab"):
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("tab") or Input.is_action_just_pressed("alt"):
 		queue_free()

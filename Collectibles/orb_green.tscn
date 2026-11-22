@@ -6,19 +6,28 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rmc0g"]
 shader = ExtResource("2_prncm")
-shader_parameter/Shift_Hue = 0.75
+shader_parameter/hue_value = 0.72
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_511gd"]
 size = Vector2(32, 32)
 
 [node name="orb_green" instance=ExtResource("1_rmc0g")]
+hittable = true
 score_value = 7
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity = true
+damage_to_entity_contact = false
+damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
 on_floor_reverse_velocity_x = true
-on_floor_bounce = true
 on_floor_bounce_velocity_multiplier = 0.8
 start_animation = "none"
+sfx_self_collected_filepath = "uid://dehehocpnupv3"
 sfx_self_bounced_filepath = "uid://bul83xvgxest7"
 entity_name = "orb"
 

@@ -1,7 +1,14 @@
-[gd_scene load_steps=15 format=3 uid="uid://ehvt23nw5ar7"]
+[gd_scene load_steps=17 format=3 uid="uid://ehvt23nw5ar7"]
 
 [ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_8rsds"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_4u3st"]
 [ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="2_vex7o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_788eg"]
+shader = ExtResource("2_4u3st")
+shader_parameter/hue_value = 0.26
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="Animation" id="Animation_snhod"]
 length = 0.001
@@ -510,7 +517,6 @@ speed = 100
 jump_velocity_y = -550
 friction = 800
 family = "enemy"
-damage_from_player = true
 damage_to_player = true
 can_move = true
 ignore_gravity = false
@@ -535,6 +541,7 @@ entity_name = "togglebot"
 entity_type = "enemy"
 
 [node name="sprite" parent="." index="1"]
+material = SubResource("ShaderMaterial_788eg")
 outline_color = Color(1, 1, 0, 1)
 
 [node name="animation_general" parent="sprite" index="17"]

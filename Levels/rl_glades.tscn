@@ -1,0 +1,372 @@
+[gd_scene load_steps=119 format=3 uid="uid://ceemvops6xhyp"]
+
+[ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_eyutp"]
+[ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_4yvv7"]
+[ext_resource type="PackedScene" uid="uid://cdppta5y51e08" path="res://Tilesets/tileset_objects.tscn" id="3_wly7s"]
+[ext_resource type="PackedScene" uid="uid://dfg7r4vdcruea" path="res://Tilesets/tileset_main_precise.tscn" id="4_cg47c"]
+[ext_resource type="PackedScene" uid="uid://oswqe4x5q4gm" path="res://Tilesets/tileset_objects_precise.tscn" id="5_m7saw"]
+[ext_resource type="PackedScene" uid="uid://gfyn23vnn7dt" path="res://Objects/Spikes/spikes_UP.tscn" id="6_ve8gv"]
+[ext_resource type="PackedScene" uid="uid://b0r04vu27ihky" path="res://Blocks/special_block_buttonSpikes_UP.tscn" id="7_de30i"]
+[ext_resource type="PackedScene" uid="uid://cytasj1drtxdw" path="res://Blocks/special_block_buttonSpikes_L.tscn" id="8_0hxaf"]
+[ext_resource type="PackedScene" uid="uid://b0hqcbo1da3sc" path="res://Blocks/special_block_buttonSpikes_R.tscn" id="9_5l7cx"]
+[ext_resource type="PackedScene" uid="uid://uy1qact2xjfv" path="res://Blocks/move_block_h.tscn" id="10_uvy4s"]
+[ext_resource type="PackedScene" uid="uid://bc4lqr8ajy0k8" path="res://Objects/Decorations/deco_waterfall_bg.tscn" id="11_bkdw2"]
+[ext_resource type="PackedScene" uid="uid://va38cadkefjo" path="res://Blocks/move_block_v.tscn" id="12_u2ekl"]
+[ext_resource type="PackedScene" uid="uid://dwsils121eero" path="res://Objects/Decorations/toxicWater_top.tscn" id="13_d4rem"]
+[ext_resource type="PackedScene" uid="uid://n0ybyxp34qxe" path="res://Objects/Decorations/deco_chain_H.tscn" id="14_8qmvy"]
+[ext_resource type="PackedScene" uid="uid://bpnieumlyk7ix" path="res://Objects/Decorations/deco_chain_V.tscn" id="15_xhrm5"]
+[ext_resource type="PackedScene" uid="uid://bn7os2imtdij8" path="res://Objects/Decorations/deco_tile_chain_V.tscn" id="16_3lket"]
+[ext_resource type="PackedScene" uid="uid://djxwn6oxqjm8o" path="res://Objects/Decorations/deco_chainLong_H_bg.tscn" id="17_gc12o"]
+[ext_resource type="PackedScene" uid="uid://cicdmjrqn10qb" path="res://Objects/Decorations/deco_chainLong_V_bg.tscn" id="18_gd3nn"]
+[ext_resource type="PackedScene" uid="uid://c5otdvm7o5jdy" path="res://Objects/Decorations/deco_tile_chain_H.tscn" id="19_ae08s"]
+[ext_resource type="PackedScene" uid="uid://cwylhbfoqohrq" path="res://Objects/one_way_up.tscn" id="20_jy05c"]
+[ext_resource type="PackedScene" uid="uid://do4845rlxd1y4" path="res://Blocks/move_block_v_pause.tscn" id="21_lsr6h"]
+[ext_resource type="PackedScene" uid="uid://bdjd80p8f5n7h" path="res://Blocks/move_block_h_pause.tscn" id="22_k44b3"]
+[ext_resource type="PackedScene" uid="uid://c6a6e6sqb52cr" path="res://Blocks/move_block_v2.tscn" id="23_ipdde"]
+[ext_resource type="PackedScene" uid="uid://cfv0k77wv0jto" path="res://Blocks/move_block_h2.tscn" id="24_g7x48"]
+[ext_resource type="PackedScene" uid="uid://fsjwmefaqk18" path="res://Blocks/resetButton_blue.tscn" id="25_1rr6r"]
+[ext_resource type="PackedScene" uid="uid://dc4sqs8vg7pni" path="res://Blocks/resetButton_green.tscn" id="26_5vnbu"]
+[ext_resource type="PackedScene" uid="uid://bh7qc60j36us4" path="res://Blocks/resetButton_red.tscn" id="27_5exm8"]
+[ext_resource type="PackedScene" uid="uid://cyr5jm2emqxqe" path="res://Objects/Spikes/spikes_AROUND.tscn" id="28_njmeo"]
+[ext_resource type="PackedScene" uid="uid://nyr7qjtu4enc" path="res://Objects/Decorations/water_top.tscn" id="29_idi7t"]
+[ext_resource type="PackedScene" uid="uid://cfyac88tfnna7" path="res://Objects/Decorations/deco_clipped_black_circle_2_RIGHT.tscn" id="30_x2pw2"]
+[ext_resource type="PackedScene" uid="uid://ctkto3f1mjxpo" path="res://Objects/Decorations/deco_waterfall.tscn" id="31_caha4"]
+[ext_resource type="PackedScene" uid="uid://bkt7biape2erx" path="res://Objects/Decorations/deco_black_circle.tscn" id="32_4dpke"]
+[ext_resource type="PackedScene" uid="uid://cq5setetvq764" path="res://Objects/one_way_left.tscn" id="33_dnqlh"]
+[ext_resource type="PackedScene" uid="uid://d0l8ftjh4vi4l" path="res://Objects/one_way_right.tscn" id="34_nisw7"]
+[ext_resource type="PackedScene" uid="uid://do8d15pixb6ma" path="res://Objects/one_way_down.tscn" id="35_d5i85"]
+[ext_resource type="PackedScene" uid="uid://1vv072mxshuv" path="res://Blocks/special_block_toggleBlock_active.tscn" id="36_ruyx5"]
+[ext_resource type="PackedScene" uid="uid://rbwrv3rfagoa" path="res://Blocks/special_block_toggleBlock_inactive.tscn" id="37_aovv8"]
+[ext_resource type="PackedScene" uid="uid://dokdy1bmohvt8" path="res://Blocks/conveyorBelt_L_start.tscn" id="38_uht54"]
+[ext_resource type="PackedScene" uid="uid://d4gmvberj3p4w" path="res://Objects/checkpoint.tscn" id="39_42xlt"]
+[ext_resource type="PackedScene" uid="uid://dy5qma6ff8yd" path="res://Blocks/conveyorBelt_L_middle.tscn" id="40_7g4re"]
+[ext_resource type="PackedScene" uid="uid://p6n1l7q1hpaw" path="res://Blocks/conveyorBelt_L_end.tscn" id="41_gpdyd"]
+[ext_resource type="PackedScene" uid="uid://ce1g16bi5tcc8" path="res://Blocks/conveyorBelt_R_start.tscn" id="42_0y5wt"]
+[ext_resource type="PackedScene" uid="uid://bvtkevwm7c30c" path="res://Blocks/conveyorBelt_R_middle.tscn" id="43_ydxn1"]
+[ext_resource type="PackedScene" uid="uid://c1b5fg4bxpvwo" path="res://Blocks/conveyorBelt_R_end.tscn" id="44_qo4yc"]
+[ext_resource type="PackedScene" uid="uid://bfgw2irxn04m4" path="res://Blocks/button_blue.tscn" id="45_hx5f0"]
+[ext_resource type="PackedScene" uid="uid://bqlpknsb0lrf7" path="res://Blocks/button_green.tscn" id="46_13gfx"]
+[ext_resource type="PackedScene" uid="uid://lgxgdhmqe0mu" path="res://Blocks/button_block_blue_UP.tscn" id="47_e33gu"]
+[ext_resource type="PackedScene" uid="uid://cry8t6ojcoabt" path="res://Blocks/button_block_blue_DOWN.tscn" id="48_cwlk8"]
+[ext_resource type="PackedScene" uid="uid://bedqky14s4a01" path="res://Blocks/button_block_green_LEFT.tscn" id="49_b84oq"]
+[ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="50_2xe4n"]
+[ext_resource type="PackedScene" uid="uid://dgl6svqvfsnc0" path="res://Blocks/key_block.tscn" id="51_v4xf2"]
+[ext_resource type="PackedScene" uid="uid://c0vwjaaj5mb71" path="res://Blocks/special_block.tscn" id="52_2e6kp"]
+[ext_resource type="PackedScene" uid="uid://doe182qfejctt" path="res://Objects/Teleporter_blue.tscn" id="53_dsddd"]
+[ext_resource type="PackedScene" uid="uid://qygd1xyixtnc" path="res://Objects/Teleporter_red.tscn" id="54_8k7e6"]
+[ext_resource type="PackedScene" uid="uid://bx654itr3jjdo" path="res://Objects/Teleporter_green.tscn" id="55_ryq4w"]
+[ext_resource type="PackedScene" uid="uid://b1vo4nnrb00mt" path="res://Objects/Decorations/water_top_dark.tscn" id="56_q4spj"]
+[ext_resource type="PackedScene" uid="uid://dg0wrskruwis0" path="res://Objects/Decorations/deco_waterfall_dark.tscn" id="57_ihnqs"]
+[ext_resource type="PackedScene" uid="uid://cgto07gjwl6aq" path="res://Objects/Decorations/deco_tile_helicopter.tscn" id="58_l3wd2"]
+[ext_resource type="PackedScene" uid="uid://dnc0pcllxobv" path="res://Objects/Decorations/deco_tile_lantern.tscn" id="59_ijql0"]
+[ext_resource type="PackedScene" uid="uid://bjj0ay2o1sxpn" path="res://Objects/Decorations/deco_tile_grass.tscn" id="60_7kbi0"]
+[ext_resource type="PackedScene" uid="uid://dl5i4pgp0735j" path="res://Objects/Decorations/godrays.tscn" id="61_bkfqi"]
+[ext_resource type="PackedScene" uid="uid://bvoawdfbl5xyy" path="res://Objects/Decorations/deco_tile_gear.tscn" id="62_uheyk"]
+[ext_resource type="PackedScene" uid="uid://3ggahom0go77" path="res://Objects/Decorations/deco_smog.tscn" id="63_njqse"]
+[ext_resource type="PackedScene" uid="uid://b77cpe5x67bko" path="res://Objects/Decorations/deco_waterBubbles.tscn" id="64_jtdy6"]
+[ext_resource type="PackedScene" uid="uid://cbflprsbwlyac" path="res://Objects/Spikes/fire.tscn" id="65_4rpvc"]
+[ext_resource type="PackedScene" uid="uid://cs7hc4rry3lqm" path="res://Blocks/button_red.tscn" id="66_6gv3v"]
+[ext_resource type="PackedScene" uid="uid://drhvrsgn5k85d" path="res://Objects/Decorations/deco_chainLong_V.tscn" id="67_e64l6"]
+[ext_resource type="PackedScene" uid="uid://b2r3wvp75fxdf" path="res://Objects/Decorations/deco_chainLong_H.tscn" id="68_way2c"]
+[ext_resource type="PackedScene" uid="uid://dctah68au68co" path="res://Objects/level_exit.tscn" id="69_crnv0"]
+[ext_resource type="PackedScene" uid="uid://drcp4ieuafadr" path="res://Blocks/special_block_spikes_L.tscn" id="70_28l4l"]
+[ext_resource type="PackedScene" uid="uid://gpqg0klvbb8f" path="res://Blocks/special_block_spikes_R.tscn" id="71_rp2r0"]
+[ext_resource type="PackedScene" uid="uid://crr2fqhcvmv80" path="res://Blocks/special_block_spikes_UP.tscn" id="72_qe5vh"]
+[ext_resource type="PackedScene" uid="uid://c8nt24sv5y1kb" path="res://Blocks/special_block_spikes_DOWN.tscn" id="73_v0eh0"]
+[ext_resource type="PackedScene" uid="uid://doof5g6lsehx4" path="res://Blocks/special_block_buttonSpikes_DOWN.tscn" id="74_8dd1t"]
+[ext_resource type="PackedScene" uid="uid://dpm11fdo256ld" path="res://Objects/Decorations/deco_toxicWaterfall.tscn" id="75_yfemv"]
+[ext_resource type="PackedScene" uid="uid://ctu8tt5axyxdq" path="res://Triggers/zone_water.tscn" id="76_j70lu"]
+[ext_resource type="PackedScene" uid="uid://da0htgtcareps" path="res://Triggers/zone_wind_L.tscn" id="77_ox81s"]
+[ext_resource type="PackedScene" uid="uid://cyx2xypyj6fwx" path="res://Triggers/zone_wind_R.tscn" id="78_205b2"]
+[ext_resource type="PackedScene" uid="uid://bmrqly8vl8m48" path="res://Triggers/zone_wind_UP.tscn" id="79_je8sh"]
+[ext_resource type="PackedScene" uid="uid://blm45t8prhk5g" path="res://Triggers/zone_wind_DOWN.tscn" id="80_a7fgi"]
+[ext_resource type="PackedScene" uid="uid://c0qu8d3gh4i0p" path="res://Other/Scenes/Random Decoration/random_decoration_main.tscn" id="81_4xuuo"]
+[ext_resource type="PackedScene" uid="uid://bsyt67dvo5nja" path="res://Other/Scenes/Random Decoration/random_decoration_column.tscn" id="82_gqdum"]
+[ext_resource type="PackedScene" uid="uid://csipyeliwxa3r" path="res://Blocks/random_decoration_block.tscn" id="83_joaud"]
+[ext_resource type="PackedScene" uid="uid://b80jiixq381qg" path="res://Objects/Decorations/glow_fog_gradient_colorful.tscn" id="84_mfo6g"]
+[ext_resource type="PackedScene" uid="uid://fa1gibclq2wn" path="res://Objects/Decorations/glow_orb_heavy.tscn" id="85_4s4mw"]
+[ext_resource type="PackedScene" uid="uid://chykfjtli3g53" path="res://Objects/Decorations/glow_orb_soft.tscn" id="86_vvodk"]
+[ext_resource type="PackedScene" uid="uid://c0uqoiwqio8u8" path="res://Objects/Decorations/glow_shadow_fog.tscn" id="87_1use1"]
+[ext_resource type="PackedScene" uid="uid://ij87xy17xpqa" path="res://Objects/Decorations/glow_shadow_orb_heavy.tscn" id="88_ncw8l"]
+[ext_resource type="PackedScene" uid="uid://b3qso4fad7rgu" path="res://Objects/Decorations/glow_shadow_orb_soft.tscn" id="89_qrjnb"]
+[ext_resource type="PackedScene" uid="uid://3lia8an3pcj8" path="res://Objects/Decorations/wavingDeco_grass.tscn" id="90_pquup"]
+[ext_resource type="PackedScene" uid="uid://d3nhc5l53cc5a" path="res://Objects/Decorations/darkDecoParallax_grass.tscn" id="91_rtre2"]
+[ext_resource type="PackedScene" uid="uid://cmncqo0vv0lwj" path="res://Objects/Decorations/hanging_deco_vines.tscn" id="92_0r8wn"]
+[ext_resource type="PackedScene" uid="uid://flag654itsqj" path="res://Objects/Decorations/rect_gradient.tscn" id="93_3hin4"]
+[ext_resource type="PackedScene" uid="uid://d3rvirb8422f7" path="res://Objects/Decorations/deco_clipped_black_circle_2_LEFT.tscn" id="94_6mfwv"]
+[ext_resource type="PackedScene" uid="uid://te8fh170lfh3" path="res://Objects/Decorations/deco_clipped_black_circle_3_LEFT_DOWN.tscn" id="95_30svc"]
+[ext_resource type="PackedScene" uid="uid://dvnkjcyuugq3n" path="res://Objects/Decorations/deco_clipped_black_circle_3_RIGHT_UP.tscn" id="96_raqgu"]
+[ext_resource type="PackedScene" uid="uid://bvlq4mlnesa8a" path="res://Objects/Decorations/deco_black_gear.tscn" id="97_ipmgk"]
+[ext_resource type="PackedScene" uid="uid://cvsvcd3o2wh6y" path="res://Objects/Decorations/deco_clipped_black_gear_2_LEFT.tscn" id="98_3o33o"]
+[ext_resource type="PackedScene" uid="uid://byymdvbfugma2" path="res://Objects/Decorations/deco_clipped_black_gear_2_RIGHT.tscn" id="99_ljbxa"]
+[ext_resource type="PackedScene" uid="uid://bwgekhrjg7e48" path="res://Objects/Decorations/deco_clipped_black_gear_3_LEFT_DOWN.tscn" id="100_604em"]
+[ext_resource type="PackedScene" uid="uid://2y43xaryl123" path="res://Objects/Decorations/deco_clipped_black_gear_3_RIGHT_UP.tscn" id="101_kydfb"]
+[ext_resource type="PackedScene" uid="uid://dupb4adv5j3cy" path="res://Tilesets/tileset_randomized_decoration.tscn" id="102_4yvv7"]
+[ext_resource type="PackedScene" uid="uid://bk1o70r1mo5kw" path="res://Triggers/trigger_bg_change.tscn" id="102_b8d7q"]
+[ext_resource type="PackedScene" uid="uid://dfnugj71ly62a" path="res://Triggers/trigger_music_change.tscn" id="103_00p3g"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_7p0oe"]
+resource_name = "everything"
+scenes/4/scene = ExtResource("39_42xlt")
+scenes/8/scene = ExtResource("61_bkfqi")
+scenes/9/scene = ExtResource("69_crnv0")
+scenes/10/scene = ExtResource("6_ve8gv")
+scenes/11/scene = ExtResource("10_uvy4s")
+scenes/12/scene = ExtResource("12_u2ekl")
+scenes/13/scene = ExtResource("20_jy05c")
+scenes/14/scene = ExtResource("29_idi7t")
+scenes/15/scene = ExtResource("31_caha4")
+scenes/16/scene = ExtResource("32_4dpke")
+scenes/35/scene = ExtResource("36_ruyx5")
+scenes/36/scene = ExtResource("37_aovv8")
+scenes/39/scene = ExtResource("38_uht54")
+scenes/40/scene = ExtResource("40_7g4re")
+scenes/41/scene = ExtResource("41_gpdyd")
+scenes/42/scene = ExtResource("42_0y5wt")
+scenes/43/scene = ExtResource("43_ydxn1")
+scenes/44/scene = ExtResource("44_qo4yc")
+scenes/45/scene = ExtResource("45_hx5f0")
+scenes/46/scene = ExtResource("46_13gfx")
+scenes/47/scene = ExtResource("47_e33gu")
+scenes/48/scene = ExtResource("48_cwlk8")
+scenes/49/scene = ExtResource("49_b84oq")
+scenes/50/scene = ExtResource("50_2xe4n")
+scenes/51/scene = ExtResource("51_v4xf2")
+scenes/57/scene = ExtResource("52_2e6kp")
+scenes/58/scene = ExtResource("53_dsddd")
+scenes/59/scene = ExtResource("54_8k7e6")
+scenes/60/scene = ExtResource("55_ryq4w")
+scenes/75/scene = ExtResource("56_q4spj")
+scenes/76/scene = ExtResource("57_ihnqs")
+scenes/77/scene = ExtResource("58_l3wd2")
+scenes/78/scene = ExtResource("59_ijql0")
+scenes/79/scene = ExtResource("60_7kbi0")
+scenes/80/scene = ExtResource("62_uheyk")
+scenes/81/scene = ExtResource("63_njqse")
+scenes/82/scene = ExtResource("64_jtdy6")
+scenes/83/scene = ExtResource("65_4rpvc")
+scenes/84/scene = ExtResource("66_6gv3v")
+scenes/85/scene = ExtResource("67_e64l6")
+scenes/86/scene = ExtResource("68_way2c")
+scenes/89/scene = ExtResource("45_hx5f0")
+scenes/94/scene = ExtResource("70_28l4l")
+scenes/95/scene = ExtResource("71_rp2r0")
+scenes/96/scene = ExtResource("72_qe5vh")
+scenes/97/scene = ExtResource("73_v0eh0")
+scenes/98/scene = ExtResource("74_8dd1t")
+scenes/99/scene = ExtResource("75_yfemv")
+scenes/100/scene = ExtResource("7_de30i")
+scenes/101/scene = ExtResource("8_0hxaf")
+scenes/102/scene = ExtResource("9_5l7cx")
+scenes/112/scene = ExtResource("11_bkdw2")
+scenes/121/scene = ExtResource("13_d4rem")
+scenes/123/scene = ExtResource("14_8qmvy")
+scenes/124/scene = ExtResource("15_xhrm5")
+scenes/125/scene = ExtResource("16_3lket")
+scenes/126/scene = ExtResource("17_gc12o")
+scenes/127/scene = ExtResource("18_gd3nn")
+scenes/128/scene = ExtResource("19_ae08s")
+scenes/132/scene = ExtResource("21_lsr6h")
+scenes/133/scene = ExtResource("22_k44b3")
+scenes/134/scene = ExtResource("23_ipdde")
+scenes/135/scene = ExtResource("24_g7x48")
+scenes/136/scene = ExtResource("25_1rr6r")
+scenes/137/scene = ExtResource("26_5vnbu")
+scenes/138/scene = ExtResource("27_5exm8")
+scenes/139/scene = ExtResource("28_njmeo")
+scenes/140/scene = ExtResource("30_x2pw2")
+scenes/301/scene = ExtResource("33_dnqlh")
+scenes/302/scene = ExtResource("34_nisw7")
+scenes/303/scene = ExtResource("35_d5i85")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_c48iw"]
+resource_name = "collectibles"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_obtod"]
+resource_name = "switches"
+scenes/3/scene = ExtResource("46_13gfx")
+scenes/4/scene = ExtResource("45_hx5f0")
+scenes/5/scene = ExtResource("66_6gv3v")
+scenes/6/scene = ExtResource("26_5vnbu")
+scenes/7/scene = ExtResource("25_1rr6r")
+scenes/8/scene = ExtResource("27_5exm8")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0vhmv"]
+resource_name = "zones"
+scenes/1/scene = ExtResource("76_j70lu")
+scenes/2/scene = ExtResource("77_ox81s")
+scenes/3/scene = ExtResource("78_205b2")
+scenes/4/scene = ExtResource("79_je8sh")
+scenes/5/scene = ExtResource("80_a7fgi")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0s6s8"]
+resource_name = "spikes"
+scenes/1/scene = ExtResource("65_4rpvc")
+scenes/2/scene = ExtResource("6_ve8gv")
+scenes/3/scene = ExtResource("28_njmeo")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_2cgr4"]
+resource_name = "enemies"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_8y47s"]
+resource_name = "objects"
+scenes/1/scene = ExtResource("39_42xlt")
+scenes/2/scene = ExtResource("69_crnv0")
+scenes/3/scene = ExtResource("33_dnqlh")
+scenes/4/scene = ExtResource("34_nisw7")
+scenes/5/scene = ExtResource("20_jy05c")
+scenes/6/scene = ExtResource("35_d5i85")
+scenes/7/scene = ExtResource("53_dsddd")
+scenes/8/scene = ExtResource("55_ryq4w")
+scenes/9/scene = ExtResource("54_8k7e6")
+scenes/10/scene = ExtResource("81_4xuuo")
+scenes/11/scene = ExtResource("82_gqdum")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0qiqf"]
+resource_name = "blocks"
+scenes/1/scene = ExtResource("10_uvy4s")
+scenes/2/scene = ExtResource("22_k44b3")
+scenes/3/scene = ExtResource("24_g7x48")
+scenes/4/scene = ExtResource("12_u2ekl")
+scenes/5/scene = ExtResource("21_lsr6h")
+scenes/6/scene = ExtResource("23_ipdde")
+scenes/7/scene = ExtResource("49_b84oq")
+scenes/8/scene = ExtResource("50_2xe4n")
+scenes/9/scene = ExtResource("48_cwlk8")
+scenes/10/scene = ExtResource("47_e33gu")
+scenes/11/scene = ExtResource("51_v4xf2")
+scenes/12/scene = ExtResource("36_ruyx5")
+scenes/13/scene = ExtResource("37_aovv8")
+scenes/14/scene = ExtResource("83_joaud")
+scenes/17/scene = ExtResource("38_uht54")
+scenes/18/scene = ExtResource("40_7g4re")
+scenes/19/scene = ExtResource("41_gpdyd")
+scenes/20/scene = ExtResource("42_0y5wt")
+scenes/21/scene = ExtResource("43_ydxn1")
+scenes/22/scene = ExtResource("44_qo4yc")
+scenes/23/scene = ExtResource("52_2e6kp")
+scenes/24/scene = ExtResource("45_hx5f0")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_c37fx"]
+resource_name = "boxes"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_403s6"]
+resource_name = "decorations"
+scenes/5/scene = ExtResource("14_8qmvy")
+scenes/6/scene = ExtResource("15_xhrm5")
+scenes/7/scene = ExtResource("68_way2c")
+scenes/8/scene = ExtResource("67_e64l6")
+scenes/9/scene = ExtResource("17_gc12o")
+scenes/10/scene = ExtResource("18_gd3nn")
+scenes/11/scene = ExtResource("29_idi7t")
+scenes/12/scene = ExtResource("56_q4spj")
+scenes/13/scene = ExtResource("31_caha4")
+scenes/14/scene = ExtResource("57_ihnqs")
+scenes/15/scene = ExtResource("11_bkdw2")
+scenes/16/scene = ExtResource("61_bkfqi")
+scenes/18/scene = ExtResource("19_ae08s")
+scenes/19/scene = ExtResource("16_3lket")
+scenes/20/scene = ExtResource("62_uheyk")
+scenes/21/scene = ExtResource("60_7kbi0")
+scenes/22/scene = ExtResource("58_l3wd2")
+scenes/23/scene = ExtResource("59_ijql0")
+scenes/24/scene = ExtResource("75_yfemv")
+scenes/26/scene = ExtResource("64_jtdy6")
+scenes/27/scene = ExtResource("84_mfo6g")
+scenes/28/scene = ExtResource("85_4s4mw")
+scenes/29/scene = ExtResource("86_vvodk")
+scenes/30/scene = ExtResource("87_1use1")
+scenes/31/scene = ExtResource("88_ncw8l")
+scenes/32/scene = ExtResource("89_qrjnb")
+scenes/33/scene = ExtResource("90_pquup")
+scenes/34/scene = ExtResource("91_rtre2")
+scenes/35/scene = ExtResource("92_0r8wn")
+scenes/36/scene = ExtResource("13_d4rem")
+scenes/37/scene = ExtResource("93_3hin4")
+scenes/50/scene = ExtResource("32_4dpke")
+scenes/51/scene = ExtResource("94_6mfwv")
+scenes/52/scene = ExtResource("30_x2pw2")
+scenes/53/scene = ExtResource("95_30svc")
+scenes/54/scene = ExtResource("96_raqgu")
+scenes/55/scene = ExtResource("97_ipmgk")
+scenes/56/scene = ExtResource("98_3o33o")
+scenes/57/scene = ExtResource("99_ljbxa")
+scenes/58/scene = ExtResource("100_604em")
+scenes/59/scene = ExtResource("101_kydfb")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ocwdt"]
+resource_name = "weapons"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ej41k"]
+resource_name = "gifts"
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ayso7"]
+resource_name = "friendlies"
+
+[sub_resource type="TileSet" id="TileSet_8dv7h"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetScenesCollectionSource_7p0oe")
+sources/1 = SubResource("TileSetScenesCollectionSource_c48iw")
+sources/2 = SubResource("TileSetScenesCollectionSource_2cgr4")
+sources/4 = SubResource("TileSetScenesCollectionSource_0qiqf")
+sources/5 = SubResource("TileSetScenesCollectionSource_c37fx")
+sources/6 = SubResource("TileSetScenesCollectionSource_403s6")
+sources/7 = SubResource("TileSetScenesCollectionSource_ocwdt")
+sources/8 = SubResource("TileSetScenesCollectionSource_ej41k")
+sources/9 = SubResource("TileSetScenesCollectionSource_ayso7")
+sources/10 = SubResource("TileSetScenesCollectionSource_obtod")
+sources/3 = SubResource("TileSetScenesCollectionSource_8y47s")
+sources/11 = SubResource("TileSetScenesCollectionSource_0vhmv")
+sources/12 = SubResource("TileSetScenesCollectionSource_0s6s8")
+
+[node name="World" instance=ExtResource("1_eyutp")]
+background_color = Color(1, 0.717647, 0.435294, 1)
+debug_show_unloader_range = true
+debug_force_camera_zoom = true
+debug_force_camera_zoom_value = 0.25
+debug_hide_screen_transitions = true
+
+[node name="tileset_main" parent="." index="0" instance=ExtResource("2_4yvv7")]
+
+[node name="tileset_objects" parent="." index="1" instance=ExtResource("3_wly7s")]
+layer_0/tile_data = PackedInt32Array(62, 5, 3342336, 66, 5, 3342336, 70, 5, 3342336, 80, 3, 131072)
+
+[node name="tileset_main_precise" parent="." index="2" instance=ExtResource("4_cg47c")]
+
+[node name="tileset_objects_precise" parent="." index="3" instance=ExtResource("5_m7saw")]
+tile_set = SubResource("TileSet_8dv7h")
+
+[node name="tileset_randomized_decoration" parent="." index="4" instance=ExtResource("102_4yvv7")]
+layer_0/tile_data = PackedInt32Array(-2097240, 1, 17, -2031704, 1, 17, -1966168, 1, 17, -1900632, 1, 17, -1835096, 1, 17, -1769560, 1, 17, -1704024, 1, 17, -1638488, 1, 17, -1572952, 1, 17, -1507416, 1, 17, -1441880, 1, 17, -1376344, 1, 17, -1310808, 1, 17, -1245272, 1, 17, -1179736, 1, 17, -1114200, 1, 17, -1048664, 1, 17, -983128, 1, 17, -917592, 1, 17, -852056, 1, 17, -786520, 1, 17, -720984, 1, 17, -655448, 1, 17, -589912, 1, 17, -524376, 1, 17, -458840, 1, 17, -393304, 1, 17, -327768, 1, 17, -262232, 1, 17, -196696, 1, 17, -131160, 1, 17, -65624, 1, 17, -88, 1, 17, 65448, 1, 17, 130984, 1, 17, 196520, 1, 17, 262056, 1, 17, 327592, 1, 17, 393128, 1, 17, 458664, 1, 17, 524200, 1, 17, 589736, 1, 17, 655272, 1, 17, 720808, 1, 17, 786344, 1, 17, 851880, 1, 17, 917416, 1, 17, 982952, 1, 17, 1048488, 1, 17, 1114024, 1, 17, 1179560, 1, 17, 1245096, 1, 17, 1310632, 1, 17, 1376168, 1, 17, 1441704, 1, 17, 1507240, 1, 17, 1572776, 1, 17, 1638312, 1, 17, 1703848, 1, 17, 1769384, 1, 17, 1834920, 1, 17, 1900456, 1, 17, 1965992, 1, 17, 2031528, 1, 17, -2097239, 1, 17, -2031703, 1, 17, -1966167, 1, 17, -1114199, 1, 17, -1048663, 1, 17, -983127, 1, 17, -917591, 1, 17, -852055, 1, 17, 393129, 1, 17, 458665, 1, 17, 524201, 1, 17, -2097238, 1, 17, -2031702, 1, 17, -1966166, 1, 17, -852054, 1, 17, 589738, 1, 17, 655274, 1, 17, -2097237, 1, 17, -2031701, 1, 17, 720811, 1, 17, 786347, 1, 17, 851883, 1, 17, 917419, 1, 17, 982955, 1, 17, 1048491, 1, 17, 1114027, 1, 17, 1179563, 1, 17, 1245099, 1, 17, 1310635, 1, 17, -2097236, 1, 17, -2031700, 1, 17, -2097235, 1, 17, -2031699, 1, 17, -2097234, 1, 17, -2031698, 1, 17, -852050, 1, 17, -196690, 1, 17, 786350, 1, 17, 851886, 1, 17, -2097233, 1, 17, -2097232, 1, 17, 786352, 1, 17, 1376176, 1, 17, -2097231, 1, 17, -852046, 1, 17, 393138, 1, 17, 458674, 1, 17, -983117, 1, 17, -917581, 1, 17, -852045, 1, 17, -917580, 1, 17, -852044, 1, 17, 851892, 1, 17, 917428, 1, 17, 982964, 1, 17, 1048500, 1, 17, -852043, 1, 17, -852042, 1, 17, -393290, 1, 17, -327754, 1, 17, 393143, 1, 17, -786504, 1, 17, -393287, 1, 17, 982971, 1, 17, 1048507, 1, 17, 1114043, 1, 17, -852036, 1, 17, 1638333, 1, 17, -2097217, 1, 17, 1441729, 1, 17, 1507265, 1, 17, 1572801, 1, 17, 1638337, 1, 17, 1703873, 1, 17, 1769409, 1, 17, 1572803, 1, 17, -1114172, 1, 17, -1048636, 1, 17, -983100, 1, 17, -917564, 1, 17, -852028, 1, 17, -786492, 1, 17, -720956, 1, 17, -655420, 1, 17, -589884, 1, 17, -524348, 1, 17, -458812, 1, 17, -393276, 1, 17, -327740, 1, 17, -262204, 1, 17, -2097207, 1, 17, -655415, 1, 17, -589879, 1, 17, -524343, 1, 17, -458807, 1, 17, -2097206, 1, 17, -655412, 1, 17, 262092, 1, 17, 327628, 1, 17, -1048625, 1, 17, 589775, 1, 17, 655311, 1, 17, 720847, 1, 17, 786383, 1, 17, 65490, 1, 17, 131026, 1, 17, 196562, 1, 17, 262098, 1, 17, 327634, 1, 17, 393170, 1, 17, -1048621, 1, 17, -589869, 1, 17, -524333, 1, 17, -1048620, 1, 17, 1638356, 1, 17, 1703892, 1, 17, 1769428, 1, 17, 1834964, 1, 17, -2097191, 1, 17, 983001, 1, 17, 1048537, 1, 17, 1114073, 1, 17, -2097190, 1, 17, -458790, 1, 17, -1048611, 1, 17, -1048610, 1, 17, -1048609, 1, 17, 65503, 1, 17, 131039, 1, 17, 458719, 1, 17, 524255, 1, 17, 589791, 1, 17, 786399, 1, 17, 851935, 1, 17, 917471, 1, 17, 983007, 1, 17, -1114144, 1, 17, -1048608, 1, 17, -655392, 1, 17, 917472, 1, 17, 983008, 1, 17, -1703967, 1, 17, -1638431, 1, 17, -1572895, 1, 17, -1507359, 1, 17, -1310751, 1, 17, -1245215, 1, 17, -1179679, 1, 17, -1114143, 1, 17, -1048607, 1, 17, 917473, 1, 17, 983009, 1, 17, -1900574, 1, 17, -1835038, 1, 17, -1769502, 1, 17, -1703966, 1, 17, -1638430, 1, 17, -1572894, 1, 17, -1507358, 1, 17, -1310750, 1, 17, -1245214, 1, 17, -1179678, 1, 17, -1114142, 1, 17, -1048606, 1, 17, 917474, 1, 17, 983010, 1, 17, -655389, 1, 17, -589853, 1, 17, 131045, 1, 17, 196581, 1, 17, 262117, 1, 17, 327653, 1, 17, 851943, 1, 17, 917479, 1, 17, 983015, 1, 17, 1048551, 1, 17, 1114087, 1, 17, 1179623, 1, 17, -1966103, 1, 17, -1966102, 1, 17, -983062, 1, 17, -917526, 1, 17, -851990, 1, 17, -786454, 1, 17, -1966101, 1, 17, -786453, 1, 17, -131093, 1, 17, 786411, 1, 17, -1966100, 1, 17, 786412, 1, 17, -1966099, 1, 17, -1572883, 1, 17, -1507347, 1, 17, -1441811, 1, 17, -1376275, 1, 17, -1310739, 1, 17, 786413, 1, 17, 851949, 1, 17, 917485, 1, 17, 1376237, 1, 17, -1966098, 1, 17, 786414, 1, 17, 851950, 1, 17, -1966097, 1, 17, 1376239, 1, 17, 1441775, 1, 17, 1507311, 1, 17, -1966096, 1, 17, 1245168, 1, 17, 1310704, 1, 17, 1376240, 1, 17, 1441776, 1, 17, 1507312, 1, 17, -1966095, 1, 17, -1048591, 1, 17, -983055, 1, 17, 786417, 1, 17, 851953, 1, 17, 917489, 1, 17, 983025, 1, 17, 1048561, 1, 17, 1114097, 1, 17, 1179633, 1, 17, 1245169, 1, 17, 1310705, 1, 17, 1376241, 1, 17, 1441777, 1, 17, 1507313, 1, 17, -1441806, 1, 17, -1376270, 1, 17, -1310734, 1, 17, -1114126, 1, 17, -1048590, 1, 17, 786418, 1, 17, 1376242, 1, 17, 1441778, 1, 17, 1507314, 1, 17, 1572850, 1, 17, -1441805, 1, 17, -1376269, 1, 17, -1114125, 1, 17, -1048589, 1, 17, -983053, 1, 17, -917517, 1, 17, 786419, 1, 17, 851955, 1, 17, 1376243, 1, 17, 1441779, 1, 17, -1507340, 1, 17, -1441804, 1, 17, -1376268, 1, 17, -1048588, 1, 17, -983052, 1, 17, -917516, 1, 17, -851980, 1, 17, 1376244, 1, 17, 1441780, 1, 17, -1900555, 1, 17, -1835019, 1, 17, -1769483, 1, 17, -1703947, 1, 17, -1638411, 1, 17, -1572875, 1, 17, -1507339, 1, 17, -1441803, 1, 17, -1048587, 1, 17, 1376245, 1, 17, 1376246, 1, 17, -1441801, 1, 17, -1376265, 1, 17, 1376247, 1, 17, -1769480, 1, 17, 1376248, 1, 17, -2097159, 1, 17, -983047, 1, 17, -917511, 1, 17, -851975, 1, 17, -786439, 1, 17, -720903, 1, 17, -327687, 1, 17, -262151, 1, 17, -196615, 1, 17, -131079, 1, 17, -65543, 1, 17, -7, 1, 17, 65529, 1, 17, 131065, 1, 17, 196601, 1, 17, 262137, 1, 17, 327673, 1, 17, 393209, 1, 17, 458745, 1, 17, 524281, 1, 17, 589817, 1, 17, 655353, 1, 17, 1376249, 1, 17, 1376250, 1, 17, -1769477, 1, 17, 1376251, 1, 17, -1769476, 1, 17, -1703940, 1, 17, -1703935, 1, 17, -327670, 1, 17, -327668, 1, 17, -262132, 1, 17, -196596, 1, 17, -131060, 1, 17, 196620, 1, 17, 262156, 1, 17, 1179660, 1, 17, 1966095, 1, 17, -1048560, 1, 17, -983024, 1, 17, -917488, 1, 17, -851952, 1, 17, -786416, 1, 17, -1572846, 1, 17, 393235, 1, 17, 393236, 1, 17, 21, 1, 17, 65557, 1, 17, 131093, 1, 17, 196629, 1, 17, 262165, 1, 17, 327701, 1, 17, 393237, 1, 17, 983061, 1, 17, 1048597, 1, 17, 65558, 1, 17, 131094, 1, 17, 196630, 1, 17, 262166, 1, 17, 327702, 1, 17, 393238, 1, 17, 327703, 1, 17, 393239, 1, 17, -1048552, 1, 17, -983016, 1, 17, -917480, 1, 17, -851944, 1, 17, 327704, 1, 17, 393240, 1, 17, 65561, 1, 17, 131097, 1, 17, 196633, 1, 17, 262169, 1, 17, 327705, 1, 17, 393241, 1, 17, -1507302, 1, 17, 983066, 1, 17, -262115, 1, 17, -196579, 1, 17, -131043, 1, 17, -65507, 1, 17, 29, 1, 17, 65565, 1, 17, 131101, 1, 17, 196637, 1, 17, 262173, 1, 17, 327709, 1, 17, -1507297, 1, 17, -1441761, 1, 17, -1376225, 1, 17, 1966112, 1, 17, -1179615, 1, 17, -65503, 1, 17, 33, 1, 17, 65569, 1, 17, 131105, 1, 17, 196641, 1, 17, 262177, 1, 17, -589790, 1, 17, -524254, 1, 17, -1572828, 1, 17, -65499, 1, 17, 131109, 1, 17, 196645, 1, 17, 262181, 1, 17, 327717, 1, 17, 393253, 1, 17, 458789, 1, 17, 524325, 1, 17, 589861, 1, 17, 655397, 1, 17, 720933, 1, 17, 786469, 1, 17, 852005, 1, 17, 917541, 1, 17, 983077, 1, 17, 1048613, 1, 17, 458790, 1, 17, 524326, 1, 17, 589862, 1, 17, 655398, 1, 17, 720934, 1, 17, 786470, 1, 17, 720935, 1, 17, 786471, 1, 17, 720936, 1, 17, 786472, 1, 17, 1966120, 1, 17, -655319, 1, 17, -589783, 1, 17, -524247, 1, 17, -458711, 1, 17, 786473, 1, 17, 131114, 1, 17, -1572821, 1, 17, 131115, 1, 17, -1572820, 1, 17, -1507284, 1, 17, -1441748, 1, 17, -1376212, 1, 17, -1310676, 1, 17, -1245140, 1, 17, -1179604, 1, 17, -1114068, 1, 17, -1048532, 1, 17, -982996, 1, 17, -917460, 1, 17, -851924, 1, 17, -786388, 1, 17, -720852, 1, 17, 852013, 1, 17, 917549, 1, 17, 983085, 1, 17, 1048621, 1, 17, 1114157, 1, 17, 1179693, 1, 17, 1245229, 1, 17, 1310765, 1, 17, -655312, 1, 17, 131120, 1, 17, 1245233, 1, 17, 1310769, 1, 17, 1376305, 1, 17, -327630, 1, 17, -262094, 1, 17, 1245236, 1, 17, -786379, 1, 17, -720843, 1, 17, 1245237, 1, 17, 1310773, 1, 17, -720842, 1, 17, -720841, 1, 17, -655305, 1, 17, -589769, 1, 17, -720840, 1, 17, -655304, 1, 17, 1835065, 1, 17, 131132, 1, 17, 196668, 1, 17, 131133, 1, 17, 131134, 1, 17, 131135, 1, 17, 1966144, 1, 17, -720829, 1, 17, -720828, 1, 17, -720827, 1, 17, -851898, 1, 17, -786362, 1, 17, -720826, 1, 17, 1704006, 1, 17, -786361, 1, 17, -720825, 1, 17, 1704007, 1, 17, -786360, 1, 17, -720824, 1, 17, 1704008, 1, 17, -720823, 1, 17, 1704012, 1, 17, -1310642, 1, 17, -1245106, 1, 17, -1179570, 1, 17, -1114034, 1, 17, -1048498, 1, 17, -458672, 1, 17, -393136, 1, 17, -458671, 1, 17, -458670, 1, 17, -393134, 1, 17, -327598, 1, 17, -262062, 1, 17, -196526, 1, 17, -130990, 1, 17, -65454, 1, 17, 82, 1, 17, 65618, 1, 17, 131154, 1, 17, 196690, 1, 17, 1966164, 1, 17, 1966165, 1, 17, -130986, 1, 17, 589910, 1, 17, 655446, 1, 17, 1245270, 1, 17, 1900630, 1, 17, 1966166, 1, 17, -2162601, 1, 17, -2097065, 1, 17, -2031529, 1, 17, -1965993, 1, 17, -1900457, 1, 17, -1834921, 1, 17, -1769385, 1, 17, -1703849, 1, 17, -1638313, 1, 17, -1572777, 1, 17, -1507241, 1, 17, -1441705, 1, 17, -1376169, 1, 17, -1310633, 1, 17, -1245097, 1, 17, -1179561, 1, 17, -1114025, 1, 17, -1048489, 1, 17, -982953, 1, 17, -917417, 1, 17, -851881, 1, 17, -786345, 1, 17, -720809, 1, 17, -655273, 1, 17, -589737, 1, 17, -524201, 1, 17, -458665, 1, 17, -393129, 1, 17, -327593, 1, 17, -262057, 1, 17, -196521, 1, 17, -130985, 1, 17, -65449, 1, 17, 87, 1, 17, 65623, 1, 17, 131159, 1, 17, 196695, 1, 17, 262231, 1, 17, 327767, 1, 17, 393303, 1, 17, 458839, 1, 17, 524375, 1, 17, 589911, 1, 17, 655447, 1, 17, 720983, 1, 17, 786519, 1, 17, 852055, 1, 17, 917591, 1, 17, 983127, 1, 17, 1048663, 1, 17, 1114199, 1, 17, 1179735, 1, 17, 1245271, 1, 17, 1310807, 1, 17, 1376343, 1, 17, 1441879, 1, 17, 1507415, 1, 17, 1572951, 1, 17, 1638487, 1, 17, 1704023, 1, 17, 1769559, 1, 17, 1835095, 1, 17, 1900631, 1, 17, 1966167, 1, 17, -982952, 1, 17, -917416, 1, 17, -851880, 1, 17, -786344, 1, 17, -720808, 1, 17, -655272, 1, 17, -589736, 1, 17, 196696, 1, 17, 262232, 1, 17, 327768, 1, 17, 393304, 1, 17, 458840, 1, 17, 524376, 1, 17, 1704024, 1, 17, 2097064, 1, 17, -1900631, 1, 17, -786519, 1, 17, 589737, 1, 17, 2097065, 1, 17, -1900630, 1, 17, -786518, 1, 17, 720810, 1, 17, 2097066, 1, 17, -1966165, 1, 17, -786517, 1, 17, -196693, 1, 17, 1376171, 1, 17, 2097067, 1, 17, -1966164, 1, 17, -786516, 1, 17, -196692, 1, 17, 1245100, 1, 17, 2097068, 1, 17, -1966163, 1, 17, -786515, 1, 17, -196691, 1, 17, 2097069, 1, 17, -1966162, 1, 17, -786514, 1, 17, -131154, 1, 17, 917422, 1, 17, 2097070, 1, 17, -2031697, 1, 17, -786513, 1, 17, 786351, 1, 17, 2097071, 1, 17, -2031696, 1, 17, -786512, 1, 17, 851888, 1, 17, 1441712, 1, 17, 2097072, 1, 17, -2031695, 1, 17, -786511, 1, 17, 851889, 1, 17, 1376177, 1, 17, 2097073, 1, 17, -2097230, 1, 17, -786510, 1, 17, 524210, 1, 17, 851890, 1, 17, 1376178, 1, 17, 1834930, 1, 17, 2097074, 1, 17, -2097229, 1, 17, -786509, 1, 17, 393139, 1, 17, 851891, 1, 17, 1834931, 1, 17, 2097075, 1, 17, -2097228, 1, 17, -786508, 1, 17, 393140, 1, 17, 1114036, 1, 17, 1834932, 1, 17, 2097076, 1, 17, -2097227, 1, 17, -786507, 1, 17, 393141, 1, 17, 1048501, 1, 17, 1834933, 1, 17, 2097077, 1, 17, -2097226, 1, 17, -786506, 1, 17, -262218, 1, 17, 393142, 1, 17, 1048502, 1, 17, 1507254, 1, 17, 1834934, 1, 17, 2097078, 1, 17, -2097225, 1, 17, -786505, 1, 17, -393289, 1, 17, 458679, 1, 17, 1048503, 1, 17, 1834935, 1, 17, 2097079, 1, 17, -2097224, 1, 17, -720968, 1, 17, -393288, 1, 17, 1048504, 1, 17, 2097080, 1, 17, -2097223, 1, 17, -327751, 1, 17, 1048505, 1, 17, 2097081, 1, 17, -2097222, 1, 17, 1048506, 1, 17, 2097082, 1, 17, -2097221, 1, 17, -524357, 1, 17, 1179579, 1, 17, 2097083, 1, 17, -2097220, 1, 17, -786500, 1, 17, 262076, 1, 17, 982972, 1, 17, 2097084, 1, 17, -2097219, 1, 17, -786499, 1, 17, 262077, 1, 17, 982973, 1, 17, 1703869, 1, 17, 2097085, 1, 17, -2097218, 1, 17, -786498, 1, 17, 262078, 1, 17, 589758, 1, 17, 982974, 1, 17, 2097086, 1, 17, -2031681, 1, 17, -786497, 1, 17, 262079, 1, 17, 982975, 1, 17, 1441727, 1, 17, 2097087, 1, 17, -2097216, 1, 17, -786496, 1, 17, 262080, 1, 17, 982976, 1, 17, 1441728, 1, 17, 2097088, 1, 17, -2097215, 1, 17, -786495, 1, 17, 262081, 1, 17, 851905, 1, 17, 982977, 1, 17, 1834945, 1, 17, 2097089, 1, 17, -2097214, 1, 17, -786494, 1, 17, -196670, 1, 17, 262082, 1, 17, 851906, 1, 17, 982978, 1, 17, 1441730, 1, 17, 2097090, 1, 17, -2097213, 1, 17, -786493, 1, 17, -196669, 1, 17, 262083, 1, 17, 851907, 1, 17, 982979, 1, 17, 1441731, 1, 17, 1638339, 1, 17, 2097091, 1, 17, -2097212, 1, 17, -196668, 1, 17, 262084, 1, 17, 851908, 1, 17, 982980, 1, 17, 1441732, 1, 17, 1572804, 1, 17, 2097092, 1, 17, -2097211, 1, 17, -983099, 1, 17, 262085, 1, 17, 655301, 1, 17, 851909, 1, 17, 982981, 1, 17, 1572805, 1, 17, 2097093, 1, 17, -2097210, 1, 17, -983098, 1, 17, 262086, 1, 17, 655302, 1, 17, 982982, 1, 17, 2097094, 1, 17, -2097209, 1, 17, -983097, 1, 17, 262087, 1, 17, 982983, 1, 17, 2097095, 1, 17, -2097208, 1, 17, -983096, 1, 17, 262088, 1, 17, 982984, 1, 17, 2097096, 1, 17, -2031671, 1, 17, -983095, 1, 17, -393271, 1, 17, 262089, 1, 17, 982985, 1, 17, 2097097, 1, 17, -2031670, 1, 17, -983094, 1, 17, -655414, 1, 17, 262090, 1, 17, 982986, 1, 17, 1769418, 1, 17, 2097098, 1, 17, -2097205, 1, 17, -983093, 1, 17, -655413, 1, 17, 262091, 1, 17, 982987, 1, 17, 1769419, 1, 17, 2097099, 1, 17, -2097204, 1, 17, -983092, 1, 17, -589876, 1, 17, 393164, 1, 17, 982988, 1, 17, 1769420, 1, 17, 2097100, 1, 17, -2097203, 1, 17, -983091, 1, 17, -589875, 1, 17, 327629, 1, 17, 982989, 1, 17, 2097101, 1, 17, -2097202, 1, 17, -983090, 1, 17, -589874, 1, 17, 327630, 1, 17, 851918, 1, 17, 982990, 1, 17, 2097102, 1, 17, -2097201, 1, 17, -983089, 1, 17, -589873, 1, 17, 327631, 1, 17, 851919, 1, 17, 982991, 1, 17, 1245135, 1, 17, 2097103, 1, 17, -2097200, 1, 17, -983088, 1, 17, -589872, 1, 17, 327632, 1, 17, 851920, 1, 17, 982992, 1, 17, 2097104, 1, 17, -2097199, 1, 17, -983087, 1, 17, -589871, 1, 17, 327633, 1, 17, 851921, 1, 17, 982993, 1, 17, 2097105, 1, 17, -2097198, 1, 17, -983086, 1, 17, -589870, 1, 17, 458706, 1, 17, 851922, 1, 17, 982994, 1, 17, 2097106, 1, 17, -2097197, 1, 17, -983085, 1, 17, -458797, 1, 17, 65491, 1, 17, 720851, 1, 17, 851923, 1, 17, 982995, 1, 17, 1638355, 1, 17, 2097107, 1, 17, -2097196, 1, 17, -983084, 1, 17, 65492, 1, 17, 851924, 1, 17, 982996, 1, 17, 1900500, 1, 17, 2097108, 1, 17, -2097195, 1, 17, -983083, 1, 17, 65493, 1, 17, 982997, 1, 17, 2097109, 1, 17, -2097194, 1, 17, -983082, 1, 17, 65494, 1, 17, 982998, 1, 17, 2097110, 1, 17, -2097193, 1, 17, -983081, 1, 17, 65495, 1, 17, 589783, 1, 17, 982999, 1, 17, 1179607, 1, 17, 2097111, 1, 17, -2097192, 1, 17, -983080, 1, 17, 65496, 1, 17, 589784, 1, 17, 983000, 1, 17, 1179608, 1, 17, 2097112, 1, 17, -2031655, 1, 17, -983079, 1, 17, 65497, 1, 17, 1179609, 1, 17, 2097113, 1, 17, -2031654, 1, 17, -983078, 1, 17, -393254, 1, 17, 65498, 1, 17, 1179610, 1, 17, 1769434, 1, 17, 2097114, 1, 17, -2097189, 1, 17, -983077, 1, 17, -458789, 1, 17, 65499, 1, 17, 458715, 1, 17, 1179611, 1, 17, 2097115, 1, 17, -2097188, 1, 17, -983076, 1, 17, -458788, 1, 17, 65500, 1, 17, 458716, 1, 17, 1179612, 1, 17, 2097116, 1, 17, -2097187, 1, 17, -983075, 1, 17, 65501, 1, 17, 458717, 1, 17, 786397, 1, 17, 1179613, 1, 17, 2097117, 1, 17, -2097186, 1, 17, -983074, 1, 17, 65502, 1, 17, 458718, 1, 17, 786398, 1, 17, 1048542, 1, 17, 1179614, 1, 17, 1900510, 1, 17, 2097118, 1, 17, -2097185, 1, 17, -1310753, 1, 17, -983073, 1, 17, 196575, 1, 17, 655327, 1, 17, 1048543, 1, 17, 1179615, 1, 17, 1900511, 1, 17, 2097119, 1, 17, -2097184, 1, 17, -1441824, 1, 17, -1310752, 1, 17, -983072, 1, 17, -589856, 1, 17, 131040, 1, 17, 458720, 1, 17, 1048544, 1, 17, 1179616, 1, 17, 1900512, 1, 17, 2097120, 1, 17, -2097183, 1, 17, -1441823, 1, 17, -983071, 1, 17, -655391, 1, 17, 131041, 1, 17, 458721, 1, 17, 1048545, 1, 17, 1179617, 1, 17, 1900513, 1, 17, 2097121, 1, 17, -2097182, 1, 17, -1441822, 1, 17, -983070, 1, 17, -655390, 1, 17, 131042, 1, 17, 1048546, 1, 17, 1179618, 1, 17, 1900514, 1, 17, 2097122, 1, 17, -2097181, 1, 17, -1900573, 1, 17, -1310749, 1, 17, -524317, 1, 17, 131043, 1, 17, 917475, 1, 17, 1179619, 1, 17, 1900515, 1, 17, 2097123, 1, 17, -2097180, 1, 17, -1900572, 1, 17, 131044, 1, 17, 917476, 1, 17, 1179620, 1, 17, 1900516, 1, 17, 2097124, 1, 17, -2097179, 1, 17, -1900571, 1, 17, -1507355, 1, 17, 393189, 1, 17, 1179621, 1, 17, 1900517, 1, 17, 2097125, 1, 17, -2097178, 1, 17, -1900570, 1, 17, -1507354, 1, 17, 262118, 1, 17, 1179622, 1, 17, 2097126, 1, 17, -2097177, 1, 17, -1900569, 1, 17, -1179673, 1, 17, 262119, 1, 17, 1245159, 1, 17, 2097127, 1, 17, -2097176, 1, 17, -1900568, 1, 17, 262120, 1, 17, 851944, 1, 17, 2097128, 1, 17, -2097175, 1, 17, -1900567, 1, 17, -720919, 1, 17, 262121, 1, 17, 851945, 1, 17, 2097129, 1, 17, -2097174, 1, 17, -1900566, 1, 17, -720918, 1, 17, 262122, 1, 17, 851946, 1, 17, 2097130, 1, 17, -2097173, 1, 17, -1900565, 1, 17, -1572885, 1, 17, -983061, 1, 17, -720917, 1, 17, -65557, 1, 17, 262123, 1, 17, 851947, 1, 17, 2097131, 1, 17, -2097172, 1, 17, -1900564, 1, 17, -1572884, 1, 17, -1245204, 1, 17, -983060, 1, 17, -786452, 1, 17, -131092, 1, 17, 262124, 1, 17, 851948, 1, 17, 2097132, 1, 17, -2097171, 1, 17, -1900563, 1, 17, -1245203, 1, 17, -983059, 1, 17, -786451, 1, 17, -131091, 1, 17, 262125, 1, 17, 983021, 1, 17, 1441773, 1, 17, 2097133, 1, 17, -2097170, 1, 17, -1900562, 1, 17, -1572882, 1, 17, -983058, 1, 17, 262126, 1, 17, 917486, 1, 17, 1376238, 1, 17, 2097134, 1, 17, -2097169, 1, 17, -1900561, 1, 17, -983057, 1, 17, 262127, 1, 17, 786415, 1, 17, 1572847, 1, 17, 2097135, 1, 17, -2097168, 1, 17, -1900560, 1, 17, -983056, 1, 17, 262128, 1, 17, 786416, 1, 17, 1572848, 1, 17, 2097136, 1, 17, -2097167, 1, 17, -1900559, 1, 17, -1441807, 1, 17, -917519, 1, 17, 65521, 1, 17, 262129, 1, 17, 1572849, 1, 17, 2097137, 1, 17, -2097166, 1, 17, -1900558, 1, 17, -1245198, 1, 17, -983054, 1, 17, 65522, 1, 17, 262130, 1, 17, 851954, 1, 17, 1638386, 1, 17, 2097138, 1, 17, -2097165, 1, 17, -1900557, 1, 17, -1310733, 1, 17, -851981, 1, 17, 65523, 1, 17, 262131, 1, 17, 917491, 1, 17, 1507315, 1, 17, 2097139, 1, 17, -2097164, 1, 17, -1900556, 1, 17, -1310732, 1, 17, -786444, 1, 17, 65524, 1, 17, 262132, 1, 17, 1507316, 1, 17, 2097140, 1, 17, -2097163, 1, 17, -1376267, 1, 17, -983051, 1, 17, 262133, 1, 17, 1441781, 1, 17, 2097141, 1, 17, -2097162, 1, 17, -983050, 1, 17, 262134, 1, 17, 1441782, 1, 17, 2097142, 1, 17, -2097161, 1, 17, -1310729, 1, 17, -983049, 1, 17, -327689, 1, 17, 262135, 1, 17, 1441783, 1, 17, 2097143, 1, 17, -2097160, 1, 17, -1703944, 1, 17, -1441800, 1, 17, -983048, 1, 17, -655368, 1, 17, -327688, 1, 17, 262136, 1, 17, 1441784, 1, 17, 2097144, 1, 17, -2031623, 1, 17, -1769479, 1, 17, -1441799, 1, 17, -655367, 1, 17, 720889, 1, 17, 1441785, 1, 17, 2097145, 1, 17, -2097158, 1, 17, -1769478, 1, 17, -1441798, 1, 17, -983046, 1, 17, -327686, 1, 17, 655354, 1, 17, 1441786, 1, 17, 2097146, 1, 17, -2097157, 1, 17, -1703941, 1, 17, -1441797, 1, 17, -983045, 1, 17, 655355, 1, 17, 1441787, 1, 17, 2097147, 1, 17, -2097156, 1, 17, -1638404, 1, 17, -1441796, 1, 17, 655356, 1, 17, 1441788, 1, 17, 2097148, 1, 17, -2097155, 1, 17, -1769475, 1, 17, -1441795, 1, 17, 655357, 1, 17, 1441789, 1, 17, 2097149, 1, 17, -2097154, 1, 17, -1441794, 1, 17, 655358, 1, 17, 1441790, 1, 17, 2097150, 1, 17, -2097153, 1, 17, -1441793, 1, 17, 655359, 1, 17, 1441791, 1, 17, 2097151, 1, 17, -2162688, 1, 17, -1507328, 1, 17, -786432, 1, 17, 589824, 1, 17, 917504, 1, 17, 1376256, 1, 17, 2031616, 1, 17, -2162687, 1, 17, -1638399, 1, 17, -1507327, 1, 17, 589825, 1, 17, 917505, 1, 17, 1376257, 1, 17, 2031617, 1, 17, -2162686, 1, 17, -1507326, 1, 17, 589826, 1, 17, 1376258, 1, 17, 2031618, 1, 17, -2162685, 1, 17, -1507325, 1, 17, 589827, 1, 17, 1376259, 1, 17, 2031619, 1, 17, -2162684, 1, 17, -1507324, 1, 17, -1179644, 1, 17, 4, 1, 17, 589828, 1, 17, 1376260, 1, 17, 2031620, 1, 17, -2162683, 1, 17, -1507323, 1, 17, -1179643, 1, 17, -589819, 1, 17, 589829, 1, 17, 1376261, 1, 17, 2031621, 1, 17, -2162682, 1, 17, -1507322, 1, 17, -589818, 1, 17, 458758, 1, 17, 589830, 1, 17, 1376262, 1, 17, 2031622, 1, 17, -2162681, 1, 17, -1507321, 1, 17, -589817, 1, 17, 458759, 1, 17, 589831, 1, 17, 1376263, 1, 17, 2031623, 1, 17, -2162680, 1, 17, -1507320, 1, 17, 458760, 1, 17, 589832, 1, 17, 1376264, 1, 17, 2031624, 1, 17, -2162679, 1, 17, -1507319, 1, 17, 196617, 1, 17, 458761, 1, 17, 589833, 1, 17, 1179657, 1, 17, 1376265, 1, 17, 2031625, 1, 17, -2162678, 1, 17, -1507318, 1, 17, -262134, 1, 17, 196618, 1, 17, 458762, 1, 17, 589834, 1, 17, 1179658, 1, 17, 1376266, 1, 17, 2031626, 1, 17, -2162677, 1, 17, -1507317, 1, 17, -327669, 1, 17, 196619, 1, 17, 458763, 1, 17, 589835, 1, 17, 1179659, 1, 17, 1376267, 1, 17, 2031627, 1, 17, -2162676, 1, 17, -1507316, 1, 17, -65524, 1, 17, 327692, 1, 17, 458764, 1, 17, 589836, 1, 17, 1245196, 1, 17, 1376268, 1, 17, 2031628, 1, 17, -2162675, 1, 17, -1507315, 1, 17, -327667, 1, 17, 196621, 1, 17, 589837, 1, 17, 1376269, 1, 17, 2031629, 1, 17, -2162674, 1, 17, -1507314, 1, 17, -1048562, 1, 17, -327666, 1, 17, 589838, 1, 17, 1376270, 1, 17, 2031630, 1, 17, -2162673, 1, 17, -1507313, 1, 17, -1048561, 1, 17, -327665, 1, 17, 589839, 1, 17, 1376271, 1, 17, 2031631, 1, 17, -2162672, 1, 17, -1507312, 1, 17, -720880, 1, 17, 589840, 1, 17, 1376272, 1, 17, 2031632, 1, 17, -2162671, 1, 17, -1507311, 1, 17, -1048559, 1, 17, -720879, 1, 17, 393233, 1, 17, 589841, 1, 17, 1376273, 1, 17, 2031633, 1, 17, -2162670, 1, 17, -1507310, 1, 17, -1048558, 1, 17, 393234, 1, 17, 589842, 1, 17, 1376274, 1, 17, 2031634, 1, 17, -2162669, 1, 17, -1507309, 1, 17, -1048557, 1, 17, -524269, 1, 17, 458771, 1, 17, 589843, 1, 17, 1376275, 1, 17, 2031635, 1, 17, -2162668, 1, 17, -1507308, 1, 17, -1048556, 1, 17, -524268, 1, 17, 458772, 1, 17, 589844, 1, 17, 1376276, 1, 17, 2031636, 1, 17, -2162667, 1, 17, -1507307, 1, 17, -1048555, 1, 17, 458773, 1, 17, 589845, 1, 17, 1114133, 1, 17, 1376277, 1, 17, 2031637, 1, 17, -2162666, 1, 17, -1507306, 1, 17, -1048554, 1, 17, -851946, 1, 17, 458774, 1, 17, 589846, 1, 17, 983062, 1, 17, 1376278, 1, 17, 2031638, 1, 17, -2162665, 1, 17, -1507305, 1, 17, -1048553, 1, 17, -851945, 1, 17, -262121, 1, 17, 65559, 1, 17, 458775, 1, 17, 589847, 1, 17, 983063, 1, 17, 1376279, 1, 17, 2031639, 1, 17, -2162664, 1, 17, -1507304, 1, 17, -786408, 1, 17, 65560, 1, 17, 458776, 1, 17, 589848, 1, 17, 983064, 1, 17, 1376280, 1, 17, 2031640, 1, 17, -2162663, 1, 17, -1507303, 1, 17, -1048551, 1, 17, 458777, 1, 17, 589849, 1, 17, 983065, 1, 17, 1376281, 1, 17, 2031641, 1, 17, -2162662, 1, 17, -1441766, 1, 17, 65562, 1, 17, 589850, 1, 17, 1048602, 1, 17, 1376282, 1, 17, 2031642, 1, 17, -2162661, 1, 17, 589851, 1, 17, 1376283, 1, 17, 2031643, 1, 17, -2162660, 1, 17, 589852, 1, 17, 1376284, 1, 17, 2031644, 1, 17, -2162659, 1, 17, 393245, 1, 17, 589853, 1, 17, 1245213, 1, 17, 1376285, 1, 17, 2031645, 1, 17, -2162658, 1, 17, -1179618, 1, 17, 589854, 1, 17, 1376286, 1, 17, 2031646, 1, 17, -2162657, 1, 17, -1310689, 1, 17, -1179617, 1, 17, 851999, 1, 17, 1376287, 1, 17, 2031647, 1, 17, -2162656, 1, 17, -1507296, 1, 17, -1179616, 1, 17, 852000, 1, 17, 1376288, 1, 17, 2031648, 1, 17, -2162655, 1, 17, -1507295, 1, 17, -1114079, 1, 17, -589791, 1, 17, 327713, 1, 17, 1376289, 1, 17, 2031649, 1, 17, -2162654, 1, 17, -1507294, 1, 17, -1179614, 1, 17, -458718, 1, 17, -65502, 1, 17, 1376290, 1, 17, 2031650, 1, 17, -2162653, 1, 17, -1507293, 1, 17, -65501, 1, 17, 1376291, 1, 17, 2031651, 1, 17, -2162652, 1, 17, -1507292, 1, 17, -65500, 1, 17, 131108, 1, 17, 655396, 1, 17, 1114148, 1, 17, 1376292, 1, 17, 2031652, 1, 17, -2162651, 1, 17, -1507291, 1, 17, -983003, 1, 17, 37, 1, 17, 1114149, 1, 17, 1376293, 1, 17, 2031653, 1, 17, -2162650, 1, 17, -1507290, 1, 17, -983002, 1, 17, 131110, 1, 17, 852006, 1, 17, 1376294, 1, 17, 2031654, 1, 17, -2162649, 1, 17, -1507289, 1, 17, -983001, 1, 17, -655321, 1, 17, 131111, 1, 17, 852007, 1, 17, 1376295, 1, 17, 2031655, 1, 17, -2162648, 1, 17, -1507288, 1, 17, -655320, 1, 17, 131112, 1, 17, 852008, 1, 17, 1376296, 1, 17, 2031656, 1, 17, -2162647, 1, 17, -1507287, 1, 17, -393175, 1, 17, 131113, 1, 17, 852009, 1, 17, 1376297, 1, 17, 2031657, 1, 17, -2162646, 1, 17, -1507286, 1, 17, -655318, 1, 17, 196650, 1, 17, 852010, 1, 17, 1376298, 1, 17, 2031658, 1, 17, -2162645, 1, 17, -1507285, 1, 17, -851925, 1, 17, -655317, 1, 17, 196651, 1, 17, 852011, 1, 17, 1376299, 1, 17, 2031659, 1, 17, -2162644, 1, 17, -655316, 1, 17, 131116, 1, 17, 852012, 1, 17, 1376300, 1, 17, 2031660, 1, 17, -2162643, 1, 17, -1310675, 1, 17, -655315, 1, 17, 131117, 1, 17, 1376301, 1, 17, 2031661, 1, 17, -2162642, 1, 17, -655314, 1, 17, 131118, 1, 17, 852014, 1, 17, 2031662, 1, 17, -2162641, 1, 17, -917457, 1, 17, -655313, 1, 17, 131119, 1, 17, 2031663, 1, 17, -2162640, 1, 17, -589776, 1, 17, 196656, 1, 17, 1245232, 1, 17, 2031664, 1, 17, -2162639, 1, 17, 131121, 1, 17, 1441841, 1, 17, 2031665, 1, 17, -2162638, 1, 17, -1179598, 1, 17, -196558, 1, 17, 131122, 1, 17, 1245234, 1, 17, 2031666, 1, 17, -2162637, 1, 17, -1769421, 1, 17, -1179597, 1, 17, -327629, 1, 17, 131123, 1, 17, 1245235, 1, 17, 2031667, 1, 17, -2162636, 1, 17, -1179596, 1, 17, 131124, 1, 17, 524340, 1, 17, 1310772, 1, 17, 2031668, 1, 17, -2162635, 1, 17, -1179595, 1, 17, -655307, 1, 17, 131125, 1, 17, 524341, 1, 17, 1376309, 1, 17, 1835061, 1, 17, 2031669, 1, 17, -2162634, 1, 17, -1179594, 1, 17, -655306, 1, 17, 131126, 1, 17, 1245238, 1, 17, 1835062, 1, 17, 2031670, 1, 17, -2162633, 1, 17, -1179593, 1, 17, -524233, 1, 17, 131127, 1, 17, 1245239, 1, 17, 1835063, 1, 17, 2031671, 1, 17, -2162632, 1, 17, -1179592, 1, 17, -589768, 1, 17, 131128, 1, 17, 1835064, 1, 17, 2031672, 1, 17, -2162631, 1, 17, -1834951, 1, 17, -1179591, 1, 17, -655303, 1, 17, 131129, 1, 17, 1900601, 1, 17, 2031673, 1, 17, -2162630, 1, 17, -1834950, 1, 17, -1179590, 1, 17, -655302, 1, 17, 131130, 1, 17, 1835066, 1, 17, 2031674, 1, 17, -2162629, 1, 17, -1834949, 1, 17, -1179589, 1, 17, -655301, 1, 17, 131131, 1, 17, 2031675, 1, 17, -2162628, 1, 17, -1834948, 1, 17, -1179588, 1, 17, -655300, 1, 17, 262204, 1, 17, 983100, 1, 17, 2031676, 1, 17, -2162627, 1, 17, -1834947, 1, 17, -1179587, 1, 17, -655299, 1, 17, 196669, 1, 17, 2031677, 1, 17, -2162626, 1, 17, -1834946, 1, 17, -655298, 1, 17, 196670, 1, 17, 1441854, 1, 17, 2031678, 1, 17, -2162625, 1, 17, -1834945, 1, 17, -655297, 1, 17, 196671, 1, 17, 1441855, 1, 17, 2031679, 1, 17, -2162624, 1, 17, -982976, 1, 17, -655296, 1, 17, 131136, 1, 17, 1441856, 1, 17, 2031680, 1, 17, -2162623, 1, 17, -1376191, 1, 17, -982975, 1, 17, -655295, 1, 17, 131137, 1, 17, 2031681, 1, 17, -2162622, 1, 17, -655294, 1, 17, 131138, 1, 17, 720962, 1, 17, 2031682, 1, 17, -2162621, 1, 17, -655293, 1, 17, 131139, 1, 17, 2031683, 1, 17, -2162620, 1, 17, -1900476, 1, 17, -655292, 1, 17, 131140, 1, 17, 1704004, 1, 17, 2031684, 1, 17, -2162619, 1, 17, -1900475, 1, 17, -655291, 1, 17, 131141, 1, 17, 1704005, 1, 17, 2031685, 1, 17, -2162618, 1, 17, -655290, 1, 17, 131142, 1, 17, 1769542, 1, 17, 2031686, 1, 17, -2162617, 1, 17, -1441721, 1, 17, -655289, 1, 17, 131143, 1, 17, 1769543, 1, 17, 2031687, 1, 17, -2162616, 1, 17, -655288, 1, 17, 131144, 1, 17, 1769544, 1, 17, 2031688, 1, 17, -2162615, 1, 17, -655287, 1, 17, 131145, 1, 17, 917577, 1, 17, 1704009, 1, 17, 2031689, 1, 17, -2162614, 1, 17, -655286, 1, 17, 131146, 1, 17, 917578, 1, 17, 1704010, 1, 17, 2031690, 1, 17, -2162613, 1, 17, -1310645, 1, 17, -655285, 1, 17, 131147, 1, 17, 917579, 1, 17, 1704011, 1, 17, 2031691, 1, 17, -2162612, 1, 17, -1310644, 1, 17, -655284, 1, 17, 131148, 1, 17, 917580, 1, 17, 1769548, 1, 17, 2031692, 1, 17, -2162611, 1, 17, -1638323, 1, 17, -1310643, 1, 17, -655283, 1, 17, 131149, 1, 17, 917581, 1, 17, 1704013, 1, 17, 2031693, 1, 17, -2162610, 1, 17, -1638322, 1, 17, -982962, 1, 17, -655282, 1, 17, -458674, 1, 17, 131150, 1, 17, 917582, 1, 17, 2031694, 1, 17, -2162609, 1, 17, -1638321, 1, 17, -1114033, 1, 17, -655281, 1, 17, -458673, 1, 17, 131151, 1, 17, 917583, 1, 17, 2031695, 1, 17, -2162608, 1, 17, -1638320, 1, 17, -655280, 1, 17, -327600, 1, 17, 131152, 1, 17, 2031696, 1, 17, -2162607, 1, 17, -655279, 1, 17, -393135, 1, 17, 131153, 1, 17, 2031697, 1, 17, -2162606, 1, 17, -655278, 1, 17, 262226, 1, 17, 2031698, 1, 17, -2162605, 1, 17, -655277, 1, 17, -458669, 1, 17, 262227, 1, 17, 2031699, 1, 17, -2162604, 1, 17, -655276, 1, 17, 2031700, 1, 17, -2162603, 1, 17, 720981, 1, 17, 2031701, 1, 17, -2162602, 1, 17, -393130, 1, 17, -65450, 1, 17, 720982, 1, 17, 1310806, 1, 17, 2031702, 1, 17, 2031703, 1, 17, -1965992, 1, 17, -1441704, 1, 17, -524200, 1, 17, 589912, 1, 17, 1048664, 1, 17, 1769560, 1, 17, 327678, 1, 17, 327679, 1, 17, 262144, 1, 17, 262145, 1, 17, 524284, 1, 17, -131077, 1, 17, -131076, 1, 17)
+
+[node name="triggers" type="Node2D" parent="." index="5"]
+
+[node name="trigger_bgChange" parent="triggers" index="0" instance=ExtResource("102_b8d7q")]
+position = Vector2(512, 128)
+scale = Vector2(4, 24)
+
+[node name="trigger_bgChange2" parent="triggers" index="1" instance=ExtResource("102_b8d7q")]
+position = Vector2(-1472, -384)
+scale = Vector2(4, 24)
+
+[node name="trigger_bgChange3" parent="triggers" index="2" instance=ExtResource("102_b8d7q")]
+position = Vector2(1920, -1504)
+scale = Vector2(4, 24)
+
+[node name="trigger_bgChange4" parent="triggers" index="3" instance=ExtResource("102_b8d7q")]
+position = Vector2(-4256, 1440)
+scale = Vector2(4, 24)
+
+[node name="trigger_bgChange5" parent="triggers" index="4" instance=ExtResource("102_b8d7q")]
+position = Vector2(1184, 1376)
+scale = Vector2(4, 24)
+
+[node name="trigger_bgChange6" parent="triggers" index="5" instance=ExtResource("102_b8d7q")]
+position = Vector2(3296, -544)
+scale = Vector2(4, 24)
+
+[node name="trigger_musicChange" parent="triggers" index="6" instance=ExtResource("103_00p3g")]
+
+[node name="objects" type="Node2D" parent="." index="6"]
+
+[node name="zones" type="Node2D" parent="." index="7"]

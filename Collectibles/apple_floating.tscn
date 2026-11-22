@@ -5,7 +5,11 @@
 
 [node name="apple" instance=ExtResource("1_y6bik")]
 score_value = 10
-experience_value = 75
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
 sfx_self_collected_filepath = "uid://cvl56la70f8k3"
 entity_name = "apple"
 

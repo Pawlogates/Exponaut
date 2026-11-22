@@ -67,7 +67,6 @@ func sfx_combined_fade(_delta):
 
 func handle_play_sound(sfx_player : Node, filepath : String, volume : float = 1.0, pitch : float = 1.0):
 	sfx_player.stream = load(filepath)
-	if false and Globals.gameState_debug : sfx_player.volume_linear = volume * 0.25
-	else : sfx_player.volume_linear = volume * randf_range(0.95, 1.05)
-	sfx_player.pitch_scale = pitch * randf_range(0.95, 1.05)
+	sfx_player.volume_linear = volume * randf_range(0.9, 1.1) * Globals.settings_volume_sfx
+	sfx_player.pitch_scale = pitch * randf_range(0.9, 1.1)
 	sfx_player.play()

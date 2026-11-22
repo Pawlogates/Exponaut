@@ -61,7 +61,7 @@ func reset_combo_tier():
 	Globals.combo_streak = 0
 	check_combo_tier()
 	
-	sfx_manager.sfx_play(Globals.sfx_combo_streak_finished)
+	sfx_manager.sfx_play(Globals.sfx_combo_streak_finished, 0.75, randf_range(0.9, 1.1))
 	
 	Globals.combo_reset.emit()
 	

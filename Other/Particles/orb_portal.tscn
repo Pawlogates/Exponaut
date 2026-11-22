@@ -7,6 +7,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3hdf6"]
 shader = ExtResource("2_3hdf6")
 shader_parameter/hue_value = 0.4
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gr5qc"]
 atlas = ExtResource("2_67su7")

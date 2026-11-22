@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=175 format=3 uid="uid://c386fqjqax7c"]
+[gd_resource type="TileSet" load_steps=173 format=3 uid="uid://c386fqjqax7c"]
 
 [ext_resource type="PackedScene" uid="uid://cujuoar1ksmaa" path="res://Collectibles/item_tie_charged.tscn" id="1_1eeih"]
 [ext_resource type="PackedScene" uid="uid://gfyn23vnn7dt" path="res://Objects/Spikes/spikes_UP.tscn" id="1_7gg22"]
@@ -94,10 +94,8 @@
 [ext_resource type="PackedScene" uid="uid://4dddq1sty5h7" path="res://Collectibles/orb_red.tscn" id="77_4ma8r"]
 [ext_resource type="PackedScene" uid="uid://bixrhaa8e5a4r" path="res://Collectibles/jewel_pineapple_timed.tscn" id="77_mrtos"]
 [ext_resource type="PackedScene" uid="uid://bsyt67dvo5nja" path="res://Other/Scenes/Random Decoration/random_decoration_column.tscn" id="78_2cubl"]
-[ext_resource type="PackedScene" uid="uid://b1yp3474kdoii" path="res://Collectibles/puzzle_reset_zone_x.tscn" id="79_2kxln"]
 [ext_resource type="PackedScene" uid="uid://cxoirmq0nsnci" path="res://Collectibles/kit_health.tscn" id="79_t1q83"]
 [ext_resource type="PackedScene" uid="uid://csipyeliwxa3r" path="res://Blocks/random_decoration_block.tscn" id="79_woovg"]
-[ext_resource type="PackedScene" uid="uid://dxg5hja7ahyvf" path="res://Collectibles/puzzle_reset_zone_y.tscn" id="80_6cobq"]
 [ext_resource type="PackedScene" uid="uid://b80jiixq381qg" path="res://Objects/Decorations/glow_fog_gradient_colorful.tscn" id="80_npeql"]
 [ext_resource type="PackedScene" uid="uid://fa1gibclq2wn" path="res://Objects/Decorations/glow_orb_heavy.tscn" id="81_e2p17"]
 [ext_resource type="PackedScene" uid="uid://b8vcdmogydm5w" path="res://Collectibles/peach.tscn" id="81_uxcaa"]
@@ -136,15 +134,15 @@
 [ext_resource type="PackedScene" uid="uid://bkcka0v37j3sl" path="res://Boxes/piggybank_orb_red.tscn" id="99_e4rav"]
 [ext_resource type="PackedScene" uid="uid://crlaglwdng51c" path="res://Boxes/piggybank_orb_green.tscn" id="100_fh3ff"]
 [ext_resource type="PackedScene" uid="uid://bkr47sjn2wse7" path="res://Boxes/piggybank_orb_blue.tscn" id="101_p3m2n"]
-[ext_resource type="PackedScene" uid="uid://mjp3kqowwkm" path="res://Enemies/glades_walker.tscn" id="104_fk1dq"]
+[ext_resource type="PackedScene" uid="uid://mjp3kqowwkm" path="res://Enemies/slime_walker_on_timeout_jump.tscn" id="104_fk1dq"]
 [ext_resource type="PackedScene" uid="uid://c8nt24sv5y1kb" path="res://Blocks/special_block_spikes_DOWN.tscn" id="104_uhvxa"]
 [ext_resource type="PackedScene" uid="uid://crr2fqhcvmv80" path="res://Blocks/special_block_spikes_UP.tscn" id="105_j145x"]
 [ext_resource type="PackedScene" uid="uid://dk7a7juo42qwa" path="res://Enemies/entity_randomized.tscn" id="105_q3fc0"]
 [ext_resource type="PackedScene" uid="uid://drcp4ieuafadr" path="res://Blocks/special_block_spikes_L.tscn" id="106_ftq50"]
 [ext_resource type="PackedScene" uid="uid://cyrw7m1tj6xri" path="res://Enemies/robot_walker.tscn" id="106_q0rrt"]
-[ext_resource type="PackedScene" uid="uid://k3rwup08sumx" path="res://Enemies/robot_follower_on_spotted.tscn" id="107_0wkl7"]
+[ext_resource type="PackedScene" uid="uid://k3rwup08sumx" path="res://Enemies/robot_follower_on_spotted_jumping.tscn" id="107_0wkl7"]
 [ext_resource type="PackedScene" uid="uid://gpqg0klvbb8f" path="res://Blocks/special_block_spikes_R.tscn" id="107_8yrnu"]
-[ext_resource type="PackedScene" uid="uid://dn3qfs56vfn3i" path="res://Enemies/robot_floater.tscn" id="108_ohnwb"]
+[ext_resource type="PackedScene" uid="uid://dn3qfs56vfn3i" path="res://Enemies/robot_floater_follow_player_x.tscn" id="108_ohnwb"]
 [ext_resource type="PackedScene" uid="uid://bhljhbso02gbt" path="res://Enemies/robot_jumper.tscn" id="109_rrovp"]
 [ext_resource type="PackedScene" uid="uid://chpdyd0eym16" path="res://Blocks/move_block_v4.tscn" id="110_06ker"]
 [ext_resource type="PackedScene" uid="uid://xtsa3kj57iry" path="res://Boxes/gem_level_portal.tscn" id="111_ohnwb"]
@@ -186,8 +184,6 @@ scenes/40/scene = ExtResource("73_v3rp7")
 scenes/41/scene = ExtResource("76_a1g0i")
 scenes/42/scene = ExtResource("77_4ma8r")
 scenes/50/scene = ExtResource("75_pvlly")
-scenes/51/scene = ExtResource("79_2kxln")
-scenes/52/scene = ExtResource("80_6cobq")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_bdx2g"]
 resource_name = "switches"

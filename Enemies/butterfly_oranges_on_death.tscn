@@ -1,7 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://cebuur1n4vjo0"]
+[gd_scene load_steps=6 format=3 uid="uid://cebuur1n4vjo0"]
 
 [ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_w4xhm"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_b64os"]
 [ext_resource type="SpriteFrames" uid="uid://is2w5wmf8tpv" path="res://Assets/Graphics/sprites/packed/enemies/friendly_butterfly.tres" id="2_f4qwx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cc0pc"]
+shader = ExtResource("2_b64os")
+shader_parameter/hue_value = 0.39
+shader_parameter/strength = 0.69
+shader_parameter/diffusion = 10.42
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cjaao"]
 size = Vector2(22, 22)
@@ -17,7 +24,6 @@ movement_type = "wave_x"
 speed = 100
 family = "enemy"
 damage_from_entity_contact = false
-damage_from_player = true
 damage_to_entity_contact = false
 damage_to_player_contact = false
 can_move = true
@@ -49,14 +55,12 @@ entity_name = "butterfly"
 entity_type = "box"
 
 [node name="sprite" parent="." index="1"]
-modulate = Color(2, 3, 1, 1)
-texture_filter = 1
+material = SubResource("ShaderMaterial_cc0pc")
 sprite_frames = ExtResource("2_f4qwx")
 animation = &"attack"
-frame_progress = 0.979328
 
 [node name="collision_main" parent="." index="2"]
 shape = SubResource("RectangleShape2D_cjaao")
 
 [node name="scan_stuck" parent="." index="21"]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.33, 0.33)

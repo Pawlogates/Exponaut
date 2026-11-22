@@ -6,6 +6,11 @@
 [node name="jewel_pineapple_timed" instance=ExtResource("1_a1rcj")]
 score_value = 250
 experience_value = 125
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
 spawn_entity_add_scale_range = [Vector2(-0.25, -0.25), Vector2(0.1, 0.1)]
 on_collected_spawn_entity = true
 on_collected_spawn_entity_scene_filepath = "uid://ck8hejss7023o"

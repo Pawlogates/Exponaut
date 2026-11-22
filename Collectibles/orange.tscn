@@ -7,13 +7,21 @@
 size = Vector2(32, 32)
 
 [node name="orange" instance=ExtResource("1_ampap")]
+hittable = true
 score_value = 45
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity = true
+damage_to_entity_contact = false
+damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
-on_floor_bounce = true
+on_floor_bounce_velocity_multiplier = 0.85
 start_animation = "none"
 sprite_rotation_copy_velocity_x = true
-entity_name = "jewel_orange"
+sfx_self_collected_filepath = "uid://c3duqutgpd1mp"
+entity_name = "orange"
 
 [node name="sprite" parent="." index="1"]
 sprite_frames = ExtResource("2_iuxoh")

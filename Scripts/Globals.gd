@@ -309,6 +309,8 @@ var entity_editor_preview : Node
 
 
 func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	
 	debug4.connect(on_debug4)
 	
 	# Entity Editor - [START]
@@ -325,6 +327,8 @@ func _ready() -> void:
 				Globals.weapon.get_or_add(property_name, Globals.get("l_" + property_name + "_button_info")["behavior_value"])
 				
 				Globals.weapon["apply_default"] = false # From this point, the default property values ("l_property_name_button_info[behavior_value]") will not be applied every time the entity editor spawns.
+		
+		if not is_instance_valid(Globals.entity_editor_preview) : return
 		
 		for property_name in Globals.weapon:
 			if property_name == "none" : continue
@@ -381,8 +385,6 @@ func _ready() -> void:
 		refresh1_0()
 		refresh2_0()
 		refresh4_0()
-	
-	process_mode = PROCESS_MODE_ALWAYS
 	
 	reassign_general()
 	
@@ -467,7 +469,7 @@ func _input(event: InputEvent) -> void:
 
 
 func handle_actions():
-	if Input.is_action_just_pressed("restart"):
+	if Input.is_action_just_pressed("restart") and not gameState_typing:
 		if not Input.is_action_pressed("alt"):
 			if not (gameState_entityEditor and not Input.is_action_pressed("ctrl")):
 				reload_level_scene(false)
@@ -475,12 +477,14 @@ func handle_actions():
 	if Input.is_action_just_pressed("menu_start_screen"):
 		change_main_scene(scene_start_screen)
 	
-	elif Input.is_action_just_pressed("menu"):
+	elif Input.is_action_just_pressed("menu") and not gameState_typing:
 		handle_spawn_menu(true)
 	
-	
-	elif Input.is_action_just_pressed("pause"):
+	elif Input.is_action_just_pressed("pause") and not gameState_typing:
 		toggle_pause()
+	
+	elif Input.is_action_just_pressed("M"):
+		toggle_mute()
 	
 	
 	handle_debug_actions()
@@ -538,6 +542,9 @@ func change_main_scene(scene_filepath, _instant : bool = false, anim_name : Stri
 		#instant = true
 	
 	Globals.message_debug("Changing the Main Scene to %s" % scene_filepath)
+	
+	if is_instance_valid(Player):
+		Player.collision_main.shape.extents = Player.collision_size
 	
 	#if anim_name != "none" : await Overlay.animation(anim_name, 0.25, false, opposite_bool(instant), anim_delay)
 	if anim_name != "none" : await Overlay.animation(anim_name, 0.25, false, true, 0, false, "res://Other/Scenes/transition_gears.tscn", 1.0, Vector2(0, 0))
@@ -830,12 +837,13 @@ signal not_enough_score
 
 
 var settings_quicksaves = false
-var settings_volume_music = 0.6
-var settings_volume_sfx = 0.4
+var settings_volume_music = 0.75
+var settings_volume_sfx = 0.5
 var settings_level_object_active_range : int = 1000
 var settings_chunk_entity_threshold : int = 250
 
 var camera_add_zoom : Vector2 = Vector2(0.5, 0.5)
+var camera_add_offset : Vector2 = Vector2(0, 0)
 
 
 var save_player_position_x = player_position[0]
@@ -915,6 +923,13 @@ var gameState_roguelord : bool = true
 var gameState_tetronaut : bool = false
 var gameState_entityEditor : bool = false
 var gameState_memeMode : bool = false
+
+
+# Debug:
+var on_key_spawn_entity_filepath : String = "res://Collectibles/apple.tscn"
+var on_key_spawn_entity_filepath_category : String = "Collectibles"
+var on_key_spawn_entity_filepath_l_category : Array = ["Collectibles", "Enemies", "Boxes", "Projectiles", "Blocks"]
+var on_key_spawn_entity_filepath_l_blocked : Array = []
 
 
 # Sound effects manager should be the main way used to play short sounds. Note that each entity has its own sound manager, and that the world node has a single music manager, as well as one ambience manager.
@@ -1173,6 +1188,8 @@ func spawn_scenes(target : Node, filepath, quantity : int = 1, pos_offset : Vect
 		if add_scale : node.scale += add_scale
 		
 		if add_scale_range != [Vector2(0, 0), Vector2(0, 0)]:
+			add_scale_range[0] *= node.scale
+			add_scale_range[1] *= node.scale
 			node.scale.x += randf_range(add_scale_range[0].x, add_scale_range[1].x)
 			node.scale.y += randf_range(add_scale_range[0].y, add_scale_range[1].y)
 		
@@ -1306,12 +1323,66 @@ func handle_debug_actions():
 	
 	if Input.is_action_pressed("alt"):
 		
-		if Input.is_action_just_pressed("restart"):
+		Globals.debug_show_unloader_range = false
+		Globals.debug_force_camera_zoom = false
+		Globals.debug_force_camera_zoom_value = 1.0
+		Globals.debug_hide_screen_transitions = false
+		
+		if Input.is_action_just_pressed("attack_secondary"):
+			for projectile in get_files("res://Projectiles/"):
+				Globals.qs_collected_items.append([str("res://Projectiles/" + projectile), -1, -1, -1])
+		
+		elif Input.is_action_just_pressed("restart"):
 			reload_level_scene(true)
 		
 		elif Input.is_action_just_pressed("C"):
 			Player.debug_movement = opposite_bool(Player.debug_movement)
 			Player.camera.position_smoothing_speed = 1.0
+		
+		
+		if is_instance_valid(World) and is_instance_valid(Player):
+			if Input.is_action_just_pressed("move_up"):
+				reload_scene_files_general()
+				on_key_spawn_entity_filepath = get_file_last_modified()
+				smo("Reloaded entity scene files.")
+			
+			elif Input.is_action_just_pressed("move_down"):
+				on_key_spawn_entity()
+			
+			elif Input.is_action_just_pressed("move_left"):
+				on_key_spawn_entity_filepath = get_file_random()
+				on_key_spawn_entity()
+				
+				if on_key_spawn_entity_filepath_l_blocked != []:
+					on_key_spawn_entity_filepath_l_blocked.clear()
+					smo("The blocked file list has been reset (relevant for ALT + D).", 2, main_scene, Vector2(0, -640))
+					smo("The entity category has been reset.", 6, main_scene, Vector2(0, -128))
+			
+			elif Input.is_action_just_pressed("move_right"):
+				if on_key_spawn_entity_filepath_l_blocked == []:
+					on_key_spawn_entity_filepath_category = "Collectibles"
+					if get_random_bool(50):
+						if get_random_bool(50) : on_key_spawn_entity_filepath_category = "Enemies"
+						elif get_random_bool(25) : on_key_spawn_entity_filepath_category = "Boxes"
+						elif get_random_bool(25) : on_key_spawn_entity_filepath_category = "Projectiles"
+						else : on_key_spawn_entity_filepath_category = "Blocks"
+					
+					smo(on_key_spawn_entity_filepath_category)
+				
+				#print(on_key_spawn_entity_filepath_l_blocked)
+				var number_attempts : int = 0
+				while on_key_spawn_entity_filepath in on_key_spawn_entity_filepath_l_blocked or not on_key_spawn_entity_filepath_category in on_key_spawn_entity_filepath:
+					on_key_spawn_entity_filepath = get_file_random()
+					#print(on_key_spawn_entity_filepath)
+					
+					number_attempts += 1
+					if number_attempts > 1000:
+						smo("Not enough files left to choose from.")
+						break
+				
+				on_key_spawn_entity_filepath_l_blocked.append(on_key_spawn_entity_filepath)
+				smo(on_key_spawn_entity_filepath, 4, main_scene, Vector2(0, -128))
+		
 		
 		if Input.is_action_just_pressed("1"):
 			delete_all_entities()
@@ -1356,8 +1427,10 @@ func handle_debug_actions():
 			Overlay.hud_player_experience.on_level_next()
 		
 		elif Input.is_action_just_pressed("6"):
-			levelSet_id = "all"
-			change_main_scene(scene_levelSet_screen)
+			#levelSet_id = "all"
+			#change_main_scene(scene_levelSet_screen)
+			
+			change_main_scene(load("res://Levels/rl_glades.tscn"))
 		
 		elif Input.is_action_just_pressed("8"):
 			if get_window().content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT:
@@ -1468,6 +1541,8 @@ func set_gameState(disable_all : bool = true, level : bool = false, levelSet_scr
 func on_gameState_changed():
 	await get_tree().create_timer(0.25, true).timeout
 	
+	on_key_spawn_entity_filepath = get_file_last_modified()
+	
 	update_main_scene()
 	
 	spawn_camera_if_none()
@@ -1520,7 +1595,8 @@ func on_refreshed0_5():
 		var fps_display : Label = Label.new()
 		fps_display.text = str(Engine.get_frames_per_second())
 		fps_display.scale *= 4.0
-		fps_display.position.x += 16
+		fps_display.position.x += 256
+		fps_display.position.y += 96
 		fps_display.z_index = 1001
 		if not is_instance_valid(main_scene) : Globals.add_child(fps_display)
 		else : main_scene.add_child(fps_display)
@@ -1826,8 +1902,8 @@ func node_exists(group_name : String):
 	else : return false
 
 
-func restart_level():
-	pass
+#func restart_level():
+	#pass
 	#get_tree().call_group("entity", "queue_free")
 	#get_tree().call_group("persistent", "queue_free")
 	#get_tree().paused = true
@@ -2114,7 +2190,7 @@ func spawn_message_object(message_text = "message", message_anim_speed : float =
 	message_object.message_anim_speed = message_anim_speed
 	target.add_child(message_object)
 
-func smo(message_text = "message", message_anim_speed : float = 2.0, target : Node = main_scene, add_position : Vector2 = Player.position, add_scale : Vector2 = Vector2(0, 0), spawn_delay : float = 0.0):
+func smo(message_text = "message", message_anim_speed : float = 2.0, target : Node = main_scene, add_position : Vector2 = Globals.player_position, add_scale : Vector2 = Vector2(0, 0), spawn_delay : float = 0.0):
 	spawn_message_object(message_text, message_anim_speed, target, add_position, add_scale, spawn_delay)
 
 
@@ -2138,7 +2214,7 @@ var next_level_filepath : String = "none"
 
 
 func delete_all_entities():
-	for entity in get_tree().get_nodes_in_group("menu_entity_editor_behavior_button") + get_tree().get_nodes_in_group("entity"):
+	for entity in get_tree().get_nodes_in_group("entity") + get_tree().get_nodes_in_group("level_object") + get_tree().get_nodes_in_group("menu_entity_editor_behavior_button"):
 		if not entity.is_in_group("entity_editor_preview"):
 			entity.queue_free()
 
@@ -2259,3 +2335,61 @@ func simulate_input(f_name : String, f_pressed : bool = true):
 		Input.action_release(f_name)
 		
 		print("Simulated an input: ", f_name)
+
+
+func get_file_last_modified(l_dirpath : Array = ["res://Collectibles/", "res://Enemies/", "res://Boxes/", "res://Projectiles/", "res://Blocks/"]):
+	var last_modified_time : int = -1
+	var last_modified_filepath : String = "none"
+	
+	for dirpath in l_dirpath:
+		for filename in get_files(dirpath):
+			var filepath : String = dirpath + filename
+			var modified_time : int = FileAccess.get_modified_time(filepath)
+			
+			if modified_time >= last_modified_time:
+				last_modified_time = modified_time
+				last_modified_filepath = filepath
+				
+				print(last_modified_time, "(", last_modified_filepath, ")")
+	
+	print("Found last modified file at: ")
+	print(last_modified_filepath)
+	print(last_modified_time)
+	
+	return last_modified_filepath
+
+func get_file_random(l_dirpath : Array = ["res://Collectibles/", "res://Enemies/", "res://Boxes/", "res://Projectiles/", "res://Blocks/"]):
+	var l_filepath_all : Array = []
+	
+	for dirpath in l_dirpath:
+		for filename in get_files(dirpath):
+			
+			if dirpath == "res://Blocks/":
+				if get_random_bool(75):
+					continue
+			
+			var filepath : String = dirpath + filename
+			l_filepath_all.append(filepath)
+	
+	return l_filepath_all.pick_random()
+
+func toggle_mute():
+	if get_random_bool(75):
+		if settings_volume_music == 0.0:
+			settings_volume_music = randf_range(0.1, 1.0)
+		else:
+			settings_volume_music = 0.0
+	
+	if get_random_bool(75):
+		if settings_volume_sfx == 0.0:
+			settings_volume_sfx = randf_range(0.1, 1.0)
+		else:
+			settings_volume_sfx = 0.0
+	
+	smo(str("Music: ", settings_volume_music, ", SFX: ", settings_volume_sfx))
+
+
+func on_key_spawn_entity():
+	var spawned_scenes : Array = await spawn_scenes(World, on_key_spawn_entity_filepath, 1, Player.position + Vector2(randi_range(-256, 256), randi_range(-256, 64)), 30)
+	for scene in spawned_scenes:
+		scene.add_to_group("level_object")

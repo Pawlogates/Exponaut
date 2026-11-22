@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://41015ioi3b3"]
+[gd_scene load_steps=16 format=3 uid="uid://41015ioi3b3"]
 
 [ext_resource type="PackedScene" uid="uid://b212itlhyclqg" path="res://Other/Scenes/User Interface/Menus/menu_core.tscn" id="1_vm053"]
 [ext_resource type="Script" uid="uid://do6ughs0nnkvg" path="res://Scripts/UI_button_general.gd" id="3_aq2ip"]
@@ -6,7 +6,6 @@
 [ext_resource type="Theme" uid="uid://cpv330li4w8ra" path="res://Other/Themes/button_menu2.tres" id="4_surr2"]
 [ext_resource type="PackedScene" uid="uid://iqc2mtwkiuud" path="res://Other/Scenes/User Interface/Text Manager/text_manager.tscn" id="5_5g8li"]
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="6_cuahx"]
-[ext_resource type="Theme" uid="uid://cfdyinxw562my" path="res://Other/Themes/text_score_display.tres" id="6_surr2"]
 [ext_resource type="AudioStream" uid="uid://df3024t2gf8m5" path="res://Assets/Sounds/sfx/mechanical3.wav" id="7_07tce"]
 [ext_resource type="AudioStream" uid="uid://bcvju14b2s86w" path="res://Assets/Sounds/sfx/powerUp2.wav" id="8_w4te2"]
 
@@ -462,7 +461,6 @@ theme = ExtResource("4_surr2")
 [node name="text_manager" parent="container_buttons/UI_button_general" index="1" instance=ExtResource("5_5g8li")]
 texture_filter = 2
 layout_mode = 1
-theme = ExtResource("6_surr2")
 cooldown_next_character = 0.5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="container_buttons/UI_button_general" index="2"]

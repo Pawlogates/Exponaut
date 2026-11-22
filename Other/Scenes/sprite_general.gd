@@ -9,18 +9,18 @@ var master_node : Node
 @export var outline_simple : bool = false
 var outline_part_quantity : int = 4 # Simple outline means that there are 4 outline parts, with 4 shadow outline parts.
 @export var outline_min_opacity : float = 0.1
-@export var outline_width : int = 1
+@export var outline_width : int = 4
 @export var outline_color : Color = Color(-1, -1, -1, -1) # Outline color is randomized by default.
 
 
 func _ready() -> void:
-	if get_parent().is_in_group("entity"):
-		if Globals.get_random_bool(33):
-			enabled = false
-			set_active(false)
-			#set_process(false)
-			
-			return
+	#if get_parent().is_in_group("entity"):
+		#if Globals.get_random_bool(33):
+			#enabled = false
+			#set_active(false)
+			##set_process(false)
+			#
+			#return
 	
 	if not outline_simple:
 		outline_part_quantity = 8

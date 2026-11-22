@@ -27,10 +27,14 @@ size = Vector2(96, 96)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ms5bs"]
 shader = ExtResource("4_0wtii")
 shader_parameter/hue_value = 0.3
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5em5u"]
 shader = ExtResource("4_0wtii")
 shader_parameter/hue_value = 0.35
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="Animation" id="Animation_ivajr"]
 length = 0.001
@@ -91,6 +95,7 @@ anchors_preset = 0
 script = ExtResource("1_t1308")
 
 [node name="root" type="Node2D" parent="."]
+position = Vector2(-64, -96)
 scale = Vector2(1.5, 1.5)
 
 [node name="jump" parent="root" instance=ExtResource("2_o5wd6")]
@@ -99,6 +104,7 @@ shape = SubResource("RectangleShape2D_mjlqn")
 action = "jump"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/jump"]
+position = Vector2(64, 64)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -106,6 +112,7 @@ region_rect = Rect2(256, 640, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/jump/Sprite2D"]
 z_index = -1
+position = Vector2(0, 16)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -117,6 +124,7 @@ shape = SubResource("RectangleShape2D_bv16c")
 action = "dash"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/dash"]
+position = Vector2(64, 64)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -124,6 +132,7 @@ region_rect = Rect2(0, 640, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/dash/Sprite2D"]
 z_index = -1
+position = Vector2(0, 16)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -135,6 +144,7 @@ shape = SubResource("RectangleShape2D_uxov6")
 action = "move_left"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/move_L"]
+position = Vector2(64, 64)
 scale = Vector2(-0.75, 0.75)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -142,6 +152,7 @@ region_rect = Rect2(896, 640, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/move_L/Sprite2D"]
 z_index = -1
+position = Vector2(0, 8)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -153,6 +164,7 @@ shape = SubResource("RectangleShape2D_uglj8")
 action = "move_right"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/move_R"]
+position = Vector2(64, 64)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -160,6 +172,7 @@ region_rect = Rect2(896, 640, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/move_R/Sprite2D"]
 z_index = -1
+position = Vector2(0, 8)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -171,6 +184,7 @@ shape = SubResource("RectangleShape2D_6rvx2")
 action = "move_up"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/move_UP"]
+position = Vector2(64, 64)
 rotation = -1.5708
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_mpqjb")
@@ -179,6 +193,7 @@ region_rect = Rect2(896, 640, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/move_UP/Sprite2D"]
 z_index = -1
+position = Vector2(-8, 0)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -190,6 +205,7 @@ shape = SubResource("RectangleShape2D_gwtqe")
 action = "move_down"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/move_DOWN"]
+position = Vector2(64, 64)
 rotation = -1.5708
 scale = Vector2(-0.75, 0.75)
 texture = ExtResource("3_mpqjb")
@@ -198,6 +214,7 @@ region_rect = Rect2(896, 640, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/move_DOWN/Sprite2D"]
 z_index = -1
+position = Vector2(8, 0)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -210,6 +227,7 @@ action = "touch_screen_attack_main"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/attack_main"]
 material = SubResource("ShaderMaterial_ms5bs")
+position = Vector2(64, 64)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -217,6 +235,7 @@ region_rect = Rect2(128, 640, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/attack_main/Sprite2D"]
 z_index = -1
+position = Vector2(0, 16)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -229,6 +248,7 @@ action = "attack_secondary"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/attack_secondary"]
 material = SubResource("ShaderMaterial_5em5u")
+position = Vector2(64, 64)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -236,6 +256,7 @@ region_rect = Rect2(896, 768, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/attack_secondary/Sprite2D"]
 z_index = -1
+position = Vector2(0, 16)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -247,6 +268,7 @@ shape = SubResource("RectangleShape2D_gwtqe")
 action = "menu"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/menu"]
+position = Vector2(64, 64)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -254,6 +276,7 @@ region_rect = Rect2(128, 768, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/menu/Sprite2D"]
 z_index = -1
+position = Vector2(0, 16)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -266,6 +289,7 @@ shape = SubResource("RectangleShape2D_gwtqe")
 action = "tab"
 
 [node name="Sprite2D" type="Sprite2D" parent="root/inventory"]
+position = Vector2(64, 64)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_mpqjb")
 region_enabled = true
@@ -273,6 +297,7 @@ region_rect = Rect2(640, 768, 128, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="root/inventory/Sprite2D"]
 z_index = -1
+position = Vector2(0, 16)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_mpqjb")
 region_enabled = true

@@ -3,26 +3,47 @@
 [ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_2duax"]
 [ext_resource type="SpriteFrames" uid="uid://bgg2exqowwp4f" path="res://Assets/Graphics/sprites/packed/collectibles/explosion.tres" id="2_568py"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ay3p7"]
-size = Vector2(128, 128)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2duax"]
+size = Vector2(192, 192)
 
 [node name="explosion" instance=ExtResource("1_2duax")]
 collectable = false
-damage_value = 25
-family = "enemy"
+damage_value = 250
+damage_from_entity = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
+pushable_by_entity = false
+pushable_by_player = false
+can_press_button_floor = false
+can_press_button_wall = false
+can_press_button_bg = false
 on_timeout_death = true
 on_timeout_death_cooldown = 1.0
+on_death_delete_instantly = true
 on_spawn_sfx_death = true
-start_animation = "none"
-override_death_type = "instant"
+start_animation = "general/shake_slight"
+on_death_anim_name = "general/scale_down"
+on_death_spawn_star_chance = 15.0
+on_death_spawn_star2_chance = 15.0
+on_death_spawn_orb_orange_chance = 15.0
+on_death_spawn_orb_blue_chance = 15.0
+on_death_spawn_homing_square_chance = 15.0
+on_death_spawn_dust_chance = 15.0
+on_death_spawn_dead_chance = 15.0
+on_death_spawn_oneShot_chance = 15.0
+on_death_spawn_leaf_chance = 15.0
+on_death_spawn_leaf2_chance = 15.0
+sfx_self_death_filepath = "uid://c8sygl05bkpml"
 entity_name = "explosion"
 entity_type = "projectile"
 
 [node name="sprite" parent="." index="1"]
 sprite_frames = ExtResource("2_568py")
+frame_progress = 0.205593
 
 [node name="collision_main" parent="." index="2"]
 disabled = true
 
 [node name="collision_hitbox" parent="hitbox" index="0"]
-shape = SubResource("RectangleShape2D_ay3p7")
+shape = SubResource("RectangleShape2D_2duax")

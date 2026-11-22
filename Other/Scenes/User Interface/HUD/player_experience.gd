@@ -24,7 +24,6 @@ var percentage_experience_next : float = 0.0
 @onready var btn_increase_exp: Button = $debug/btn_increase_exp
 @onready var btn_increase_level: Button = $debug/btn_increase_level
 @onready var increase_value: TextEdit = $debug/increase_value
-@onready var container_values: VBoxContainer = $debug/container_values
 
 
 func _ready() -> void:

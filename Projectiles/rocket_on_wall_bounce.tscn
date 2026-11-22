@@ -1,7 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://c1f2pby2kew0d"]
+[gd_scene load_steps=5 format=3 uid="uid://c1f2pby2kew0d"]
 
 [ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_44xcd"]
 [ext_resource type="SpriteFrames" uid="uid://b1g682gj83xbu" path="res://Assets/Graphics/sprites/packed/projectiles/rocket.tres" id="2_2y6oe"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_lcxfc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ommip"]
+shader = ExtResource("2_lcxfc")
+shader_parameter/hue_value = 0.615
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.595
 
 [node name="rocket" instance=ExtResource("1_44xcd")]
 collectable = false
@@ -10,8 +17,6 @@ health_value = 1
 movement_type = "move_x"
 speed = 1500
 acceleration = 750
-family = "enemy"
-damage_from_entity = true
 can_move = true
 can_move_y = false
 ignore_gravity = false
@@ -34,9 +39,13 @@ text_anim_speed_scale = 4.0
 text_anim_backwards = true
 text_next_character_cooldown = 0.5
 text_add_pos = Vector2(0, 0)
+tie_add_modulate = Color(0, 0, 0, 1)
+tie_add_scale = Vector2(-0.66, -0.66)
 entity_name = "bomb"
 entity_type = "projectile"
 
 [node name="sprite" parent="." index="1"]
+material = SubResource("ShaderMaterial_ommip")
 sprite_frames = ExtResource("2_2y6oe")
+animation = &"collected"
 outline_min_opacity = 1.0

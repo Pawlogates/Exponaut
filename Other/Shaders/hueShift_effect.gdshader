@@ -2,6 +2,8 @@ shader_type canvas_item;
 render_mode unshaded;
 
 uniform float hue_value;
+uniform float strength = 1.0;
+uniform float diffusion = 0.0;
 
 void fragment() {
 // Input:3
@@ -26,14 +28,14 @@ void fragment() {
 // VectorFunc:5
 	vec3 color_rgb;
 	{
-		vec3 c = color_hsv;
-		vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
-		vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
-		color_rgb=c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+		vec3 c = color_hsv * strength + diffusion / 10.0;
+		vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0) * strength + diffusion / 10.0;
+		vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www) * strength + diffusion / 10.0;
+		color_rgb = c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y) + diffusion / 10.0;
 	}
 
 // Output:0
-	texture_color = vec4(color_rgb.rgb,texture_color.a);
+	texture_color = vec4(color_rgb.rgb, texture_color.a);
 	COLOR.rgba = texture_color * COLOR.a;
 
 }

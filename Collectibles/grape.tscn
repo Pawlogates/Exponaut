@@ -10,12 +10,20 @@ size = Vector2(15, 15)
 size = Vector2(16, 16)
 
 [node name="grape" instance=ExtResource("1_bxfbp")]
+hittable = true
 score_value = 3
 experience_value = 1
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity = true
+damage_to_entity_contact = false
+damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
 on_floor_bounce_velocity_multiplier = 0.75
 start_animation = "none"
+sprite_anim_speed_copy_velocity_x = true
 sprite_rotation_copy_velocity_x = true
 sfx_self_collected_filepath = "uid://cvl56la70f8k3"
 sfx_self_bounced_filepath = "uid://oicsqp5xn0gr"
@@ -29,3 +37,6 @@ shape = SubResource("RectangleShape2D_bxfbp")
 
 [node name="collision_hitbox" parent="hitbox" index="0"]
 shape = SubResource("RectangleShape2D_batfo")
+
+[node name="scan_stuck" parent="." index="21"]
+scale = Vector2(0.25, 0.25)

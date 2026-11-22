@@ -33,24 +33,24 @@ var dirpath : String = Globals.d_backgrounds + "/"
 
 func _ready():
 	if Globals.gameState_roguelord and not Globals.World.is_nexus:
-		pass
-		
+		randomize_bg_main = true
 	
-	if randomize_bg_main:
-		if Globals.get_random_bool(10) : bg_main_filepath = dirpath + "bg_empty.png"
-		else : bg_main_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
-	if randomize_bg_front:
-		if Globals.get_random_bool(10) : bg_front_filepath = dirpath + "bg_empty.png"
-		else : bg_front_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
-	if randomize_bg_front2:
-		if Globals.get_random_bool(10) : bg_front2_filepath = dirpath + "bg_empty.png"
-		else : bg_front2_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
-	if randomize_bg_back:
-		if Globals.get_random_bool(10) : bg_back_filepath = dirpath + "bg_empty.png"
-		else : bg_back_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
-	if randomize_bg_back2:
-		if Globals.get_random_bool(10) : bg_back2_filepath = dirpath + "bg_empty.png"
-		else : bg_back2_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
+	if Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id) != []:
+		if randomize_bg_main:
+			if Globals.get_random_bool(10) : bg_main_filepath = dirpath + "bg_empty.png"
+			else : bg_main_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
+		if randomize_bg_front:
+			if Globals.get_random_bool(10) : bg_front_filepath = dirpath + "bg_empty.png"
+			else : bg_front_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
+		if randomize_bg_front2:
+			if Globals.get_random_bool(10) : bg_front2_filepath = dirpath + "bg_empty.png"
+			else : bg_front2_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
+		if randomize_bg_back:
+			if Globals.get_random_bool(10) : bg_back_filepath = dirpath + "bg_empty.png"
+			else : bg_back_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
+		if randomize_bg_back2:
+			if Globals.get_random_bool(10) : bg_back2_filepath = dirpath + "bg_empty.png"
+			else : bg_back2_filepath = dirpath + Globals.get_files(Globals.d_backgrounds, Globals.World.overworld_level_id).pick_random()
 	
 	await Globals.await_timer(4)
 	
@@ -62,7 +62,7 @@ func _ready():
 @onready var debug_rect: ColorRect = $debug_rect
 
 func _process(_delta):
-	if Globals.World.level_type == "debug" : debug_rect.visible = true
+	if Globals.World.level_type == "debug" and not Globals.gameState_roguelord : debug_rect.visible = true
 	else : debug_rect.visible = false
 
 func _on_area_entered(area):

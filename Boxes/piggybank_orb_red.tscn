@@ -1,27 +1,33 @@
-[gd_scene load_steps=3 format=3 uid="uid://bkcka0v37j3sl"]
+[gd_scene load_steps=5 format=3 uid="uid://bkcka0v37j3sl"]
 
 [ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_bgohy"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_bgohy"]
 [ext_resource type="SpriteFrames" uid="uid://j2i2jftj1ger" path="res://Assets/Graphics/sprites/packed/boxes/piggybank.tres" id="3_j0bsc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lvxb0"]
+shader = ExtResource("2_bgohy")
+shader_parameter/hue_value = 0.205
+shader_parameter/strength = 1.63
+shader_parameter/diffusion = -2.495
 
 [node name="piggybank_orb_red" instance=ExtResource("1_bgohy")]
 collectable = false
 hittable = true
-damage_from_entity = true
-damage_from_entity_contact = false
-damage_from_player = true
 damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://4dddq1sty5h7"
-on_death_spawn_entity_quantity = 10
+on_death_spawn_entity_quantity = 3
 on_death_spawn_entity_add_velocity_range = [Vector2(-250, -500), Vector2(250, -250)]
 on_hit_spawn_entity3_scene_filepath = "uid://c85my28akyfi0"
 breakable = true
 start_animation = "none"
+on_collected_anim_name = "general/rotate_away_up_right"
 entity_name = "piggybank_orbs"
 entity_type = "box"
 
 [node name="sprite" parent="." index="1"]
+material = SubResource("ShaderMaterial_lvxb0")
 sprite_frames = ExtResource("3_j0bsc")
 frame_progress = 0.241877

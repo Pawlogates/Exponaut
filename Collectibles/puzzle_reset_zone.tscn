@@ -5,6 +5,11 @@
 
 [node name="puzzle_reset_zone" groups=["exclude_collected"] instance=ExtResource("1_bsrt3")]
 texture_filter = 5
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
 collectable_multiple = true
 collectable_multiple_health = -1
 immortal = true

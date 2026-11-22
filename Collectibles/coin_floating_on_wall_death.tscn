@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://dlvlkdv5jfhsx"]
+
+[ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_iubks"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_exk2f"]
+[ext_resource type="SpriteFrames" uid="uid://bamqicuy1s8xk" path="res://Assets/Graphics/sprites/packed/collectibles/coin.tres" id="2_itm3c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xs7hu"]
+shader = ExtResource("2_exk2f")
+shader_parameter/hue_value = 0.82
+shader_parameter/strength = 1.155
+shader_parameter/diffusion = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gymcb"]
+size = Vector2(32, 32)
+
+[node name="coin_timed" instance=ExtResource("1_iubks")]
+hittable = true
+score_value = 10
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity = true
+damage_to_entity_contact = false
+damage_to_player_contact = false
+ignore_gravity = false
+on_wall_death = true
+immortal = true
+on_collected_gain_movement = "move_x"
+on_hit_gain_movement = "normal"
+on_collected_change_velocity = true
+on_first_time_collected_block_collected = true
+on_collected_change_direction = true
+on_death_anim_name = "general/rotate_away_up_right"
+on_collected_effect_thrownAway = true
+sfx_self_collected_filepath = "uid://vm1ccgk5h0ag"
+sfx_self_hit_filepath = "uid://bvklt3ov80jdg"
+entity_name = "coin_timed"
+
+[node name="sprite" parent="." index="1"]
+material = SubResource("ShaderMaterial_xs7hu")
+sprite_frames = ExtResource("2_itm3c")
+frame_progress = 0.17417
+
+[node name="collision_main" parent="." index="2"]
+shape = SubResource("RectangleShape2D_gymcb")

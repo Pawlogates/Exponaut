@@ -125,8 +125,7 @@ func add_letter(character):
 	
 	letter.bg_simple = character_bg_simple
 	letter.bg_simple_color = character_bg_simple_color
-	if character_theme != load("res://Other/Themes/basic.tres"):
-		letter.theme = character_theme
+	letter.theme = character_theme
 	
 	$row1.add_child(letter)
 	
@@ -196,7 +195,7 @@ func _on_cooldown_debug_available_timeout() -> void:
 	debug_available = true
 
 
-func message(new_text_full : String = "none", new_text_alignment : int = -1, new_text_animation_sync : bool = text_animation_sync, new_text_font_size : int = -1, new_cooldown_next_character : float = -1.0, new_cooldown_remove_message : float = -1.0, new_cooldown_create_message : float = -1.0, new_character_anim_speed_scale : float = -1.0, new_character_anim_backwards : bool = character_anim_backwards, new_text_animation_add_offset : float = -1.0, new_character_bg_simple : bool = character_bg_simple, new_character_bg_simple_color : Color = Color(-1, -1, -1, -1), new_text_offset = Vector2(-1, -1)):
+func message(new_text_full : String = "none", new_character_anim_speed_scale : float = -1.0, new_cooldown_create_message : float = -1.0, new_text_alignment : int = -1, new_text_animation_sync : bool = text_animation_sync, new_text_font_size : int = -1, new_cooldown_next_character : float = -1.0, new_cooldown_remove_message : float = -1.0, new_character_anim_backwards : bool = character_anim_backwards, new_text_animation_add_offset : float = -1.0, new_character_bg_simple : bool = character_bg_simple, new_character_bg_simple_color : Color = Color(-1, -1, -1, -1), new_text_offset = Vector2(-1, -1)):
 	if new_text_full != "none" : text_full = new_text_full
 	
 	if new_text_alignment != -1 : text_alignment = new_text_alignment

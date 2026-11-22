@@ -17,6 +17,11 @@ func _ready():
 	Globals.set_mouse_mode(true)
 	
 	create_displays_item()
+	
+	await Globals.await_timer(15.0)
+	if not is_inside_tree() : return
+	
+	delete()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -31,7 +36,7 @@ func create_displays_item():
 func create_display_item(item_info : Array):
 	var display_item = scene_display_item.instantiate()
 	
-	display_item.item_name = item_info[0]
+	display_item.item_filepath = item_info[0]
 	display_item.item_durability = item_info[1]
 	display_item.item_level = item_info[2]
 	display_item.item_rarity = item_info[3]

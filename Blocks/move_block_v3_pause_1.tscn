@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dy5x6watrvysf"]
 
 [ext_resource type="Texture2D" uid="uid://cssc22wddrc4e" path="res://Assets/Graphics/sprites/sprites_other.png" id="1_6d3wn"]
-[ext_resource type="Script" uid="uid://b31na4nsohsvv" path="res://Blocks/handle_anim_sync.gd" id="1_ytm4y"]
+[ext_resource type="Script" uid="uid://b31na4nsohsvv" path="res://Scripts/handle_anim_sync.gd" id="1_ytm4y"]
 [ext_resource type="PackedScene" uid="uid://dsctrhykwjmwb" path="res://Other/Scenes/on_offscreen_spawn_await_onscreen.tscn" id="2_fb2y6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gk7p3"]

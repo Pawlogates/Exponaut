@@ -5,13 +5,18 @@
 
 [node name="peach" instance=ExtResource("1_hd2lm")]
 score_value = 2500
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
 on_collected_spawn_entity = true
 on_collected_spawn_entity_scene_filepath = "uid://b7dob0bqm4vw5"
 on_collected_spawn_entity_quantity = 4
 on_collected_spawn_entity_pos_offset_range = [Vector2(0, 0), Vector2(0, 0)]
 on_collected_spawn_entity_add_velocity_range = [Vector2(-300, 200), Vector2(300, -800)]
 on_collected_anim_name = "general/rotate_around_y_fade_out"
-sfx_self_collected_filepath = "uid://cvl56la70f8k3"
+sfx_self_collected_filepath = "uid://o3mov2kyeq5t"
 entity_name = "apple"
 
 [node name="sprite" parent="." index="1"]

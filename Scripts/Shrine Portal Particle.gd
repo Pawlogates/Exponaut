@@ -23,6 +23,8 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 
 func _ready():
+	Globals.refreshed1_0.connect(on_refreshed1_0)
+	
 	scale = Vector2(3, 3)
 	
 	if len(Globals.l_color_all) >= int(cooldown_death * 4):
@@ -65,9 +67,9 @@ func _physics_process(delta):
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 	else:
 		velocity = velocity_last
-
+	
 	velocity_last = velocity
-
+	
 	move_and_slide()
 	
 	buildSpeed += 0.3
@@ -75,3 +77,12 @@ func _physics_process(delta):
 	if scale.x <= 0.005:
 		queue_free()
 		print("Removed this shrine portal particle.")
+
+
+func on_refreshed1_0():
+	if Input.is_action_pressed("attack_main"):
+		if get_parent().position.distance_to(Globals.player_position) < 100:
+			buildSpeed *= 1.5
+			cooldown_death /= 2
+			await get_tree().create_timer(cooldown_death, false).timeout
+			swarming = false

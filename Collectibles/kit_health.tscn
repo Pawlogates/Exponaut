@@ -5,10 +5,16 @@
 
 [node name="kit_health" instance=ExtResource("1_w2s4c")]
 score_value = 0
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
 is_healthItem = true
 heal_player = true
 heal_value = 25
 award_score = false
+sfx_self_collected_filepath = "uid://c1ub81ln2ah1j"
 entity_name = "apple"
 
 [node name="sprite" parent="." index="1"]

@@ -1,5 +1,7 @@
 extends Node2D
 
+var is_ready : bool = false
+
 var stuck : bool = false
 var number_inside_solid : int = 0
 var number_reposition_attempt : int = 0
@@ -14,14 +16,20 @@ func _ready() -> void:
 	Globals.refreshed2_0.connect(on_refreshed2_0)
 	
 	master_node = get_parent()
+	
+	await Globals.await_timer(1.0)
+	
+	is_ready = true
 
 func _physics_process(delta: float) -> void:
+	if not is_ready : return
 	if not is_instance_valid(master_node) : return
 	
 	if scan.is_colliding():
-		master_node.modulate = Color.GREEN
+		number_reposition_attempt += 1
 		
-		if "block_movement" in master_node : master_node.block_movement = true
+		master_node.modulate = Color.GREEN
+		if "sprite" in master_node : master_node.sprite.modulate = Color.GREEN
 		
 		if number_reposition_attempt % 2 == 0: # If it's an even number.
 			master_node.position.x += 2 * randf_range(0.01, 1) * number_reposition_attempt * number_reposition_attempt / 1000
@@ -31,28 +39,26 @@ func _physics_process(delta: float) -> void:
 			master_node.position.y -= 1 * randf_range(0.01, 1) * number_reposition_attempt * number_reposition_attempt / 1000
 		
 		if "velocity" in master_node : master_node.velocity = Vector2(0, 0)
-		
-		number_reposition_attempt += 1
 	
 	else:
-		master_node.modulate = Color.PURPLE
-		
+	
 		if is_out_of_bounds():
 			randomize_position()
 		
 		else:
 			master_node.modulate = Color.WHITE
 			
-			stuck = false
 			set_physics_process(false)
+			stuck = false
 			number_inside_solid = 0
 			number_reposition_attempt = 0
-			
-			if is_instance_valid(master_node) and "block_movement" in master_node:
-				master_node.block_movement = false
-		
-		
-		
+	
+	if "block_movement" in master_node:
+		if stuck:
+			master_node.block_movement = true
+		else:
+			master_node.block_movement = false
+	
 		# The "on_spawn_delete_if_stuck" property is set to true when spawning the entity, in the World script.
 		
 		#if is_instance_valid(Globals.World) and Globals.World.level_time_seconds < 4:
@@ -63,6 +69,11 @@ func _physics_process(delta: float) -> void:
 
 
 func on_refreshed2_0():
+	#if master_node.is_in_group("entity"):
+		#master_node.spawn_text(number_inside_solid)
+	
+	#master_node = get_parent()
+	
 	#print(Vector2(randi_range(Globals.World.level_boundary_left, Globals.World.level_boundary_right), randi_range(Globals.World.level_boundary_top, Globals.World.level_boundary_bottom)) / randf_range(1, 4))
 	#return
 	
@@ -72,6 +83,12 @@ func on_refreshed2_0():
 	#print(master_node.position.y, " ", Globals.World.level_boundary_bottom)
 	
 	if scan.is_colliding():
+		#if master_node.is_in_group("entity"):
+			#master_node.spawn_text(str("COLLIDING ", number_inside_solid))
+		
+		#master_node.scale = Vector2(1, 1) + Vector2(number_inside_solid / 4, number_inside_solid / 4)
+		
+		set_physics_process(true)
 		
 		number_inside_solid += 1
 		
@@ -87,7 +104,18 @@ func on_refreshed2_0():
 				master_node.velocity = Vector2(0, 0)
 	
 	else:
+		master_node.modulate = Color.WHITE
+		
+		set_physics_process(false)
+		stuck = false
 		number_inside_solid = 0
+		number_reposition_attempt = 0
+		
+		if "block_movement" in master_node:
+			if stuck:
+				master_node.block_movement = true
+			else:
+				master_node.block_movement = false
 
 func is_out_of_bounds(exception_small_level : bool = true):
 	if not is_instance_valid(Globals.World) : return
@@ -116,7 +144,7 @@ func is_out_of_bounds(exception_small_level : bool = true):
 		else : return false
 
 func randomize_position():
-	if not is_out_of_bounds():return
+	if not is_out_of_bounds() : return
 	#if Globals.get_random_bool(99) : return
 	if abs(Globals.World.level_boundary_right) + abs(Globals.World.level_boundary_left) > 2400:
 		master_node.position = Vector2(randi_range(Globals.World.level_boundary_left, Globals.World.level_boundary_right), randi_range(Globals.World.level_boundary_top, Globals.World.level_boundary_bottom))

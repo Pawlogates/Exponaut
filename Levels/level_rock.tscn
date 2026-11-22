@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3 uid="uid://bs73m87t4n6c0"]
+[gd_scene load_steps=118 format=3 uid="uid://bs73m87t4n6c0"]
 
 [ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_dsiqw"]
 [ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_08k40"]
@@ -21,7 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://c5otdvm7o5jdy" path="res://Objects/Decorations/deco_tile_chain_H.tscn" id="19_mxf67"]
 [ext_resource type="PackedScene" uid="uid://cwylhbfoqohrq" path="res://Objects/one_way_up.tscn" id="20_7g3hr"]
 [ext_resource type="PackedScene" uid="uid://do4845rlxd1y4" path="res://Blocks/move_block_v_pause.tscn" id="21_j112b"]
-[ext_resource type="PackedScene" uid="uid://bdjd80p8f5n7h" path="res://Blocks/move_block_h_pause.tscn" id="22_73ckp"]
 [ext_resource type="PackedScene" uid="uid://c6a6e6sqb52cr" path="res://Blocks/move_block_v2.tscn" id="23_fyr77"]
 [ext_resource type="PackedScene" uid="uid://cfv0k77wv0jto" path="res://Blocks/move_block_h2.tscn" id="24_eac3v"]
 [ext_resource type="PackedScene" uid="uid://fsjwmefaqk18" path="res://Blocks/resetButton_blue.tscn" id="25_ed0v3"]
@@ -167,7 +166,7 @@ scenes/126/scene = ExtResource("17_iwaw3")
 scenes/127/scene = ExtResource("18_a3s5l")
 scenes/128/scene = ExtResource("19_mxf67")
 scenes/132/scene = ExtResource("21_j112b")
-scenes/133/scene = ExtResource("22_73ckp")
+scenes/133/scene = ExtResource("69_g3q7c")
 scenes/134/scene = ExtResource("23_fyr77")
 scenes/135/scene = ExtResource("24_eac3v")
 scenes/136/scene = ExtResource("25_ed0v3")
@@ -225,7 +224,7 @@ scenes/11/scene = ExtResource("83_88m32")
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0qiqf"]
 resource_name = "blocks"
 scenes/1/scene = ExtResource("10_lq820")
-scenes/2/scene = ExtResource("22_73ckp")
+scenes/2/scene = ExtResource("69_g3q7c")
 scenes/3/scene = ExtResource("24_eac3v")
 scenes/4/scene = ExtResource("12_ykuge")
 scenes/5/scene = ExtResource("21_j112b")

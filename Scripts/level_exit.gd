@@ -21,8 +21,8 @@ func _ready() -> void:
 func _on_area_entered(area):
 	if not area.is_in_group("player_hitbox") : return
 	if Globals.node_exists("screen_results_level") : return
-	if Globals.World.level_finished : return
-	if Globals.World.exit_activated : return
+	#if Globals.World.level_finished : return
+	#if Globals.World.exit_activated : return
 	
 	if number_activated : return
 	number_activated += 1

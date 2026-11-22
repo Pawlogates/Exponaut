@@ -278,7 +278,7 @@ recorder_type = "session"
 [node name="await_quickselect" parent="." instance=ExtResource("8_ux5vd")]
 
 [node name="info_direction" type="Node2D" parent="."]
-position = Vector2(40, 938)
+position = Vector2(40, 928)
 scale = Vector2(0.25, 0.25)
 script = ExtResource("9_a0bpe")
 

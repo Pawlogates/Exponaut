@@ -6,8 +6,13 @@
 [node name="item_tie_charged" instance=ExtResource("1_him6n")]
 hittable = true
 score_value = 0
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
 on_spawn_show_text = true
-on_collected_unlock_item_name = "tie_charged"
+on_collected_unlock_item_filepath = "res://Projectiles/tie_charged.tscn"
 on_collected_unlock_item_durability = -1.0
 start_animation = "none"
 on_collected_anim_name = "general/rotate_around_y_fade_out"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dupb4adv5j3cy"]
+[gd_scene load_steps=14 format=3 uid="uid://dupb4adv5j3cy"]
 
 [ext_resource type="PackedScene" uid="uid://bmdbhpgw66hfl" path="res://Other/Scenes/Random Decoration/wood_bg.tscn" id="1_k87pt"]
 [ext_resource type="PackedScene" uid="uid://bhr1lcrcu25lb" path="res://Other/Scenes/Random Decoration/dirt_bg.tscn" id="2_q3poy"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cj8qm2n51sx01" path="res://Other/Scenes/Random Decoration/stone_main.tscn" id="6_tulvv"]
 [ext_resource type="PackedScene" uid="uid://bupapuihy0tyb" path="res://Other/Scenes/Random Decoration/stone_bg.tscn" id="7_dq3lu"]
 [ext_resource type="PackedScene" uid="uid://y6quteqywv1j" path="res://Other/Scenes/Random Decoration/wood_main.tscn" id="8_23771"]
+[ext_resource type="Script" uid="uid://f6dyyqmflik6" path="res://Tilesets/tileset_randomized_decoration.gd" id="10_s06co"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_r6dy3"]
 resource_name = "tiles"
@@ -375,3 +376,4 @@ layer_1/z_index = -1
 layer_2/name = "fg"
 layer_2/z_index = 1
 layer_3/name = "collision"
+script = ExtResource("10_s06co")

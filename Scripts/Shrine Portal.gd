@@ -19,14 +19,17 @@ var level_filePath : String = "none"
 var cooldown_open_portal : float = 10.0
 
 func _ready():
+	Globals.refreshed1_0.connect(on_refreshed0_5)
+	
 	cooldown_open_portal = 7.5 + randf_range(0.01, 2.5)
+	cooldown_open_portal -= 0.5 * Globals.player_level
 	
 	#if Globals.level_number == -1 : level_id = "DEBUG_7"
 	
 	await get_tree().create_timer(0.5, true).timeout
 	
 	if level_id == "random":
-		level_filePath = "res://Levels/" + Globals.get_files("res://Levels/").pick_random()
+		level_filePath = "res://Levels/" + Globals.get_files("res://Levels/", "rl_").pick_random()
 	
 	else:
 		level_filePath = str("res://Levels/%s.tscn" % level_id)
@@ -44,21 +47,15 @@ func _ready():
 	if Globals.debug_mode : await get_tree().create_timer(2.5, false).timeout
 	else : await get_tree().create_timer(cooldown_open_portal, false).timeout
 	
-	active = true
-	
-	animation_level_portal.play("portal_open")
-	sfx_manager.sfx_play(Globals.sfx_medium_effect1, 4, 1)
-	
-	display_level_info = load("res://Objects/object_level_info.tscn").instantiate()
-	display_level_info.position = position
-	display_level_info.position.y += -320
-	display_level_info.level_filePath = level_filePath
-	display_level_info.level_id = level_id
-	Globals.World.add_child(display_level_info)
+	portal_open()
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("alt"):
 		active = true
+	
+	modulate.r = move_toward(modulate.r, 1, delta)
+	modulate.g = move_toward(modulate.g, 1, delta)
+	modulate.b = move_toward(modulate.b, 1, delta)
 
 
 func _on_area_entered(area):
@@ -72,6 +69,9 @@ func _on_area_entered(area):
 	if entered : return
 	
 	print("Entered an ACTIVE shrine portal")
+	
+	Globals.spawn_scenes(Globals.World, load("res://Other/Effects/teleport_beam_rotating_multiple.tscn"), 1, Globals.player_position, 10, Color(0, 0, 0, 0), Vector2(-0.9, -0.9))
+	Globals.spawn_scenes(Globals.World, load("res://Other/Effects/teleport_beam_vertical.tscn"), 1, Globals.player_position, 10, Color(0, 0, 0, 0), Vector2(0, 0))
 	
 	Globals.set_pause(true)
 	
@@ -119,3 +119,35 @@ func save():
 	}
 	return save_dict
 #SAVE END
+
+
+func portal_open():
+	if active : return
+	active = true
+	
+	animation_level_portal.play("portal_open")
+	sfx_manager.sfx_play(Globals.sfx_medium_effect1, 4, 1)
+	
+	display_level_info = load("res://Objects/object_level_info.tscn").instantiate()
+	display_level_info.position = position
+	display_level_info.position.y += -320
+	display_level_info.level_filePath = level_filePath
+	display_level_info.level_id = level_id
+	Globals.World.add_child(display_level_info)
+	
+	
+	animation_level_portal.speed_scale = 1
+	portal_orb_up.speed_scale = 1
+	portal_orb_down.speed_scale = 1
+
+
+func on_refreshed0_5():
+	if Input.is_action_pressed("attack_main"):
+		if position.distance_to(Globals.player_position) < 100:
+			animation_level_portal.speed_scale *= 1.5
+			portal_orb_up.speed_scale *= 1.5
+			portal_orb_down.speed_scale *= 1.5
+			modulate = Color.RED
+			sfx_manager.sfx_play(Globals.sfx_medium_effect2, randf_range(1.5, 2.0), randf_range(1.5, 2.0))
+			await get_tree().create_timer(cooldown_open_portal / 4 + 1.0 * randf_range(0.75, 1.25), false).timeout
+			portal_open()

@@ -97,6 +97,8 @@ var random_cooldown_fade_range : float = 600.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	Globals.refreshed0_5.connect(on_refreshed0_5)
+	
 	#if Globals.gameState_debug:
 		#layer1_max_volume = 0.1
 		#layer2_max_volume = 0.1
@@ -388,3 +390,11 @@ func update_is_playing():
 	if not layer2.playing : layer2_is_playing = false
 	if not layer3.playing : layer3_is_playing = false
 	if not layer4.playing : layer4_is_playing = false
+
+
+func on_refreshed0_5():
+	if layer1_max_volume != Globals.settings_volume_music:
+		layer1_max_volume = Globals.settings_volume_music
+		layer2_max_volume = Globals.settings_volume_music
+		layer3_max_volume = Globals.settings_volume_music
+		layer4_max_volume = Globals.settings_volume_music

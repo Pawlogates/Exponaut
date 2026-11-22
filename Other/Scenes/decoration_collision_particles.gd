@@ -31,7 +31,7 @@ func _on_cooldown_spawn_particle_timeout() -> void:
 	
 	var rolled_size : float = particle_base_scale.x * randf_range(1.0, 4.0)
 	
-	Globals.spawn_scenes(self, Globals.scene_particle_homing_square, randf_range(2, 6), Vector2(randf_range(-decoration_size.x / 2, decoration_size.x / 2), randf_range(-decoration_size.y / 2, decoration_size.y / 2)), 0.25, Color(0, -1, -1, randf_range(-0.75, -0.9)), Vector2(-rolled_size, -rolled_size))
+	Globals.spawn_scenes(self, Globals.scene_particle_homing_square, randf_range(2, 6), Vector2(randf_range(-decoration_size.x / 2, decoration_size.x / 2), randf_range(-decoration_size.y / 2, decoration_size.y / 2)), 0.25, modulate + Color(-1, -2, -2, -1 + randf_range(-0.75, -0.9)), Vector2(-rolled_size, -rolled_size))
 
 
 func set_state(state : bool):

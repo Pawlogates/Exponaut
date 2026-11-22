@@ -33,9 +33,11 @@ var zoomValue = 1.0
 
 @export var camera_offset = true
 @export var camera_add_offset : Vector2 = Vector2(256, -128)
+@export var camera_lock_offset = false # Overrides the "add_[property]" behavior, applying the maximum value and ignoring strength.
 
 @export var camera_zoom = false
 @export var camera_add_zoom : Vector2 = Vector2(1.5, 1.5) # In addition to the base zoom value ("Vector2(1,1)").
+@export var camera_lock_zoom = false
 
 @export var camera_effect_speed : float = 1.0
 
@@ -66,6 +68,7 @@ func _process(_delta: float) -> void:
 	
 	for area in get_overlapping_areas():
 		if Globals.is_node_valid_player(area):
+			
 			if horizontal:
 				if right_to_left:
 					width = collision_main.shape.size.x
@@ -108,10 +111,19 @@ func _process(_delta: float) -> void:
 				return
 			
 			if camera_offset:
-				Globals.Player.camera.effect(camera_add_offset * trigger_value, Vector2(-1, -1), 0, camera_effect_speed)
+				if not camera_lock_offset:
+					Globals.Player.camera.effect(camera_add_offset * trigger_value, Vector2(-1, -1), 0, camera_effect_speed)
 			
 			if camera_zoom:
-				Globals.Player.camera.effect(Vector2(-1, -1), camera_add_zoom * trigger_value + Vector2(1, 1), -1, camera_effect_speed)
+				if not camera_lock_zoom:
+					Globals.Player.camera.effect(Vector2(-1, -1), camera_add_zoom * trigger_value + Vector2(1, 1), -1, camera_effect_speed)
+			
+			
+			if camera_lock_offset:
+				Globals.Player.camera.effect(camera_add_offset * max_value - Globals.Player.position + position, Vector2(-1, -1), 0, camera_effect_speed)
+			
+			if camera_lock_zoom:
+				Globals.Player.camera.effect(Vector2(-1, -1), camera_add_zoom * max_value + Vector2(1, 1), -1, camera_effect_speed)
 
 func _on_timer_timeout():
 	if player_inside : return

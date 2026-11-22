@@ -5,7 +5,11 @@
 
 [node name="bomb" instance=ExtResource("1_yvemg")]
 collectable = false
+damage_value = 0
 family = "enemy"
+damage_from_player_contact = true
+damage_to_entity_contact = false
+damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
 spawn_entity_family_copy_entity = true
@@ -14,6 +18,7 @@ on_timeout_death_cooldown = 3.5
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://nlbbhgnny7rs"
 on_death_spawn_entity_pos_offset_range = [Vector2(0, 0), Vector2(0, 0)]
+spawned_scenes_instantly_active = true
 on_spawn_show_text = true
 start_animation = "none"
 on_death_effect_thrownAway = true

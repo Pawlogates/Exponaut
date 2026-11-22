@@ -83,11 +83,19 @@ animations = [{
 
 [node name="gem_timed" instance=ExtResource("1_ef3yb")]
 scale = Vector2(0.5, 0.5)
+hittable = true
 score_value = 250
 fall_speed = 250
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity = true
+damage_to_entity_contact = false
+damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
-on_floor_death = true
+on_timeout_death = true
+on_timeout_death_cooldown = 8.0
 on_death_delete_instantly = true
 start_animation = "none"
 on_collected_anim_name = "general/rotate_around_y_fade_out"
@@ -95,6 +103,3 @@ entity_name = "gem_timed"
 
 [node name="sprite" parent="." index="1"]
 sprite_frames = SubResource("SpriteFrames_itbk8")
-
-[node name="scan_stuck" parent="." index="21"]
-scale = Vector2(0.5, 0.5)

@@ -16,6 +16,9 @@ func _ready():
 	
 	await Overlay.animation("black_fade_out", 1.0, false, true)
 	
+	if Globals.gameState_debug and Globals.gameState_justStarted:
+		Globals.change_main_scene(load("res://Levels/nexus_starship.tscn"))
+	
 	#await get_tree().create_timer(2.0, true).timeout
 	
 	Globals.handle_spawn_menu()
@@ -164,9 +167,9 @@ func _on_stop_recording_pressed() -> void:
 	#$"Recording/VBoxContainer/Control/start recording".visible = true
 
 
-@onready var selected_playback_id_display = $"Recording/VBoxContainer/Control3/HBoxContainer/Control2/playback id"
-@onready var selected_playback_minus_display = $"Recording/VBoxContainer/Control3/HBoxContainer/Control/playback -"
-@onready var selected_playback_plus_display = $"Recording/VBoxContainer/Control3/HBoxContainer/Control3/playback +"
+@onready var selected_playback_id_display = get_node_or_null("Recording/VBoxContainer/Control3/HBoxContainer/Control2/playback id")
+@onready var selected_playback_minus_display = get_node_or_null("Recording/VBoxContainer/Control3/HBoxContainer/Control/playback -")
+@onready var selected_playback_plus_display = get_node_or_null("Recording/VBoxContainer/Control3/HBoxContainer/Control3/playback +")
 
 var selected_playback_id = 0
 

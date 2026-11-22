@@ -19,6 +19,7 @@ collision_mask = 64
 shape = SubResource("RectangleShape2D_3jju4")
 
 [node name="label_list_scene_data" type="Label" parent="."]
+visible = false
 z_index = 1001
 anchors_preset = 8
 anchor_left = 0.5
@@ -37,6 +38,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="rect_size" type="ColorRect" parent="."]
+visible = false
 z_index = 501
 anchors_preset = 8
 anchor_left = 0.5

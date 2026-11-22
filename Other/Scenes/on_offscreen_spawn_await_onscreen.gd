@@ -70,7 +70,7 @@ func on_screen_exited():
 	delete_if_not_level_object()
 	
 	if "entity_type" in master_node:
-		if master_node.effect_thrownAway_active or master_node.reset_puzzle or master_node.reset_puzzle_inside_zone or master_node.entity_editor_preview or master_node.on_collected_unlock_item_name != "none":
+		if master_node.effect_thrownAway_active or master_node.reset_puzzle or master_node.reset_puzzle_inside_zone or master_node.entity_editor_preview or master_node.on_collected_unlock_item_filepath != "none":
 			return
 	
 	scene_unload()
@@ -88,6 +88,7 @@ func scene_unload():
 	#offscreen_manager.position = master_node.position
 	offscreen_manager.m_scene_filepath = master_node.scene_file_path
 	
+	if "unique_number" in master_node : offscreen_manager.m_unique_number = master_node.unique_number
 	if "position" in master_node : offscreen_manager.m_position = master_node.position + master_node.get_parent().position
 	if "velocity" in master_node : offscreen_manager.m_velocity = master_node.velocity
 	if "start_pos" in master_node : offscreen_manager.m_start_pos = master_node.start_pos

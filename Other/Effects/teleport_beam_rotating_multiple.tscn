@@ -1,0 +1,65 @@
+[gd_scene load_steps=4 format=3 uid="uid://d4avyhajoiykt"]
+
+[ext_resource type="Script" uid="uid://8kfujfs6mg0x" path="res://Other/Effects/teleport_beam.gd" id="1_wsgoa"]
+[ext_resource type="PackedScene" uid="uid://cd1ras6qhwjqa" path="res://Other/Scenes/animation_all.tscn" id="2_e1260"]
+[ext_resource type="PackedScene" uid="uid://dgb361xj37pqy" path="res://Other/Scenes/sfx_manager.tscn" id="3_e1260"]
+
+[node name="effect_teleport_beam" type="Node2D"]
+process_mode = 3
+visible = false
+z_index = 1001
+script = ExtResource("1_wsgoa")
+
+[node name="root" type="Node2D" parent="."]
+
+[node name="beam" type="Node2D" parent="root"]
+
+[node name="rect" type="ColorRect" parent="root/beam"]
+offset_left = -64.0
+offset_top = -1536.0
+offset_right = 64.0
+offset_bottom = 1536.0
+
+[node name="animation_all" parent="root/beam" instance=ExtResource("2_e1260")]
+autoplay = "general/rotate_away_up_right"
+speed_scale = 4.0
+
+[node name="beam2" type="Node2D" parent="root"]
+
+[node name="rect" type="ColorRect" parent="root/beam2"]
+offset_left = -64.0
+offset_top = -1536.0
+offset_right = 64.0
+offset_bottom = 1536.0
+scale = Vector2(2, 1)
+
+[node name="animation_all" parent="root/beam2" instance=ExtResource("2_e1260")]
+autoplay = "general/rotate_away_up_right2"
+speed_scale = 2.0
+
+[node name="beam3" type="Node2D" parent="root"]
+
+[node name="rect" type="ColorRect" parent="root/beam3"]
+offset_left = -64.0
+offset_top = -1536.0
+offset_right = 64.0
+offset_bottom = 1536.0
+
+[node name="animation_all" parent="root/beam3" instance=ExtResource("2_e1260")]
+autoplay = "general/rotate_away_up_right3"
+speed_scale = 3.0
+
+[node name="beam4" type="Node2D" parent="root"]
+
+[node name="rect" type="ColorRect" parent="root/beam4"]
+offset_left = -64.0
+offset_top = -768.0
+offset_right = 64.0
+offset_bottom = 2304.0
+scale = Vector2(1, 0.5)
+
+[node name="animation_all" parent="root/beam4" instance=ExtResource("2_e1260")]
+autoplay = "general/rotate_away_up_right4"
+speed_scale = 2.0
+
+[node name="sfx_manager" parent="." instance=ExtResource("3_e1260")]

@@ -123,7 +123,16 @@ animations = [{
 "name": &"jump",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtybb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qjuf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4mib")
+}],
 "loop": true,
 "name": &"walk",
 "speed": 5.0

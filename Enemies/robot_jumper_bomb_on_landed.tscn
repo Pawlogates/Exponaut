@@ -7,6 +7,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w2pf6"]
 shader = ExtResource("2_epjwj")
 shader_parameter/hue_value = 0.755
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="Animation" id="Animation_snhod"]
 length = 0.001
@@ -515,7 +517,6 @@ speed = 100
 jump_velocity_y = -650
 friction = 800
 family = "enemy"
-damage_from_player = true
 damage_to_player = true
 can_move = true
 ignore_gravity = false

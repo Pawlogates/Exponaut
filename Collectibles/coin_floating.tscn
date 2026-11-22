@@ -7,11 +7,17 @@
 size = Vector2(32, 32)
 
 [node name="coin_timed" instance=ExtResource("1_ci2tm")]
+hittable = true
 score_value = 10
+damage_from_entity = false
 damage_from_entity_contact = false
+damage_from_player = false
 damage_to_entity = true
 damage_to_entity_contact = false
+damage_to_player_contact = false
 ignore_gravity = false
+immortal = true
+on_hit_gain_movement = "normal"
 on_collected_effect_thrownAway = true
 sfx_self_collected_filepath = "uid://vm1ccgk5h0ag"
 sfx_self_hit_filepath = "uid://bvklt3ov80jdg"
@@ -22,6 +28,3 @@ sprite_frames = ExtResource("2_4pssa")
 
 [node name="collision_main" parent="." index="2"]
 shape = SubResource("RectangleShape2D_gymcb")
-
-[node name="scan_stuck" parent="." index="21"]
-scale = Vector2(0.5, 0.5)

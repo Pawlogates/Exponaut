@@ -54,11 +54,21 @@ var direction_active_x : int = 1
 func _ready():
 	set_name("player_projectile_phaser") # why?
 	
-	animation_player.speed_scale = 1.5
+	animation_player.speed_scale = 2.0
 	
-	await Globals.await_timer(1)
+	await Globals.await_timer(0.5)
+	if Input.is_action_pressed("attack_secondary") : await Globals.await_timer(0.5)
+	if not Input.is_action_pressed("attack_secondary") : animation_player.speed_scale /= 4
+	await Globals.await_timer(0.5)
+	if not Input.is_action_pressed("attack_secondary") : animation_player.speed_scale /= 2
+	await Globals.await_timer(0.5)
+	if animation_player.speed_scale >= 1.0 : animation_player.speed_scale /= 2
+	await Globals.await_timer(0.5)
+	if animation_player.speed_scale >= 1.0 : animation_player.speed_scale /= 2
 	
-	animation_player.speed_scale /= 4
+	await Globals.await_timer(4)
+	
+	queue_free()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):

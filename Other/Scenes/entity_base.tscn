@@ -1,28 +1,23 @@
-[gd_scene load_steps=19 format=3 uid="uid://wgtcgh1uo037"]
+[gd_scene load_steps=17 format=3 uid="uid://wgtcgh1uo037"]
 
-[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="1_hrlxm"]
-[ext_resource type="Script" uid="uid://bk66d2tjq15q" path="res://Scripts/entity.gd" id="1_wx0ek"]
+[ext_resource type="Script" uid="uid://cc5106hsbbp1j" path="res://Scripts/entity.gd" id="1_wx0ek"]
 [ext_resource type="PackedScene" uid="uid://v151qvyxpbng" path="res://Other/Scenes/sprite.tscn" id="2_1y7wk"]
 [ext_resource type="PackedScene" uid="uid://b2a845i4npe34" path="res://Other/Scenes/animation_general.tscn" id="3_1y7wk"]
 [ext_resource type="PackedScene" uid="uid://dgb361xj37pqy" path="res://Other/Scenes/sfx_manager.tscn" id="3_c3p0q"]
 [ext_resource type="PackedScene" uid="uid://cd1ras6qhwjqa" path="res://Other/Scenes/animation_all.tscn" id="4_84r7y"]
 [ext_resource type="PackedScene" uid="uid://chhjmdc7imc7k" path="res://Other/Scenes/animation_color.tscn" id="5_fjle6"]
 [ext_resource type="Texture2D" uid="uid://c61ibs417d5ae" path="res://Assets/Graphics/other/glow_orb_strong.png" id="6_84r7y"]
-[ext_resource type="Script" uid="uid://12wkcbpatg3w" path="res://Enemies/general_timers_core.gd" id="7_fjle6"]
+[ext_resource type="Script" uid="uid://12wkcbpatg3w" path="res://Other/Entity Behaviors/general_timers_core.gd" id="7_fjle6"]
 [ext_resource type="PackedScene" uid="uid://wn4ag4k6r2t5" path="res://Other/Entity Behaviors/scan_patrolling_vision.tscn" id="7_spxko"]
 [ext_resource type="PackedScene" uid="uid://cpt80jo2eec4m" path="res://Other/Scenes/scan_always_active.tscn" id="9_buqog"]
 [ext_resource type="PackedScene" uid="uid://drbm0wuk71bi" path="res://Other/Scenes/scan_stuck.tscn" id="10_5wk4g"]
 [ext_resource type="PackedScene" uid="uid://dsctrhykwjmwb" path="res://Other/Scenes/on_offscreen_spawn_await_onscreen.tscn" id="11_uskie"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7gk3"]
-shader = ExtResource("1_hrlxm")
-shader_parameter/hue_value = 0.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ep4j2"]
 size = Vector2(60, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c3p0q"]
-size = Vector2(32, 32)
+size = Vector2(56, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_84r7y"]
 size = Vector2(1024, 128)
@@ -32,7 +27,6 @@ size = Vector2(2048, 2048)
 
 [node name="base" type="CharacterBody2D" groups=["entity", "level_object", "persistent"]]
 z_index = -1
-material = SubResource("ShaderMaterial_m7gk3")
 collision_layer = 4
 floor_constant_speed = true
 floor_max_angle = 1.0472
@@ -108,6 +102,7 @@ texture = ExtResource("6_84r7y")
 texture_scale = 0.1
 
 [node name="collision_main" type="CollisionShape2D" parent="."]
+z_index = -1
 shape = SubResource("RectangleShape2D_ep4j2")
 debug_color = Color(0, 0.595, 0.7, 0)
 
@@ -118,6 +113,7 @@ monitoring = false
 monitorable = false
 
 [node name="collision_hitbox" type="CollisionShape2D" parent="hitbox"]
+z_index = -1
 shape = SubResource("RectangleShape2D_c3p0q")
 debug_color = Color(0, 0.595, 0.7, 0)
 
@@ -218,6 +214,9 @@ one_shot = true
 one_shot = true
 
 [node name="scan_stuck" parent="." instance=ExtResource("10_5wk4g")]
+z_index = 100
+rotation = 0.523599
+scale = Vector2(0.5, 0.5)
 
 [node name="cooldown_toggle_hitbox" type="Timer" parent="."]
 wait_time = 0.1

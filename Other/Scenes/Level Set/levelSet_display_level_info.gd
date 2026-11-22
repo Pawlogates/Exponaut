@@ -82,7 +82,7 @@ func _ready() -> void:
 	l_message.text = str(level_message)
 	#l_difficulty.text = str(level_difficulty)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	center_pos = position + size / 2
 	mouse_pos = get_local_mouse_position() # Use this ONLY for drawing debug lines.
 	

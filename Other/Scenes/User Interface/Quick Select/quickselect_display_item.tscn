@@ -1,15 +1,19 @@
-[gd_scene load_steps=8 format=3 uid="uid://dq355i6wf2cc8"]
+[gd_scene load_steps=12 format=3 uid="uid://dq355i6wf2cc8"]
 
 [ext_resource type="Script" uid="uid://dysluxytnb3ip" path="res://Scripts/quickselect_itemDisplay.gd" id="1_guglv"]
-[ext_resource type="Texture2D" uid="uid://d0c1wtyv5l07k" path="res://Assets/Graphics/sprites/sprites_general.png" id="2_ddiir"]
+[ext_resource type="Theme" uid="uid://d14ynkscdpslh" path="res://Other/Themes/main.tres" id="2_q032k"]
+[ext_resource type="PackedScene" uid="uid://v151qvyxpbng" path="res://Other/Scenes/sprite.tscn" id="2_txi6l"]
 [ext_resource type="Theme" uid="uid://iquv0go478mb" path="res://Other/Themes/text_ui.tres" id="3_nhwmq"]
+[ext_resource type="PackedScene" uid="uid://dux1wg1jiqqc2" path="res://Objects/Decorations/shadow_line_double.tscn" id="3_wkku4"]
 [ext_resource type="Theme" uid="uid://dcxfejhbbj3pi" path="res://Other/Themes/button_menu.tres" id="4_txi6l"]
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="5_ddiir"]
 [ext_resource type="PackedScene" uid="uid://bk3vsi6vqnc1q" path="res://Other/Scenes/User Interface/Menus/menu_bg.tscn" id="6_nhwmq"]
 [ext_resource type="PackedScene" uid="uid://de48x7q63qyx6" path="res://Objects/Decorations/orb_shadow.tscn" id="6_txi6l"]
+[ext_resource type="PackedScene" uid="uid://cd1ras6qhwjqa" path="res://Other/Scenes/animation_all.tscn" id="8_htmsq"]
+[ext_resource type="PackedScene" uid="uid://dgb361xj37pqy" path="res://Other/Scenes/sfx_manager.tscn" id="9_lfdci"]
 
 [node name="display_item" type="Control" groups=["quickselect_itemDisplay"]]
-z_index = 15
+z_index = 51
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 3
 anchors_preset = 0
@@ -17,12 +21,41 @@ offset_right = 128.0
 offset_bottom = 128.0
 script = ExtResource("1_guglv")
 
-[node name="icon" type="Sprite2D" parent="."]
-z_index = 5
+[node name="label_name" type="Label" parent="."]
+z_index = 25
+layout_mode = 0
+offset_left = -352.0
+offset_top = -64.0
+offset_right = 480.0
+theme = ExtResource("2_q032k")
+text = "item name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="shadow" parent="label_name" instance=ExtResource("3_wkku4")]
+offset_left = 344.0
+offset_top = 24.0
+offset_right = 344.0
+offset_bottom = 24.0
+scale = Vector2(0.75, 0.75)
+
+[node name="hint_RMB" type="Label" parent="."]
+z_index = 25
+layout_mode = 0
+offset_left = -352.0
+offset_top = 128.0
+offset_right = 480.0
+offset_bottom = 192.0
+theme = ExtResource("5_ddiir")
+theme_override_font_sizes/font_size = 16
+text = "Right Click to see item information."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="sprite" parent="." instance=ExtResource("2_txi6l")]
 position = Vector2(64, 64)
-texture = ExtResource("2_ddiir")
-region_enabled = true
-region_rect = Rect2(0, 256, 128, 128)
+
+[node name="animation_all" parent="sprite" instance=ExtResource("8_htmsq")]
 
 [node name="container_main" type="Control" parent="."]
 z_index = 10
@@ -89,16 +122,6 @@ text = "III"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="label_name" type="Label" parent="container_main"]
-layout_mode = 0
-offset_left = -288.0
-offset_top = -64.0
-offset_right = 544.0
-theme = ExtResource("5_ddiir")
-text = "item name"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="orb_shadow" parent="container_main" instance=ExtResource("6_txi6l")]
 z_index = -1
 layout_mode = 0
@@ -139,13 +162,17 @@ offset_bottom = 176.0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="menu_bg" parent="." instance=ExtResource("6_nhwmq")]
+[node name="bg" parent="." instance=ExtResource("6_nhwmq")]
 layout_mode = 1
 outline_top_width = 4.0
 outline_bottom_width = 4.0
 outline_left_width = 4.0
 outline_right_width = 4.0
 fill_color = Color(0.139413, 0.00774045, 0.159176, 1)
+
+[node name="animation_all" parent="bg" instance=ExtResource("8_htmsq")]
+
+[node name="sfx_manager" parent="." instance=ExtResource("9_lfdci")]
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

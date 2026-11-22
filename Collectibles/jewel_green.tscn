@@ -2,17 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_pxg3w"]
 [ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_nflu2"]
-[ext_resource type="SpriteFrames" uid="uid://cod6ur5olro2y" path="res://Assets/Graphics/sprites/packed/collectibles/collectible_Jewel_yellow.tres" id="3_smf8m"]
+[ext_resource type="SpriteFrames" uid="uid://36djk0pkkowe" path="res://Assets/Graphics/sprites/packed/collectibles/jewel_yellow_tall2.tres" id="2_ng0gu"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1iey2"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pxg3w"]
 shader = ExtResource("2_nflu2")
-shader_parameter/Shift_Hue = 0.15
+shader_parameter/hue_value = 0.66
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [node name="jewel" instance=ExtResource("1_pxg3w")]
 scale = Vector2(1.5, 1.5)
-score_value = 25000
+score_value = 10000
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
+sfx_self_collected_filepath = "uid://bakue81lh7xu7"
 entity_name = "jewel_red"
 
 [node name="sprite" parent="." index="1"]
-material = SubResource("ShaderMaterial_1iey2")
-sprite_frames = ExtResource("3_smf8m")
+material = SubResource("ShaderMaterial_pxg3w")
+sprite_frames = ExtResource("2_ng0gu")
+frame_progress = 0.16307

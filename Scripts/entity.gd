@@ -3,8 +3,38 @@ extends entity_basic
 func _ready():
 	Globals.refreshed4_0.connect(on_refreshed4_0)
 	
+	#print(entity_name, " ", instantly_active)
+	
+	level_time_seconds_on_spawn = Globals.level_time_seconds
+	level_time_on_spawn = Globals.level_time
+	
+	if Globals.debug_mode:
+		z_index += Globals.get_node_count("entity")
+	
+	#if entity_name == "explosion":
+		#print(instantly_active)
+	
+	if entity_type == "enemy":
+		damage_to_player = true
+		damage_to_player_contact = true
+		damage_from_player = true
+	
+	if entity_type == "box":
+		damage_from_player = true
+		damage_from_entity = true
+	
+	if entity_type == "projectile":
+		damage_to_entity = true
+		on_spawn_move_delay = 0.1
+	
+	# These hardcoded entity property changes should eventually be removed completely.
+	#if entity_type == "collectible":
+		#damage_from_entity = false
+		#damage_from_player = false
+	
+	
 	if on_death_rotate_sprite_range != [-1, -1]:
-		on_death_rotate_sprite = randf_range(on_death_rotate_sprite_range[0], on_death_rotate_sprite_range[1])
+		on_death_rotate_sprite = int(randf_range(on_death_rotate_sprite_range[0], on_death_rotate_sprite_range[1]))
 	
 	add_to_group(entity_type)
 	
@@ -14,9 +44,11 @@ func _ready():
 	if collidable:
 		set_collision_layer_value(1, true)
 	
-	if Globals.level_time_seconds > 30 or (entity_type == "block" and can_move) or Globals.gameState_roguelord or Globals.gameState_entityEditor : use_own_unloader = true
+	#if Globals.level_time_seconds > 30 or (entity_type == "block" and can_move) or Globals.gameState_roguelord or Globals.gameState_entityEditor : use_own_unloader = true
+	#if breakable_advanced_portal_on_death_open or effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_filepath != "none" : never_unload = true
 	
-	if breakable_advanced_portal_on_death_open or effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_name != "none" : never_unload = true
+	if Globals.level_time_seconds > 30 or (entity_type == "block" and can_move) or Globals.gameState_entityEditor : use_own_unloader = true # roguelord case removed
+	if breakable_advanced_portal_on_death_open or effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_filepath != "none" : never_unload = true
 	
 	#if not can_move:
 		#handle_offscreen.scale *= 0.25
@@ -27,8 +59,10 @@ func _ready():
 	set_hitbox(false)
 	scan_visible.visible = true
 	
-	if entity_type == "box" : c_toggle_hitbox.start()
-	else : c_toggle_hitbox.queue_free()
+	#if entity_type == "box" : c_toggle_hitbox.start()
+	#else : c_toggle_hitbox.queue_free()
+	
+	c_toggle_hitbox.start()
 	
 	if entity_type == "enemy":
 		hittable_if_dead = true
@@ -50,21 +84,21 @@ func _ready():
 	if Globals.gameState_roguelord:
 		z_index = 100
 	
-	if on_collected_unlock_item_name != "none":
-		unlock_item_info = [on_collected_unlock_item_name, on_collected_unlock_item_rarity, on_collected_unlock_item_level, on_collected_unlock_item_durability]
+	if on_collected_unlock_item_filepath != "none":
+		unlock_item_info = [on_collected_unlock_item_filepath, on_collected_unlock_item_rarity, on_collected_unlock_item_level, on_collected_unlock_item_durability]
 		
-		#var item_saved_var_name : String = "qs_item_" + on_collected_unlock_item_name
+		#var item_saved_var_name : String = "qs_item_" + on_collected_unlock_item_filepath
 		#if get(item_saved_var_name) == -1: # If item's level is equal to -1, meaning its not been unlocked.
 			#set(item_saved_var_name, 0)
 	
 	if on_collected_unlock_random_item_weapon:
-		var rolled_weapon_name = Globals.qs_list_weapon_name.pick_random()
+		var rolled_weapon_filepath = Globals.get_file_random(["res://Projectiles/"])
 		
-		if Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_name, randf_range(0.1, 10.0), randi_range(1, 10), 1]
-		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_name, randf_range(0.1, 25.0), randi_range(1, 25), randi_range(1, 2)]
-		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_name, randf_range(0.1, 100.0), randi_range(1, 50), randi_range(1, 3)]
-		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_name, randf_range(0.1, 100.0), randi_range(1, 75), randi_range(1, 4)]
-		else: item_weapon_info = [rolled_weapon_name, randf_range(0.1, 100.0), randi_range(1, 200), randi_range(1, 5)]
+		if Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 10.0), randi_range(1, 10), 1]
+		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 25.0), randi_range(1, 25), randi_range(1, 2)]
+		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 50), randi_range(1, 3)]
+		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 75), randi_range(1, 4)]
+		else: item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 200), randi_range(1, 5)]
 	
 	if item_text_message_copy_weapon_info:
 		if item_weapon_info[3] == 1 : text_message = "[anim_loop_up_down]I" ; text_message_visible = "I" ; modulate = Color.WHITE
@@ -81,15 +115,7 @@ func _ready():
 		set_hitbox(false)
 		return
 	
-	if always_active : set_hitbox(true)
-	
-	if start_pos == Vector2(-1, -1) : start_pos = position
-	if start_scale == Vector2(-1, -1) : start_scale = scale
-	if start_modulate == Color(-1, -1, -1, -1) : start_modulate = modulate
-	
-	if sprite_start_pos == Vector2(-1, -1) : sprite_start_pos = sprite.position
-	if sprite_start_scale == Vector2(-1, -1) : sprite_start_scale = sprite.scale
-	if sprite_start_modulate == Color(-1, -1, -1, -1) : sprite_start_modulate = sprite.modulate
+	set_start_values()
 	
 	if effect_grow_target_scale == Vector2(-1, -1):
 		effect_grow_target_scale = sprite_start_scale
@@ -105,15 +131,30 @@ func _ready():
 		sprite.scale *= Vector2(0.5, 0.5)
 		animation_color.play("pulse_white_short")
 	
+	if on_spawn_velocity != Vector2(-1, -1):
+		if on_spawn_copy_direction_x_player : velocity = on_spawn_velocity * Vector2(Globals.player_direction_x, 1)
+		elif on_spawn_copy_direction_x_active_player : velocity = on_spawn_velocity * Vector2(Globals.player_direction_x_active, 1)
+		else : velocity = on_spawn_velocity
+	
+	if on_spawn_velocity_range != [Vector2(-1, -1), Vector2(-1, -1)]:
+		velocity = Vector2(randi_range(-on_spawn_velocity_range[0].x, on_spawn_velocity_range[1].x), randi_range(-on_spawn_velocity_range[0].y, on_spawn_velocity_range[1].y))
+	
 	if on_spawn_randomize_everything : Globals.spawn_scenes(self, load("res://Objects/entity_randomizator.tscn"))
 	
 	await get_tree().create_timer(0.05, true).timeout
 	
-	if Globals.get_node_count("entity") < Globals.settings_chunk_entity_threshold:
-		never_unload = true
+	block_movement = false
+	
+	if always_active or instantly_active:
+		set_hitbox(true)
+	
+	if unique_number == -1 : unique_number = randi_range(0, 9999)
+	
+	#if Globals.get_node_count("entity") < Globals.settings_chunk_entity_threshold:
+		#never_unload = true
 	
 	# HACK below:
-	if Globals.level_time_seconds < 10 : block_movement = true # Temporary solution to an issue of "block_movement" becoming false at the start of a level for blocks.
+	if entity_type == "block" and Globals.level_time_seconds < 10 : block_movement = true # Temporary solution to an issue of "block_movement" becoming false at the start of a level for blocks.
 	
 	scan_visible.visible = true
 	
@@ -121,7 +162,7 @@ func _ready():
 	reassign_general()
 	reassign_movement_type_id()
 	
-	if effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_name != "none" : never_unload = true
+	if effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_filepath != "none" : never_unload = true
 	
 	c_attack_limit.wait_time = cooldown_attack_limit
 	
@@ -177,8 +218,9 @@ func _ready():
 			collision_patrolling.position = patrolling_vision_pos
 		
 		if is_instance_valid(c_patrolling_change_direction):
-			if not patrolling_change_direction_cooldown == -1 : c_patrolling_change_direction.wait_time = patrolling_change_direction_cooldown
-			if not patrolling_change_direction_cooldown == -1 : c_patrolling_change_direction.start()
+			if not patrolling_change_direction_cooldown == -1:
+				c_patrolling_change_direction.wait_time = patrolling_change_direction_cooldown
+				c_patrolling_change_direction.start()
 	
 	else:
 		if is_instance_valid(scan_patrolling_vision):
@@ -189,18 +231,15 @@ func _ready():
 		handle_gravity_in_movement_type = true
 	
 	#await get_tree().create_timer(0.15, true).timeout
-	
+	#print(on_spawn_move_delay)
 	if on_spawn_move_delay != 0.0 : await get_tree().create_timer(on_spawn_move_delay, true).timeout
 	
-	if effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_name != "none" : never_unload = true
+	if always_active or instantly_active:
+		set_hitbox(false)
+		if is_inside_tree() : await get_tree().create_timer(0.05, true).timeout
+		set_hitbox(true)
 	
-	if on_spawn_velocity != Vector2(-1, -1):
-		if on_spawn_copy_direction_x_player : velocity = on_spawn_velocity * Vector2(Globals.player_direction_x, 1)
-		elif on_spawn_copy_direction_x_active_player : velocity = on_spawn_velocity * Vector2(Globals.player_direction_x_active, 1)
-		else : velocity = on_spawn_velocity
-	
-	if on_spawn_velocity_range != [Vector2(-1, -1), Vector2(-1, -1)]:
-		velocity = Vector2(randi_range(-on_spawn_velocity_range[0].x, on_spawn_velocity_range[1].x), randi_range(-on_spawn_velocity_range[0].y, on_spawn_velocity_range[1].y))
+	if effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_filepath != "none" : never_unload = true
 	
 	if Globals.level_time_seconds > 30 : block_movement = false
 	
@@ -209,12 +248,15 @@ func _ready():
 			scan_reset_puzzle_coverage.monitorable = true
 			scan_reset_puzzle_coverage.monitoring = true
 	
-	if is_inside_tree() : await get_tree().create_timer(0.75, true).timeout
-	
-	# HACK below:
-	if Globals.level_time_seconds < 10 : block_movement = true # Temporary solution to an issue of "block_movement" becoming false at the start of a level for blocks.
+	if is_inside_tree():
+		if instantly_active : await get_tree().create_timer(0.1, true).timeout
+		else : await get_tree().create_timer(0.75, true).timeout
 	
 	is_ready = true
+	set_hitbox(true)
+	
+	# HACK below:
+	if entity_type == "block" and Globals.level_time_seconds < 10 : block_movement = true # Temporary solution to an issue of "block_movement" becoming false at the start of a level for blocks.
 	
 	if reset_puzzle:
 		reset_puzzle_scan_active = false
@@ -223,7 +265,7 @@ func _ready():
 		if not reset_puzzle_first_time : await Globals.World.reset_puzzle_all_nodes_ready
 		reset_puzzle_queue()
 	
-	if breakable_advanced_portal_on_death_open or effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_name != "none":
+	if breakable_advanced_portal_on_death_open or effect_thrownAway_active or reset_puzzle or reset_puzzle_inside_zone or entity_editor_preview or on_collected_unlock_item_filepath != "none":
 		never_unload = true
 	
 	if on_spawn_show_text:
@@ -236,7 +278,7 @@ func _ready():
 		bg_shadow.modulate.a = Globals.World.entity_bg_shadow_opacity
 	
 	# HACK below:
-	if Globals.level_time_seconds < 10 : block_movement = true # Temporary solution to an issue of "block_movement" becoming false at the start of a level for blocks.
+	if entity_type == "block" and Globals.level_time_seconds < 10 : block_movement = true # Temporary solution to an issue of "block_movement" becoming false at the start of a level for blocks.
 	
 	if is_inside_tree():
 		if Globals.level_time_seconds < 10:
@@ -262,6 +304,57 @@ var attack_melee_block_movement : bool = false
 
 
 func _process(delta):
+	if entity_editor_preview : return
+	if not is_inside_tree() : return
+	if not is_instance_valid(self) : return
+	
+	if position.distance_to(Globals.player_position) > 100:
+		set_hitbox(true, false) # deferred must be set to false, otherwise the melee attack timing is off
+	
+	#if position.distance_to(Globals.player_position) > 100:
+		#modulate = Color.RED
+		#sprite.modulate = Color.RED
+	#else:
+		#modulate = Color.BLUE
+		#sprite.modulate = Color.BLUE
+	
+	#if master_node == Globals.Player:
+		#is_collidable = true
+		#invulnerable = false
+	
+	#print(timer_invulnerable.time_left, " ", invulnerable)
+	
+	if is_instance_valid(hitbox):
+		if abs(velocity.x) > 200 or abs(Globals.Player.velocity.x) > 200 and position.distance_to(Globals.player_position) < 100:
+			hitbox.scale.x = hitbox_start_scale.x * 2
+		elif abs(velocity.x) > 300 or abs(Globals.Player.velocity.x) > 300 and position.distance_to(Globals.player_position) < 100:
+			hitbox.scale.x = hitbox_start_scale.x * 3
+		else:
+			hitbox.scale.x = hitbox_start_scale.x
+		
+		if position.distance_to(Globals.player_position) < 100 and Globals.Player.velocity.y > 50:
+			hitbox.scale.y = hitbox_start_scale.y * 2
+		else:
+			hitbox.scale.y = hitbox_start_scale.y
+
+	#if Globals.get_random_bool(2) : Globals.smo(delete_queued)
+	#print(ascending, ignore_gravity)
+	
+	if dead : sprite.modulate.a = 0.5
+	
+	if delete_queued:
+		visible = false
+		sprite.visible = false
+		modulate.a = -1
+		sprite.modulate.a = -1
+		self_modulate.a = -1
+		sprite.self_modulate.a = -1
+	
+	if on_timeout_death:
+		if not dead and (c_death.time_left > 0.5 and c_death.time_left < 6):
+			animation_all.speed_scale = 4.0 / c_death.time_left
+			if not animation_all.is_playing() : animation_all.play("color/pulse_red_normal_long_loop")
+	
 	#if is_instance_valid(scan_stuck) : modulate = Color.YELLOW * 10 ; sprite.scale = Vector2(5, 5)
 	
 	if dead:
@@ -278,15 +371,16 @@ func _process(delta):
 	#if entity_type == "block":
 		#print("HEREV ", health_value)
 	
-	if not Globals.debug_show_unloader_range:
+	if not collected and not dead and not Globals.debug_show_unloader_range:
 		modulate.r = move_toward(modulate.r, start_modulate.r, delta)
 		modulate.g = move_toward(modulate.g, start_modulate.g, delta)
 		modulate.b = move_toward(modulate.b, start_modulate.b, delta)
 		modulate.a = move_toward(modulate.a, start_modulate.a, delta)
-	
-	if delete_queued:
-		#print(visible)
-		visible = false
+		
+		sprite.modulate.r = move_toward(sprite.modulate.r, sprite_start_modulate.r, delta)
+		sprite.modulate.g = move_toward(sprite.modulate.g, sprite_start_modulate.g, delta)
+		sprite.modulate.b = move_toward(sprite.modulate.b, sprite_start_modulate.b, delta)
+		sprite.modulate.a = move_toward(sprite.modulate.a, sprite_start_modulate.a, delta)
 	
 	#if Globals.level_time_seconds > 4:
 		#if not scan_visible.is_on_screen():
@@ -305,13 +399,9 @@ func _process(delta):
 	if is_on_wall() : on_wall = true
 	else : on_wall = false
 	
-	if entity_editor_preview : return
-	
 	if sprite_glow_shadow:
 		if is_instance_valid(sprite):
 			glow_shadow.visible = on_floor # If the entity is on floor, the shadow will be set to visible, otherwise to not visible (because both "on_floor" and "visible" are a boolean).
-	
-	if dead : sprite.modulate.a = 0.5
 	
 	if sprite_rainbow_hue_shift:
 		if not collected:
@@ -324,7 +414,7 @@ func _process(delta):
 		if direction_active_x > 0 : scan_ledge.position.x = collision_main.shape.size.x / 2
 		elif direction_active_x < 0 : scan_ledge.position.x = -collision_main.shape.size.x / 2
 	
-	if dead:
+	if dead and not sprite.rotation_degrees:
 		if on_death_rotate_sprite:
 			sprite.rotation_degrees = on_death_rotate_sprite
 		if on_death_rotate_sprite_range != [-1, -1]:
@@ -368,54 +458,72 @@ func _process(delta):
 		z_index = 100
 		
 		if is_instance_valid(debug_label4):
-			debug_label.text = "Velocity x/y: " + str(int(velocity_last_x)) + "/" + str(int(velocity_last_y))
+			debug_label.text = "Velocity x/y: " + "(" + str(int(velocity.x)) + ", " + str(int(velocity.y)) + ")" + " LAST: " + str(int(velocity_last_x)) + "/" + str(int(velocity_last_y))
 			debug_label2.text = "Direction x/y: " + str(direction_x) + "/" + str(direction_y)
 			debug_label3.text = "Movement type: " + movement_type
 			debug_label4.text = "Entity name: " + entity_name
-			debug_label5.text = "Entity hp: " + str(health_value)
+			debug_label5.text = "health_value: " + str(health_value)
 			debug_label6.text = "wall_normal: " + str(wall_normal)
-			debug_label7.text = "unused: " + "none"
+			debug_label7.text = "is_collidable: " + str(is_collidable)
 			debug_label8.text = "unused: " + "none"
 		
 		else:
 			var new_debug_label = Label.new()
 			add_child(new_debug_label)
-			new_debug_label.position.y = 0
+			new_debug_label.position.y = 32 + randi_range(-64, 64)
+			new_debug_label.position.x += randi_range(-256, 256)
+			new_debug_label.scale = Vector2(1, 1) * (Vector2(1, 1) / scale)
+			new_debug_label.theme = load("res://Other/Themes/basic.tres")
 			debug_label = new_debug_label
 			
 			new_debug_label = Label.new()
 			add_child(new_debug_label)
-			new_debug_label.position.y = 16
+			new_debug_label.position.y = 64 + randi_range(-64, 64) * (1.0 / scale.x)
+			new_debug_label.position.x += randi_range(-256, 256)
+			new_debug_label.scale = Vector2(1, 1) * (Vector2(1, 1) / scale)
+			new_debug_label.theme = load("res://Other/Themes/basic.tres")
 			debug_label2 = new_debug_label
 			
 			new_debug_label = Label.new()
 			add_child(new_debug_label)
-			new_debug_label.position.y = 32
+			new_debug_label.position.y = -64 * (1.0 / scale.x)
+			new_debug_label.scale = Vector2(1, 1) * (Vector2(1, 1) / scale)
+			new_debug_label.theme = load("res://Other/Themes/basic.tres")
 			debug_label3 = new_debug_label
 			
 			new_debug_label = Label.new()
 			add_child(new_debug_label)
-			new_debug_label.position.y = 48
+			new_debug_label.position.y = -96 * (1.0 / scale.x)
+			new_debug_label.scale = Vector2(1, 1) * (Vector2(1, 1) / scale)
+			new_debug_label.theme = load("res://Other/Themes/basic.tres")
 			debug_label4 = new_debug_label
 			
 			new_debug_label = Label.new()
 			add_child(new_debug_label)
-			new_debug_label.position.y = 64
+			new_debug_label.position.y = -128 * (1.0 / scale.x)
+			new_debug_label.scale = Vector2(1, 1) * (Vector2(1, 1) / scale)
+			new_debug_label.theme = load("res://Other/Themes/basic.tres")
 			debug_label5 = new_debug_label
 			
 			new_debug_label = Label.new()
 			add_child(new_debug_label)
-			new_debug_label.position.y = 80
+			new_debug_label.position.y = -160 * (1.0 / scale.x)
+			new_debug_label.scale = Vector2(1, 1) * (Vector2(1, 1) / scale)
+			new_debug_label.theme = load("res://Other/Themes/basic.tres")
 			debug_label6 = new_debug_label
 			
 			new_debug_label = Label.new()
 			add_child(new_debug_label)
-			new_debug_label.position.y = 96
+			new_debug_label.position.y = -192 * (1.0 / scale.x)
+			new_debug_label.scale = Vector2(1, 1) * (Vector2(1, 1) / scale)
+			new_debug_label.theme = load("res://Other/Themes/basic.tres")
 			debug_label7 = new_debug_label
 			
 			new_debug_label = Label.new()
 			add_child(new_debug_label)
-			new_debug_label.position.y = 112
+			new_debug_label.position.y = -224 * (1.0 / scale.x)
+			new_debug_label.scale = Vector2(1, 1) * (Vector2(1, 1) / scale)
+			new_debug_label.theme = load("res://Other/Themes/basic.tres")
 			debug_label8 = new_debug_label
 	
 	else:
@@ -532,6 +640,8 @@ func _process(delta):
 			sprite.play("attack")
 		elif velocity.x == 0:
 			sprite.play("idle")
+		else:
+			sprite.play("walk")
 		
 		basic_sprite_flipDirection()
 	
@@ -577,6 +687,12 @@ func _process(delta):
 	
 	if is_hidden:
 		modulate.a = 0.0
+	
+	#if not hitbox.monitoring : sprite.scale.x = 4
+	#else : sprite.scale.x = 1
+	
+	#if is_ready : sprite.scale.x = 4
+	#else : sprite.scale.x = 1
 
 
 func handle_gravity(delta):
@@ -628,18 +744,30 @@ func direction_toward_target_y(target : Node):
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if entity_editor_preview : return
 	
+	if not is_ready : return
+	
 	# Executes only if the node is a valid one to interact with.
 	if not Globals.is_node_valid(area) : return
 	else : Globals.dm(str("Player's Main Hitbox has entered an entity's Main Hitbox (%s, %s)" % [entity_name, entity_type]), "CRIMSON")
 	
 	var target = area.get_parent()
 	
+	#if target.is_in_group("Player"):
+		#Globals.smo(Globals.level_time - level_time_on_spawn)
+	
+	if Globals.level_time - level_time_on_spawn < 400:
+		if target == master_node:
+			return
+	
 	if reset_puzzle_block_movement : return
 	if dead : return
+	
+	#Globals.smo(str(entity_name, " 1111"))
 	
 	# Assigns an "inside" variable depending on the node that just entered this entity. Used mostly for the pushing movement logic.
 	if not inside_check_enter(area) : return
 	
+	#Globals.smo(str(entity_name, " 2222"))
 	if target.is_in_group("Player"):
 		if target.dash_active:
 			if on_dash_death:
@@ -656,7 +784,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 				Globals.Player.velocity.x = clamp(player_velocity_last.x * 1000, -4000, 4000)
 				await Globals.await_timer(0.05)
 				Globals.Player.velocity.x = clamp(Globals.Player.velocity.x, -speed, speed)
-				print(player_velocity_last)
+				#print(player_velocity_last)
 	
 	# Tries to COLLECT the entity.
 	if collectable and not collected and target.can_collect:
@@ -668,29 +796,40 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			else:
 				handle_collected(target)
 	
+	if invulnerable and not master_node == Globals.Player : return
+	
+	if not master_node == Globals.Player:
+		invulnerable = true
+		timer_invulnerable.wait_time = 0.1
+		timer_invulnerable.start()
+	
 	# Tries to HIT the entity.
 	#if family == "Player" and target.family == "enemy" or family == "enemy" and target.family == "Player":
 	if target.is_in_group("entity") or target.is_in_group("Player"):
 		if breakable:
 			if handle_breakable(target):
+				#Globals.smo(str(entity_name, " BREAKABLE"))
 				return
 	
-	if target.is_in_group("entity"):
-		if hittable and damage_from_entity and damage_from_entity_contact:
-			handle_hittable(target)
+	#print(entity_name, " ", hittable, " ", damage_from_entity, " ", damage_from_entity_contact)
 	
-	if target.is_in_group("Player"):
-		if hittable and damage_from_player and damage_from_player_contact:
-			handle_hittable(target)
+	if hittable:
+		if target.is_in_group("entity"):
+			if damage_from_entity and damage_from_entity_contact:
+				handle_hittable(target)
 		
-		# THIS SECTION IS A HACK AND SHOULD BE REPLACED ASAP
-		if family == "enemy" and damage_to_player:
-			if is_ready and damage_to_player_contact:
-				#Overlay.HUD.player_main.player_health.change_health_value(damage_value)
-				#Globals.player_damage.emit(-damage_value, self)
-				Globals.Player.handle_damage(-damage_value, self)
-				state_attacking = true
-				t_state_attacking.start()
+		if target.is_in_group("Player"):
+			if damage_from_player and damage_from_player_contact:
+				handle_hittable(target)
+			
+			# THIS SECTION IS A HACK AND SHOULD BE REPLACED ASAP
+			if damage_to_player:
+				if is_ready and damage_to_player_contact:
+					#Overlay.HUD.player_main.player_health.change_health_value(damage_value)
+					#Globals.player_damage.emit(-damage_value, self)
+					Globals.Player.handle_damage(-damage_value, self)
+					state_attacking = true
+					t_state_attacking.start()
 
 func _on_hitbox_area_exited(area: Area2D) -> void:
 	if entity_editor_preview : return
@@ -738,10 +877,11 @@ var is_collidable = true
 var set_not_collidable = false
 
 func inside_check_enter(area):
-	if not is_ready : return false
+	#print(entity_name, " ", is_ready)
+	if block_movement : return # Most often used by the melee_freeze effect caused by the player's melee attacks.
+	if not is_ready and not instantly_active : return false
 	if area.get_parent() == self : return false
 	if not Globals.is_node_valid(area) : return false
-	
 	
 	var target : Node
 	
@@ -782,16 +922,23 @@ func inside_check_enter(area):
 	else:
 		return false
 	
-	
 	if not can_move or collected or dead : return true
+	
+	#spawn_text(str(pushable_by_entity, pushable_by_player))
 	
 	if target.is_in_group("Player") and not pushable_by_player : return true
 	if target.is_in_group("entity"):
+		
+		# debug
+		#if "entity_name" in target : print(entity_name, " - ", target.entity_name, " HERE ", target.can_move, " ", target.dead, target.collected)
+		
 		if not pushable_by_entity: return true
 		else:
-			if not target.can_move : return false
+			if not target.can_move : return true
 			if target.dead : return false
 			if target.collected : return false
+	
+	set_not_collidable_queue()
 	
 	# Single time on being entered:
 	if target.is_in_group("entity"):
@@ -799,32 +946,42 @@ func inside_check_enter(area):
 			if Globals.get_random_bool(25) : Globals.spawn_scenes(World, Globals.scene_effect_oneShot_enemy, 1, Vector2(position.x + randf_range(-4, 4), position.y - 16 + randf_range(-4, 4)), 1, Color(0, 0, 0, -0.75), Vector2(-0.95, -0.95), 10)
 			if Globals.get_random_bool(25) : sfx_manager.sfx_play(sfx_self_reflected_straight_filepath, 0.25 * randf_range(0.5, 1.1))
 			
-			if abs(target.velocity.x) > 300:
+			if abs(target.velocity.x) > 400:
 				velocity.x += target.velocity.x * randf_range(0.5, 1.1)
-				velocity.y = -abs(target.velocity.x) * randf_range(0.1, 0.25)
-			elif abs(target.velocity.x) >= 125 and abs(target.velocity.x) < 100:
-				if Globals.get_random_bool(100) : velocity.x += target.velocity.x * randf_range(0.5, 0.95)
-				if Globals.get_random_bool(100) : velocity.y = -abs(target.velocity.x) * randf_range(0.1, 0.25)
-			elif abs(target.velocity.x) < 100:
-				if Globals.get_random_bool(90) : velocity.x += target.velocity.x * randf_range(0.5, 0.95)
-				if Globals.get_random_bool(100) : velocity.y = -abs(target.velocity.x) * randf_range(0.1, 0.25)
+				if abs(target.velocity.y) > 300 : velocity.y = -abs(target.velocity.y) * randf_range(0.1, 0.25)
+				else : velocity.y += -abs(target.velocity.y) * randf_range(0.01, 0.025)
+			
+			elif abs(target.velocity.x) > 300:
+				if Globals.get_random_bool(25) or position.distance_to(Globals.player_position) < 200 : velocity.x += target.velocity.x * randf_range(0.5, 0.95)
+				if Globals.get_random_bool(25) or position.distance_to(Globals.player_position) < 200 : velocity.y += -abs(target.velocity.y) * randf_range(0.1, 0.25)
+			
+			else:
+				if is_collidable:
+					set_not_collidable_queue()
+					
+					if Globals.get_random_bool(25) or position.distance_to(Globals.player_position) < 200 : velocity.x += target.velocity.x * randf_range(0.05, 0.5)
+					if Globals.get_random_bool(25) or position.distance_to(Globals.player_position) < 200 : velocity.y += -abs(target.velocity.y) * randf_range(0.01, 0.25)
 			
 			#if target.velocity.x > 0 : velocity.x = clamp(velocity.x, target.velocity.x / 2, target.velocity.x)
 			#elif target.velocity.x < 0 : velocity.x = clamp(velocity.x, target.velocity.x, target.velocity.x / 2)
 		
 		elif abs(target.velocity.x) >= 25 or abs(target.velocity.y) >= 25:
-			if Globals.get_random_bool(75) and not (entity_type == "enemy" and target.entity_type == "collectible"):
-				if Globals.get_random_bool(75) : velocity.x += target.direction_active_x * randf_range(5.0, 100.0)
-				if Globals.get_random_bool(25) : velocity.y += randf_range(-50.0, -100.0)
-				else : velocity.y += randf_range(-1.0, -25.0)
+		
+			if is_collidable:
+				set_not_collidable_queue()
+				
+				if Globals.get_random_bool(75) and not (entity_type == "enemy" and target.entity_type == "collectible"):
+					if Globals.get_random_bool(25) : velocity.x += target.direction_active_x * randf_range(5.0, 100.0)
+					if Globals.get_random_bool(5) : velocity.y += randf_range(-50.0, -100.0)
+					else : velocity.y += randf_range(-1.0, -25.0)
 		
 		if velocity.x > 0 : velocity.x = clamp(velocity.x, 0, speed * speed_multiplier_x)
 		elif velocity.x < 0 : velocity.x = clamp(velocity.x, -speed * speed_multiplier_x, 0)
 		
-		if target.direction_y and not target.entity_type == "collectible":
+		if target.direction_y and abs(target.velocity.y) > 200 and not target.entity_type == "collectible":
 			if abs(velocity.y) < 25:
 				velocity.y += target.direction_y * target.velocity.y * 4
-				if velocity.y > 0 : velocity.y *= -1
+				if velocity.y > 100 : velocity.y *= -1
 				
 				if target.velocity.y > 0 : velocity.y = clamp(velocity.y, velocity.y / 4, direction_y * target.velocity.y * 2)
 				elif target.velocity.y < 0 : velocity.y = clamp(velocity.y, direction_y * target.velocity.y * 2, velocity.y / 4)
@@ -861,8 +1018,10 @@ func inside_check_enter(area):
 			else:
 				velocity.x += Globals.player_direction_x_active * 100 + randf_range(-5, 5)
 	
+	if master_node == Globals.Player and abs(target.velocity.y) < 75:
+		velocity.y = velocity_last_y
 	
-	if collidable and is_collidable:
+	if is_collidable:
 		if not "entity_name" in target : return
 		
 		if inside_player > 0:
@@ -870,11 +1029,11 @@ func inside_check_enter(area):
 		else:
 			Globals.message_debug("An entity " + "(" + target.entity_name + "). has entered another entity " + "(" + entity_name + ").")
 		
-		if enteredFromAboveAndNotMoving_enable and target.position.y <= position.y and abs(target.velocity.x) < 25:
-				
-				direction_x = 0
-				velocity.y = -300
-				#velocity.y = enteredFromAboveAndNotMoving_velocity
+		if enteredFromAboveAndNotMoving_enable and target.position.y <= position.y and abs(target.velocity.x) < 25 and abs(target.velocity.y) > 100:
+			#HERE
+			direction_x = 0
+			velocity.y = -600 * randf_range(0.9, 1.1)
+			#velocity.y = enteredFromAboveAndNotMoving_velocity
 		
 		elif on_entityEntered_change_direction_copyEntity:
 			
@@ -1199,8 +1358,8 @@ func movement_move_around_startPosition_x(delta):
 				direction_x = -1
 		else:
 			velocity.x = 0
-		
-		move_in_direction_x(delta)
+	
+	move_in_direction_x(delta)
 
 func movement_move_around_startPosition_y(delta):
 	if not dead:
@@ -1208,9 +1367,9 @@ func movement_move_around_startPosition_y(delta):
 			direction_x = -1
 		else:
 			direction_x = 1
-		
-		movement_move_x(delta)
-		movement_move_y(delta)
+	
+	movement_move_x(delta)
+	movement_move_y(delta)
 
 func movement_move_around_startPosition_xy(delta):
 	if not dead:
@@ -1223,9 +1382,9 @@ func movement_move_around_startPosition_xy(delta):
 			direction_y = -1
 		else:
 			direction_y = 1
-		
-		movement_move_x(delta)
-		movement_move_y(delta)
+	
+	movement_move_x(delta)
+	movement_move_y(delta)
 
 
 func movement_move_around_startPosition_x_if_not_spotted(delta):
@@ -1311,9 +1470,8 @@ func chase_target_xy(delta, target : Node):
 func change_direction_x(f_floor_normal : Vector2 = Vector2(0, 0)):
 	#Globals.spawn_message_object(str(wall_normal))
 	
-	if collidable:
-		if abs(velocity.x) < 50:
-			return
+	#if abs(velocity.x) < 50: # this caused on_wall_change_direction to not work
+		#return
 	
 	if f_floor_normal == Vector2(0, 0):
 		
@@ -1336,7 +1494,7 @@ func change_direction_x(f_floor_normal : Vector2 = Vector2(0, 0)):
 		if not direction_x:
 			direction_x = direction_active_x # Active means "last value considered active", which in case of velocity, would be anything except 0 (but in this case its actually everything between -25 and 25).
 	
-	if force_direction_y:
+	if force_direction_y and (ascending or ignore_gravity):
 		if not direction_y:
 			direction_y = direction_active_y
 	
@@ -1358,10 +1516,10 @@ func change_direction_y(f_wall_normal : Vector2 = Vector2(0, 0)):
 		if on_wall_sprite_anim_reflect_straight : effects_reflect_straight()
 		
 		if f_wall_normal == Vector2(0, -1): #bottom
-			direction_y = 1
+			if ascending or ignore_gravity : direction_y = -1
 		
 		elif f_wall_normal == Vector2(0, 1): #top
-			direction_y = 1
+			if ascending or ignore_gravity : direction_y = 1
 
 
 func reverse_direction_y():
@@ -1470,10 +1628,46 @@ func handle_inside_zone(delta):
 
 
 func handle_collected(target : Node): # The main function of the "collectible" entity type. The word "collectable" refers to a MAIN BEHAVIOR type, while "collectible" is (most of the time) the entity TYPE of ones with that main behavior type.
+	#Globals.smo(str(collected, dead, is_friendly(target)))
+	if collected : return
 	if dead : return
 	if is_friendly(target) : return
 	
 	Globals.dm("Attempting to COLLECT an entity", "LIGHT_GREEN")
+	
+	
+	if Globals.gameState_roguelord and entity_type == "collectible":
+		if Globals.get_random_bool(4):
+			var level_exit : Node
+			if Globals.get_random_bool(4) : level_exit = load("res://Objects/teleport_nexus.tscn").instantiate()
+			else : level_exit = load("res://Objects/level_exit.tscn").instantiate()
+			level_exit.position.x = randi_range(-256, 256) + position.x
+			level_exit.position.y = randi_range(-128, 128) + position.y
+			Globals.World.add_child(level_exit)
+	
+	if on_collected_change_velocity:
+		handle_on_collected_change_velocity()
+	
+	if on_collected_change_direction:
+		handle_on_collected_change_direction_x()
+	
+	if on_collected_gain_movement != "none":
+		reassign_movement_type_id(on_collected_gain_movement)
+		can_move = true
+	
+	times_collected += 1
+	
+	if on_first_time_collected_block_collected:
+		if times_collected == 1:
+			
+			set_hitbox(false)
+			c_toggle_hitbox.paused = true
+			await Globals.await_timer(0.5)
+			c_toggle_hitbox.paused = false
+			set_hitbox(true)
+			
+			return
+	
 	
 	if is_instance_valid(bg_shadow) : bg_shadow.queue_free()
 	
@@ -1481,18 +1675,16 @@ func handle_collected(target : Node): # The main function of the "collectible" e
 		if is_instance_valid(Overlay.hud_player_experience):
 			Overlay.hud_player_experience.experience_increase(int(experience_value + (randi_range(0, Globals.player_level * Globals.player_level)) + randi_range(-experience_value * 0.1, experience_value * 0.1)))
 	
-	if on_collected_unlock_item_name != "none":
-		Globals.smo(str("You have unlocked a new weapon type: %s" % unlock_item_info[0]))
+	if on_collected_unlock_item_filepath != "none":
+		Globals.smo(str("You have unlocked a new weapon type: %s" % unlock_item_info[0].replace("res://Projectiles/", "").replace(".tscn", "")))
 		Globals.qs_collected_items.append(unlock_item_info)
 		Globals.spawn_scenes(Overlay, load("res://Other/Scenes/hint_scroll_down.tscn"), 1, Vector2(960, 900), -1)
 	
 	if on_collected_unlock_random_item_weapon:
-		Globals.smo(str("You have unlocked a new weapon type: %s" % item_weapon_info[0]))
+		Globals.smo(str("You have unlocked a new weapon type: %s" % item_weapon_info[0].replace("res://Projectiles/", "").replace(".tscn", "")))
 		Globals.qs_collected_items.append(item_weapon_info)
 		Globals.spawn_scenes(Overlay, load("res://Other/Scenes/hint_scroll_down.tscn"), 1, Vector2(960, 900), -1)
 	
-	if on_collected_gain_movement != "none":
-		reassign_movement_type_id(on_collected_gain_movement)
 	
 	if on_collected_block_movement:
 		block_movement = true
@@ -1508,23 +1700,18 @@ func handle_collected(target : Node): # The main function of the "collectible" e
 	reset_puzzle_queue()
 	
 	if not collectable_multiple:
-		collected = true
-		delete_on_load = true
+		make_collected()
 		handle_effects_collected()
 		
 	else:
 		if collectable_multiple_health != -1 : collectable_multiple_health -= 1 ; collectable_multiple_health = clamp(collectable_multiple_health, 0, 9999)
 		
 		if collectable_multiple_health == 0 or collectable_multiple_health < -1:
-			collected = true
+			make_collected()
 			handle_effects_collected()
 		
 		else:
 			handle_effects_collected_multiple()
-	
-	if not is_in_group("exclude_collected"):
-		Globals.level_collected_collectibles += 1
-		Globals.total_collected_collectibles += 1
 	
 	Globals.combo_streak += 1 # These values need to be modified before the "handle_award_score" function goes off, due to many of the visual effects being based on them.
 	if reset_puzzle:
@@ -1573,9 +1760,16 @@ func handle_collected(target : Node): # The main function of the "collectible" e
 
 func handle_hittable(target):
 	if dead : return
-	if is_friendly(target) : return
 	
-	if family == "Player" and target.family == "enemy" or family == "enemy" and target.family == "Player":
+	if entity_type == "enemy":
+		#Globals.smo(str(entity_name, " FRIENDLY: ", is_friendly(target)))
+		
+		if is_friendly(target) : return
+		#elif (family == "Player" and target.family == "enemy" or family == "enemy" and target.family == "Player"):
+			#Globals.smo(str(entity_name, " 5555"))
+		else : handle_hit(target)
+	
+	else:
 		handle_hit(target)
 
 
@@ -1594,6 +1788,8 @@ func spawn_display_score(value : int):
 	node.value = value
 	node.scale += Vector2(1, 1) * randf_range(-0.1, 0.1)
 	node.z_index += Globals.combo_streak
+	
+	if not is_instance_valid(World) : return
 	
 	World.add_child(node)
 
@@ -1625,28 +1821,23 @@ func spawn_display_score_bonus(value : int, add_scale : Vector2 = Vector2(1, 1),
 
 
 func handle_hit(target : Node, f_damage_value : int = target.damage_value):
+	if "damage_to_entity" in target and not target.damage_to_entity : return
+	
 	Globals.entity_hit.emit()
-	print(f_damage_value, " ", health_value)
 	
-	if not immortal:
-		if not dead : handle_damage(f_damage_value, "normal", target)
+	#print(f_damage_value, " ", health_value)
 	
-	handle_effects_hit(target, f_damage_value)
+	if not immortal and not dead:
+		if damage_from_player or damage_from_player_contact or damage_from_player_contact or damage_from_entity_contact:
+			handle_damage(f_damage_value, "normal", target)
+	
+	if abs(velocity.x) > 25 or abs(velocity.y) > 25 : handle_effects_hit(target, f_damage_value)
 	
 	if on_hit_block_movement:
 		block_movement = true
 	
-	if on_hit_spawn_entity:
-		if Globals.get_random_bool(on_hit_spawn_entity_chance) : spawn_entity(on_hit_spawn_entity_scene_filepath, on_hit_spawn_entity_quantity, on_hit_spawn_entity_add_velocity, on_hit_spawn_entity_add_velocity_range, on_hit_spawn_entity_pos_offset, on_hit_spawn_entity_pos_offset_range)
-	if on_hit_spawn_entity2:
-		if Globals.get_random_bool(on_hit_spawn_entity2_chance) : spawn_entity(on_hit_spawn_entity2_scene_filepath, on_hit_spawn_entity2_quantity, on_hit_spawn_entity2_add_velocity, on_hit_spawn_entity2_add_velocity_range, on_hit_spawn_entity2_pos_offset, on_hit_spawn_entity2_pos_offset_range)
-	if on_hit_spawn_entity3:
-		if Globals.get_random_bool(on_hit_spawn_entity3_chance) : spawn_entity(on_hit_spawn_entity3_scene_filepath, on_hit_spawn_entity3_quantity, on_hit_spawn_entity3_add_velocity, on_hit_spawn_entity3_add_velocity_range, on_hit_spawn_entity3_pos_offset, on_hit_spawn_entity3_pos_offset_range)
-	
-	
 	if on_hit_gain_movement != "none":
-		movement_type = on_hit_gain_movement
-		reassign_movement_type_id()
+		reassign_movement_type_id(on_hit_gain_movement)
 		can_move = true
 	
 	if inside_projectile:
@@ -1673,12 +1864,14 @@ func handle_death(type : String = "normal"):
 	
 	#print_stack()
 	
-	dead = true
-	delete_on_load = true
+	make_dead()
+	
 	if collectable : collected = true
 	#if collidable : destroyed = true
 	
 	friction *= 4
+	
+	#Globals.smo("entity death queued")
 	
 	if is_instance_valid(bg_shadow) : bg_shadow.queue_free()
 	
@@ -1689,14 +1882,16 @@ func handle_death(type : String = "normal"):
 	if on_death_block_movement:
 		block_movement = true
 	
-	if Globals.gameState_roguelord:
-		if Globals.get_random_bool(10):
-			var level_exit : Node = load("res://Objects/level_exit.tscn").instantiate()
+	if Globals.gameState_roguelord and entity_type == "enemy":
+		if Globals.get_random_bool(20):
+			var level_exit : Node
+			if Globals.get_random_bool(4) : level_exit = load("res://Objects/teleport_nexus.tscn").instantiate()
+			else : level_exit = load("res://Objects/level_exit.tscn").instantiate()
 			level_exit.position.x = randi_range(-256, 256) + position.x
 			level_exit.position.y = randi_range(-128, 128) + position.y
-			add_child(level_exit)
+			Globals.World.add_child(level_exit)
 		
-		if Globals.get_random_bool(1):
+		if Globals.get_random_bool(5):
 			spawn_entity("res://Collectibles/random_item_weapon.tscn", randi_range(1, 3))
 	
 	if experience_value and entity_type == "enemy":
@@ -1742,8 +1937,8 @@ func handle_death(type : String = "normal"):
 	
 	if is_instance_valid(master_node):
 		if master_node != self:
-			master_node.block_spawn_entity = false
-	
+			if "block_spawn_entity" in master_node:
+				master_node.block_spawn_entity = false
 	
 	if on_death_delete_instantly : handle_delete_instantly()
 
@@ -1757,37 +1952,37 @@ func handle_reflect_slope():
 		
 		if wall_normal[0] < 0 and wall_normal[1] < 0: #45deg-left up
 			direction_x = -1
-			direction_y = 0
+			if ascending or ignore_gravity : direction_y = 0
 		
 		elif wall_normal[0] > 0 and wall_normal[1] < 0: #45deg-right up
 			direction_x = 1
-			direction_y = 0
+			if ascending or ignore_gravity : direction_y = 0
 		
 		elif wall_normal[0] > 0 and wall_normal[1] > 0: #45deg-right down
 			direction_x = 1
-			direction_y = 0
+			if ascending or ignore_gravity : direction_y = 0
 		
 		elif wall_normal[0] < 0 and wall_normal[1] > 0: #45deg-left down
 			direction_x = -1
-			direction_y = 0
+			if ascending or ignore_gravity : direction_y = 0
 	
 	else:
 		
 		if wall_normal[0] < 0 and wall_normal[1] < 0: #45deg-left up
 			direction_x = 0
-			direction_y = -1
+			if ascending or ignore_gravity : direction_y = -1
 		
 		elif wall_normal[0] > 0 and wall_normal[1] < 0: #45deg-right up
 			direction_x = 0
-			direction_y = -1
+			if ascending or ignore_gravity : direction_y = -1
 		
 		elif wall_normal[0] > 0 and wall_normal[1] > 0: #45deg-right down
 			direction_x = 0
-			direction_y = 1
+			if ascending or ignore_gravity : direction_y = 1
 		
 		elif wall_normal[0] < 0 and wall_normal[1] > 0: #45deg-left down
 			direction_x = 0
-			direction_y = 1
+			if ascending or ignore_gravity : direction_y = 1
 
 func handle_reflect_straight():
 	if collidable : return
@@ -1799,22 +1994,22 @@ func handle_reflect_straight():
 	
 	if wall_normal == Vector2(0, -1): #bottom
 		direction_x = 0
-		direction_y = -1
+		if ascending or ignore_gravity : direction_y = -1
 		return true
 	
 	elif wall_normal == Vector2(0, 1): #top
 		direction_x = 0
-		direction_y = 1
+		if ascending or ignore_gravity : direction_y = 1
 		return true
 	
 	elif wall_normal == Vector2(-1, 0): #right
 		direction_x = -1
-		direction_y = 0
+		if ascending or ignore_gravity : direction_y = 0
 		return true
 	
 	elif wall_normal == Vector2(1, 0): #left
 		direction_x = 1
-		direction_y = 0
+		if ascending or ignore_gravity : direction_y = 0
 		return true
 	
 	return false
@@ -1823,8 +2018,6 @@ func handle_reflect_straight():
 # Breakable logic should later become split into BOUNCABLE and BREAKABLE.
 func handle_breakable(target):
 	#if not inside_player and target.effect_thrownAway_active : return
-	
-	if invulnerable : return
 	
 	Globals.dm("An entity is handling its BREAKABLE logic.", "ORANGE")
 	#Globals.spawn_message_object(str(int(target.velocity.y)) + " " + str(int(breakable_requires_velocity_y_range[0])) + " " + str(int(breakable_requires_velocity_y_range[1])))
@@ -1852,10 +2045,6 @@ func handle_breakable(target):
 			Player.can_wall_jump = true
 			Player.on_just_bounced()
 			
-			invulnerable = true
-			timer_invulnerable.wait_time = 0.5
-			timer_invulnerable.start()
-			
 			return true
 		
 		else:
@@ -1865,22 +2054,50 @@ func handle_breakable(target):
 	else:
 		return false
 
+
+var health_bar : Node
+
 func handle_damage(value, type : String = "normal", source : Node = self):
+	#if last_health_value == health_value: # this check appears to be inconsistent
+	#if not is_instance_valid(health_bar):
+		#health_bar = ColorRect.new()
+		#add_child(health_bar)
+	
+	last_health_value = health_value
+	
 	#Globals.smo(health_value)
 	
 	if not immortal:
 		if source.family == "Player":
 			if family == "enemy" or damage_from_player:
-				if damage_from_player:
-					health_value -= value ; health_value = clamp(health_value, 0, 9999)
+				health_value -= value ; health_value = clamp(health_value, 0, 9999)
 		
 		elif source.family == "enemy":
 			if family == "Player" or damage_from_entity:
-				if damage_from_entity:
-					if entity_type == "box":
-						health_value -= value * 4 ; health_value = clamp(health_value, 0, 9999)
-					else:
-						health_value -= value ; health_value = clamp(health_value, 0, 9999)
+				if entity_type == "box":
+					health_value -= value * 4 ; health_value = clamp(health_value, 0, 9999)
+				else:
+					health_value -= value ; health_value = clamp(health_value, 0, 9999)
+	
+	if not is_instance_valid(health_bar):
+		health_bar = ColorRect.new()
+		add_child(health_bar)
+	
+	else:
+		health_bar.size = Vector2(health_value, 4)
+		health_bar.position = Vector2(-health_bar.size.x / 2, -64)
+	
+	if health_value <= 0:
+		handle_death(type)
+	
+	
+	if not last_health_value == health_value or immortal:
+		if on_hit_spawn_entity:
+			if Globals.get_random_bool(on_hit_spawn_entity_chance) : spawn_entity(on_hit_spawn_entity_scene_filepath, on_hit_spawn_entity_quantity, on_hit_spawn_entity_add_velocity, on_hit_spawn_entity_add_velocity_range, on_hit_spawn_entity_pos_offset, on_hit_spawn_entity_pos_offset_range)
+		if on_hit_spawn_entity2:
+			if Globals.get_random_bool(on_hit_spawn_entity2_chance) : spawn_entity(on_hit_spawn_entity2_scene_filepath, on_hit_spawn_entity2_quantity, on_hit_spawn_entity2_add_velocity, on_hit_spawn_entity2_add_velocity_range, on_hit_spawn_entity2_pos_offset, on_hit_spawn_entity2_pos_offset_range)
+		if on_hit_spawn_entity3:
+			if Globals.get_random_bool(on_hit_spawn_entity3_chance) : spawn_entity(on_hit_spawn_entity3_scene_filepath, on_hit_spawn_entity3_quantity, on_hit_spawn_entity3_add_velocity, on_hit_spawn_entity3_add_velocity_range, on_hit_spawn_entity3_pos_offset, on_hit_spawn_entity3_pos_offset_range)
 	
 	#print(value, " ", health_value)
 	
@@ -1898,9 +2115,6 @@ func handle_damage(value, type : String = "normal", source : Node = self):
 			health_value -= 1000
 			sfx_manager.sfx_play(Globals.sfx_powerUp, 1.0, randf_range(0.8, 1.2))
 			sfx_manager.sfx_play(Globals.sfx_powerUp2, 1.0, randf_range(0.8, 1.2))
-	
-	if health_value <= 0:
-		handle_death(type)
 	
 	if Globals.get_random_bool(100 - Globals.combo_streak * 25) and abs(Globals.Player.camera.rotation_degrees) < 0.25:
 		if not dead and not collected and source != self and source.is_in_group("player_projectile"):
@@ -1920,6 +2134,8 @@ func handle_effects_death(type : String = "normal"): # Death types: "normal", "b
 	elif type == "crush" : effect_death_crush()
 	elif type == "electrocute" : effect_death_electrocute()
 	elif type == "random" : effect_death_random()
+	
+	Globals.spawn_scenes(self, Globals.scene_effect_dead_enemy, 1, Vector2(0, -32))
 	
 	if on_death_effect_thrownAway:
 		if on_death_effect_thrownAway_cooldown == 0.0:
@@ -1946,11 +2162,19 @@ func effect_death_normal():
 	sfx_manager.sfx_play(sfx_self_death_filepath, 1.0, randf_range(0.75, 1.25))
 	
 	handle_particles_death()
+	
+	animation_all.stop()
+	animation_all.speed_scale = 2.0
+	animation_all.play(on_death_anim_name)
 
 func effect_death_instant():
 	sfx_manager.sfx_play(sfx_self_death_filepath, 1.0, randf_range(0.75, 1.25))
 	
 	handle_particles_death()
+	
+	animation_all.stop()
+	animation_all.speed_scale = 2.0
+	animation_all.play(on_death_anim_name)
 
 func effect_death_break():
 	sfx_manager.sfx_play(sfx_self_death_filepath, 2.0, randf_range(0.75, 1.25))
@@ -2027,9 +2251,12 @@ func handle_effects_hit(target : Node, f_damage_value : int = target.damage_valu
 	
 	handle_particles_hit()
 	
-	sprite.self_modulate.a = 0
-	await get_tree().create_timer(0.5, true).timeout
+	var previous_sprite_material_filepath = sprite.material
+	sprite.material = null
+	sprite.self_modulate = Color.RED
+	await get_tree().create_timer(0.1, true).timeout
 	sprite.self_modulate = sprite_start_modulate
+	sprite.material = previous_sprite_material_filepath
 
 func handle_effects_reflect_self():
 	if collected : return
@@ -2101,7 +2328,16 @@ func sprite_animation():
 	
 	if not can_change_sprite_anim : return
 	
-	if dead : sprite.play("dead")
+	if dead:
+		if on_death_change_ignore_gravity:
+			if on_floor:
+				if not sprite.animation == "dead" : sprite.play("dead")
+			else:
+				sprite.play("jump")
+		
+		else:
+			if not sprite.animation == "dead" : sprite.play("dead")
+	
 	elif state_damage : sprite.play("damage")
 	elif state_attacking : sprite.play("attack")
 	else:
@@ -2151,6 +2387,8 @@ func _on_scan_patrolling_area_entered(area: Area2D) -> void:
 			c_patrolling_target_spotted.stop()
 			c_patrolling_change_direction.stop()
 			
+			#direction_x = direction_active_x
+			
 			break
 
 func _on_scan_patrolling_area_exited(area: Area2D) -> void:
@@ -2172,7 +2410,8 @@ func _on_scan_patrolling_area_exited(area: Area2D) -> void:
 			c_patrolling_target_spotted.stop()
 			c_patrolling_target_spotted_queue.stop()
 			
-			direction_x = 0
+			if patrolling_on_target_lost_change_direction_x:
+				direction_x = patrolling_on_target_lost_change_direction_x_value
 			
 			break
 
@@ -2207,13 +2446,14 @@ func handle_on_spotted():
 	
 	if limit_spawn_entity_repeat : block_spawn_entity = true
 	
-	if on_floor_change_velocity : velocity.y = on_wall_change_velocity_value.y
+	if on_floor_change_velocity : velocity.y = on_floor_change_velocity_value.y
 	Globals.spawn_scenes(self, Globals.scene_particle_star, 5)
 	sfx_manager.sfx_play(sfx_spotted_filepath, 1.0, randf_range(0.95, 1.2))
 	
 	if direction_x : # This check causes repeats less noticable, because the direction is set to "0' on losing sight of the target, and only gets set to active after a timer (patrolling direction) goes off.
 		spawn_message("[anim_loop_up_down]!", 0.5, 8.0, true, 0.0, Vector2(0.25, 0.25), Vector2(64 * direction_x, -64))
 	
+	direction_x = direction_active_x
 	
 	c_patrolling_target_spotted.start()
 	
@@ -2231,7 +2471,7 @@ func _on_cooldown_patrolling_change_direction_timeout() -> void:
 
 
 func handle_effects_collected():
-	text_container.queue_free()
+	if is_instance_valid(text_container) : text_container.queue_free()
 	
 	#z_index = 100
 	#modulate.r *= 100
@@ -2499,7 +2739,33 @@ func spawn_entity(scene_filepath : String, quantity : int = 1, add_velocity : Ve
 	
 	var spawned_scenes
 	
-	spawned_scenes = await Globals.spawn_scenes(World, scene_filepath, quantity, position + pos_offset, -1, Color(0, 0, 0, 0), add_scale, 0, [], [], add_velocity, add_velocity_range, pos_offset_range, spawn_entity_add_scale_range, spawn_entity_add_scale_range_keep_equal, 0.0, spawn_entity_delay_range, f_master_node)
+	var l_passed_property_name : Array = []
+	var l_passed_property_value : Array = []
+	
+	l_passed_property_name.append("use_own_unloader")
+	l_passed_property_value.append(true)
+	
+	l_passed_property_name.append("instantly_active")
+	l_passed_property_value.append(spawned_scenes_instantly_active)
+	
+	if spawned_scenes_override_damage:
+		l_passed_property_name.append("damage_to_player")
+		l_passed_property_value.append(spawned_scenes_damage_to_player)
+		
+		l_passed_property_name.append("damage_from_player")
+		l_passed_property_value.append(spawned_scenes_damage_from_player)
+		
+		l_passed_property_name.append("damage_to_entity")
+		l_passed_property_value.append(spawned_scenes_damage_to_entity)
+		
+		l_passed_property_name.append("damage_from_entity")
+		l_passed_property_value.append(spawned_scenes_damage_from_entity)
+	
+	spawned_scenes = await Globals.spawn_scenes(World, scene_filepath, quantity, position + pos_offset, -1, Color(0, 0, 0, 0), add_scale, 0, l_passed_property_name, l_passed_property_value, add_velocity, add_velocity_range, pos_offset_range, spawn_entity_add_scale_range, spawn_entity_add_scale_range_keep_equal, 0.0, spawn_entity_delay_range, f_master_node)
+	
+	for entity in spawned_scenes:
+		entity.position.x += spawned_scenes_add_pos.x * direction_active_x
+		entity.position.y += spawned_scenes_add_pos.y
 	
 	if spawn_entity_family_copy_entity:
 		for entity in spawned_scenes:
@@ -2511,12 +2777,16 @@ func spawn_entity(scene_filepath : String, quantity : int = 1, add_velocity : Ve
 			entity.direction_x = direction_x
 			Globals.dm(str("Spawned entity has copied its master entity's direction (%s)." % direction_x), 10)
 	
+	if spawn_entity_direction_active_x_copy_entity:
+		for entity in spawned_scenes:
+			entity.direction_x = direction_active_x
+			Globals.dm(str("Spawned entity has copied its master entity's direction (%s)." % direction_x), 10)
+	
 	if spawn_entity_add_z_index:
 		for entity in spawned_scenes:
 			entity.z_index = spawn_entity_add_z_index
 	
 	for entity in spawned_scenes:
-		entity.use_own_unloader = true
 		entity.modulate.r *= randf_range(0.75, 1.1)
 		entity.modulate.g *= randf_range(0.75, 1.1)
 		entity.modulate.b *= randf_range(0.75, 1.1)
@@ -2526,11 +2796,12 @@ func handle_bounce():
 	if collidable:
 		if abs(velocity.x) < 50:
 			return
-	
+	#HERE
 	# If there is an issue with "velocity_last", it's probably because of "is_collidable" not being true on time.
 	if on_floor:
 		if abs(velocity_last_y) > 50:
 			if on_floor_bounce:
+				#print(abs(velocity_last_y))
 				velocity.y = -velocity_last_y * on_floor_bounce_velocity_multiplier
 				if abs(velocity_last_y) > 100 : handle_effects_reflect_self()
 	
@@ -2564,6 +2835,7 @@ func text_show(text_message : String = text_message, text_message_visible : Stri
 
 
 func _on_cooldown_jump_timeout() -> void:
+	if dead : return
 	if is_inside_tree() : await get_tree().create_timer(randf_range(0.01, 0.1), true).timeout
 	
 	if on_floor or can_jump_in_air:
@@ -2595,6 +2867,7 @@ func _on_cooldown_change_direction_x_timeout() -> void:
 
 
 func handle_jump(value_y : int = jump_velocity_y, value_x : int = 0):
+	if dead : return
 	if not can_jump_in_air and not is_on_floor() : return
 	
 	if value_y : velocity.y = value_y
@@ -2604,9 +2877,9 @@ func handle_jump(value_y : int = jump_velocity_y, value_x : int = 0):
 
 
 func handle_on_floor():
-	if on_floor_change_speed:
-		speed_multiplier_x *= on_floor_change_speed_multiplier
-		speed_multiplier_y *= on_floor_change_speed_multiplier
+	if anim_on_floor_stop:
+		if animation_all.current_animation == start_animation:
+			animation_all.stop()
 	
 	if on_floor_change_direction_y:
 		change_direction_y(floor_normal)
@@ -2630,10 +2903,35 @@ func handle_on_floor():
 			velocity.x = 0
 	
 	if on_floor_death : handle_death()
-	if on_floor_change_direction_x : change_direction_x()
+	if on_floor_change_direction_x:
+		if abs(velocity.x) > 50:
+			change_direction_x()
 	if on_floor_reverse_velocity_x : velocity.x = -velocity_last_x
 	if on_floor_jump : handle_jump()
 	if on_floor_jump_and_move : handle_jump(jump_velocity_y, jump_velocity_x * direction_active_x)
+	
+	if can_move:
+		if on_floor_change_velocity:
+			if on_floor_change_velocity_x:
+				if on_floor_change_velocity_value.x != -1:
+					velocity.x = on_floor_change_velocity_value.x * direction_active_x
+				
+				velocity.x *= on_floor_change_velocity_multiplier.x
+			
+			if on_floor_change_velocity_y:
+				if on_floor_change_velocity_value.y != -1:
+					if ascending or ignore_gravity : velocity.y = on_floor_change_velocity_value.y * direction_active_y
+					else : velocity.y = on_floor_change_velocity_value.y
+				
+				velocity.y *= on_floor_change_velocity_multiplier.y
+		
+		#if on_floor_change_speed:
+			#speed_multiplier_x *= on_floor_change_speed_multiplier
+			#speed_multiplier_y *= on_floor_change_speed_multiplier
+		
+		if on_floor_change_speed:
+			if variable_speed:
+				speed *= on_floor_change_speed_multiplier
 
 func handle_on_wall():
 	if on_wall_death : handle_death()
@@ -2856,18 +3154,23 @@ func handle_particles_collected():
 
 func _on_cooldown_toggle_hitbox_timeout() -> void:
 	if collidable : return # Makes on_dash behavior too inconsistent.
-	if not is_ready : return
+	if not is_ready and not instantly_active : return
 	
 	if not always_active : set_hitbox(Globals.opposite_bool(hitbox.monitoring))
 	else : set_hitbox(true)
 
 
 func is_friendly(target):
+	if not "entity_name" in target : return false
+	if entity_name != target.entity_name : return false
+	
 	if target.is_in_group("Player") and family == "enemy" and not is_ready : return true # An exception for handling spawned entities for a very short time right after being spawned.
 	
 	elif target.is_in_group("entity") and target.family == "Player" and family == "enemy" : return false
 	elif target.is_in_group("entity") and target.family == "entity" and family == "Player" : return false
 	elif target.is_in_group("Player") and family == "enemy" : return false
+	
+	return false
 
 
 func _on_timer_invulnerable_timeout() -> void:
@@ -2879,13 +3182,23 @@ func spawn_text_damage(f_damage_value : int):
 	effect_text.position = position + Vector2(randi_range(-100, 100), randi_range(-100, 100))
 	effect_text.text_message = str(f_damage_value)
 	effect_text.effect_speed = randf_range(1, 2)
-	if entity_type == "enemy" : effect_text.scale.x += -0.85 + 0.01 * f_damage_value
-	else : effect_text.scale.x += -0.85 + 0.01 * f_damage_value
+	if entity_type == "enemy" : effect_text.scale.x += -0.9 + 0.01 * f_damage_value
+	else : effect_text.scale.x += -0.95 + 0.01 * f_damage_value
+	if effect_text.scale.x > 4 : effect_text.scale.x = 4
 	effect_text.scale.y = effect_text.scale.x
 	#if Globals.get_random_bool(50) : effect_text.scale.x *= -1
 	effect_text.rotation_degrees = randi_range(-30, 30)
 	effect_text.modulate = effect_text.modulate.blend(Color.RED * randf_range(0.1, 1.0))
 	if Globals.gameState_debug : effect_text.scale *= 4
+	World.add_child(effect_text)
+
+func spawn_text(message):
+	var effect_text : Node2D = load("res://Other/Effects/effect_text.tscn").instantiate()
+	effect_text.position = position + Vector2(randi_range(-100, 100), randi_range(-100, 100))
+	effect_text.text_message = str(message)
+	effect_text.effect_speed = randf_range(1, 2)
+	#if Globals.get_random_bool(50) : effect_text.scale.x *= -1
+	effect_text.rotation_degrees = randi_range(-30, 30)
 	World.add_child(effect_text)
 
 
@@ -2903,8 +3216,12 @@ func spawn_message(message_text : String = "none", mesage_cooldown_remove_messag
 	text_container.add_child(text_manager)
 
 func update_velocity_last():
-	if abs(velocity.x) > 5.0 : velocity_last_x = velocity.x
-	if abs(velocity.y) > 5.0 : velocity_last_y = velocity.y
+	if on_floor or on_wall:
+		velocity_last_x = velocity.x
+		velocity_last_y = velocity.y
+	else:
+		if abs(velocity.x) > 5.0 : velocity_last_x = velocity.x
+		if abs(velocity.y) > 5.0 : velocity_last_y = velocity.y
 
 
 func kill():
@@ -2921,10 +3238,10 @@ func handle_effects_bounce_player(target : Node): # Should be renamed to "handle
 
 func handle_inside_entity():
 	if collidable : return
-	if not is_instance_valid(inside_enemy_last) : return
+	if not is_instance_valid(inside_entity_last) : return
 	
 	# Every frame if inside:
-	if inside_enemy:
+	if inside_enemy and is_instance_valid(inside_enemy_last):
 		if entity_type == "collectible":
 			if can_move and can_move_x:
 				position.x += randf_range(0.01, 0.5) * inside_enemy_last.direction_active_x
@@ -2933,19 +3250,58 @@ func handle_inside_entity():
 
 func handle_delete_instantly():
 	can_move = false
-	sprite.visible = false
-	sprite.modulate.a = 0
+	
+	animation_all.stop()
+	animation_color.stop()
+	animation_general.stop()
+	
+	animation_all.speed_scale = 2
+	if on_death_anim_name != "none" : animation_all.play(on_death_anim_name)
+	else : animation_all.play("general/scale_down")
+	
 	await get_tree().create_timer(0.25, true).timeout
-	set_process(false)
-	await get_tree().create_timer(0.25, true).timeout
+	
 	set_hitbox(false, true)
-	handle_particles_general()
+	handle_particles_death()
+	
+	await get_tree().create_timer(0.25, true).timeout
+	
+	set_process(false)
+	
+	visible = false
+	sprite.visible = false
+	modulate.a = -1
+	sprite.modulate.a = -1
+	self_modulate.a = -1
+	sprite.self_modulate.a = -1
+	
 	delete_entity()
 
 
 var last_animation_all_name : String = "none"
 
 func on_refreshed4_0():
+	if entity_editor_preview : return
+	
+	#spawn_text(str(unique_number))
+	
+	if position.distance_to(Globals.Player.position) > 2000:
+		basic_on_inactive()
+	elif position.distance_to(Globals.Player.position) < 500:
+		basic_on_active()
+	
+	#spawn_particles_collected()
+	
+	if dead or collected:
+		if position.distance_to(Globals.Player.position) > 1000:
+			var previous_pos : Vector2 = position
+			modulate.a = 0.1
+			self_modulate.a = 0.1
+			position = Globals.Player.position
+			await Globals.await_timer(0.5)
+			position = previous_pos
+			#print(scan_visible.self_modulate.a)
+	
 	#if Globals.get_random_bool(25):
 		#can_move = true
 	
@@ -2995,3 +3351,67 @@ func _on_animation_color_animation_finished(anim_name: StringName) -> void:
 	if anim_name in [on_collected_anim_name, on_death_anim_name, "collect_special", "rotate_away_up_right"]:
 		Globals.message_debug("Special collectible has been deleted after the collect animation finished.")
 		delete_entity()
+
+
+func handle_on_collected_change_velocity():
+	if on_collected_change_velocity_value != Vector2(-1, -1):
+		velocity = on_collected_change_velocity_value
+	else:
+		velocity = Vector2(randi_range(-200, 200), randi_range(-400, -1200))
+
+func handle_on_collected_change_direction_x():
+	if on_collected_change_direction:
+		if on_collected_change_direction_value != -1:
+			if direction_x : direction_x *= 1
+			else : direction_x = direction_active_x
+		else:
+			if Globals.get_random_bool(50) : direction_x = 1
+			else : direction_x = -1
+
+func make_collected():
+	collected = true
+	delete_on_load = true
+	
+	if not is_in_group("exclude_collected"):
+		Globals.level_collected_collectibles += 1
+		Globals.total_collected_collectibles += 1
+	
+	await Globals.await_timer(10.0)
+	
+	delete_entity()
+
+func make_dead():
+	dead = true
+	delete_on_load = true
+	
+	#if not is_in_group("exclude_collected"):
+		#Globals.level_collected_collectibles += 1
+		#Globals.total_collected_collectibles += 1
+	
+	await Globals.await_timer(10.0)
+	
+	delete_entity()
+
+
+func set_start_values():
+	if start_pos == Vector2(-1, -1) : start_pos = position
+	if start_scale == Vector2(-1, -1) : start_scale = scale
+	if start_modulate == Color(-1, -1, -1, -1):
+		start_modulate = modulate
+		start_modulate.r *= randf_range(0.8, 1.2)
+		start_modulate.g *= randf_range(0.8, 1.2)
+		start_modulate.b *= randf_range(0.8, 1.2)
+	
+	if hitbox_start_pos == Vector2(-1, -1) : hitbox_start_pos = hitbox.position
+	if hitbox_start_size == Vector2(-1, -1) : hitbox_start_size = collision_hitbox.shape.extents
+	if hitbox_start_scale == Vector2(-1, -1) : hitbox_start_scale = hitbox.scale
+	
+	if sprite_start_pos == Vector2(-1, -1) : sprite_start_pos = sprite.position
+	if sprite_start_scale == Vector2(-1, -1) : sprite_start_scale = sprite.scale
+	if sprite_start_modulate == Color(-1, -1, -1, -1):
+		sprite_start_modulate = sprite.modulate
+		sprite_start_modulate.r *= randf_range(0.8, 1.2)
+		sprite_start_modulate.g *= randf_range(0.8, 1.2)
+		sprite_start_modulate.b *= randf_range(0.8, 1.2)
+	
+	if start_health_value == -1 : start_health_value = health_value

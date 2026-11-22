@@ -65,7 +65,6 @@ var gravity = Globals.gravity
 @onready var sprite = $sprite
 @onready var camera = $camera
 @onready var sfx_manager = $sfx_manager
-@onready var combo_manager = $"Combo Manager"
 
 @onready var collision_main = $CollisionShape2D
 @onready var collision_hitbox = $hitbox_main/CollisionShape2D
@@ -1030,27 +1029,30 @@ func handle_attack_secondary():
 	
 	if Input.is_action_just_pressed("E"):
 		if block_movement : return
-		Globals.weapon_secondary = Globals.qs_list_weapon_name.pick_random()
-		while Globals.get_suffix(Globals.weapon_secondary) != "none" : Globals.weapon_secondary = Globals.qs_list_weapon_name.pick_random()
+		Globals.weapon_secondary = Globals.get_file_random(["res://Projectiles/"])
+		# to not roll a non-base quality entity variant ("_1, _2, etc.).
+		while Globals.get_suffix(Globals.weapon_secondary) != "none" : Globals.weapon_secondary = Globals.get_file_random(["res://Projectiles/"])
 		
-		Globals.spawn_message_object(Globals.weapon_secondary)
+		Globals.spawn_message_object(Globals.weapon_secondary.replace("res://Projectiles/", "").replace(".tscn", ""), 16)
 	
 	if block_movement : return
 	elif dead : return
 	elif Globals.weapon_blocked : return
 	
 	if Input.is_action_pressed("attack_secondary"):
-		if block_movement : return
-		elif Globals.weapon_secondary == "none" : return
 		
-		if not Globals.weapon_secondary == "tie_charged":
-		
-			if c_attack.time_left > 0.0 : return
-			c_attack.start()
+		if c_attack.time_left > 0.0:
+			if Input.is_action_just_pressed("attack_secondary"):
+				var remaining_cooldown : String = ("%.2f" % c_attack.time_left)
+				Globals.smo(remaining_cooldown, 8)
 			
+			return
+		
+		if Globals.weapon_secondary == "none" : return
+		
+		if not Globals.weapon_secondary == "res://Projectiles/tie_charged.tscn":
 			#if Globals.weapon is Dictionary:
-			attack_main_spawn_scene("res://Projectiles/" + Globals.weapon_secondary + ".tscn")
-			
+			attack_main_spawn_scene(Globals.weapon_secondary)
 			
 			#SHOOTING ANIMATION
 			state_shoot = 1
@@ -1063,10 +1065,6 @@ func handle_attack_secondary():
 					sprite.flip_h = (direction_x < 0)
 		
 		elif Input.is_action_just_pressed("attack_secondary"):
-			if block_movement : return
-			if c_attack.time_left > 0.0 : return
-			c_attack.wait_time = 0.1
-			c_attack.start()
 			
 			var scene = load("res://Projectiles/tie_charged.tscn").instantiate()
 			
@@ -1085,7 +1083,7 @@ func handle_attack_secondary():
 			
 			sfx_manager.sfx_play(Globals.sfx_slash)
 
-func attack_main_spawn_scene(filepath):
+func attack_main_spawn_scene(filepath): # should be renamed to "attack_SECONDARY_spawn_scene" (?).
 	if not FileAccess.file_exists(filepath) : filepath = "res://Projectiles/iceball_shard_small.tscn"
 	
 	var scene = load(filepath).instantiate()
@@ -1098,12 +1096,14 @@ func attack_main_spawn_scene(filepath):
 	
 	scene.position = position + attack_pos_offset * Globals.player_direction_x_active
 	#scene.set_player_attack_cooldown = true
-	c_attack.wait_time = scene.set_player_attack_cooldown_value
+	
 	scene.collectable = false
 	scene.family = "Player"
 	scene.direction_x = Globals.player_direction_x_active
 	scene.on_spawn_copy_direction_x_active_player = true
-	scene.always_active = true
+	#scene.always_active = true
+	scene.instantly_active = true
+	scene.master_node = self
 	if not scene.on_spawn_copy_direction_x_player and not scene.on_spawn_copy_direction_x_active_player:
 		scene.on_spawn_velocity.x *= scene.direction_x
 	
@@ -1141,18 +1141,27 @@ func attack_main_spawn_scene(filepath):
 	
 	World.add_child(scene)
 	
-	if not Globals.weapon_secondary == "tie_charged":
+	if not Globals.weapon_secondary == "res://Projectiles/tie_charged.tscn":
 		var entity_bg_sprite : AnimatedSprite2D = load("res://Other/Scenes/sprite.tscn").instantiate()
 		#scene.sprite.sprite_frames = load("res://Assets/Graphics/sprites/packed/projectiles/tie.tres")
 		entity_bg_sprite.z_index = -4
 		entity_bg_sprite.sprite_frames = load("res://Assets/Graphics/sprites/packed/projectiles/tie.tres")
 		entity_bg_sprite.play()
-		entity_bg_sprite.modulate = scene.tie_add_modulate
+		entity_bg_sprite.modulate += scene.tie_add_modulate
+		entity_bg_sprite.self_modulate += scene.tie_add_modulate
+		entity_bg_sprite.scale += scene.tie_add_scale
+		entity_bg_sprite.position += scene.tie_add_position
+		scene.damage_to_entity = true
+		scene.damage_to_entity_contact = true
 		scene.sprite.add_child(entity_bg_sprite)
 		#scene.sprite.scale /= 2
 		#scene.sprite_start_scale /= 2
 		#scene.effect_grow_target_scale /= 2
 	
+	#await Globals.await_timer(0.1)
+	
+	c_attack.wait_time = scene.set_player_attack_cooldown_value
+	c_attack.start()
 	Globals.projectile_shot.emit()
 
 func secondaryAttack_spawn_scene(_filepath):
@@ -1598,6 +1607,8 @@ func handle_wall_run(delta):
 
 
 func handle_damage(value : int = -1, source : Node = self):
+	if invincible : return
+	
 	Globals.player_damage.emit(value, source) # Sends a signal to the health bar ui element.
 	
 	if direction_x_active != 0:
@@ -1655,15 +1666,22 @@ func attack_melee():
 	
 	sprite.stop()
 	
-	if attack_melee_current_id != "none":
+	if attack_melee_current_id != "smash_down":
 		hitbox_extra.monitorable = false
 		hitbox_extra.monitoring = false
 		decoration_collision_extra_particles.visible = false
+		decoration_collision_extra_particles.set_state(false)
 	
 	if attack_melee_current_id == "none":
+		
+		timer_block_attack_melee.stop()
+		timer_windup.stop()
+		timer_end_attack_melee.stop()
+		timer_attack_throw.stop() # unused
+		
 		#Globals.spawn_message_object(str("attack_melee_current_id was set to 'smash_down' (changed from %s)." % attack_melee_current_id), World, position + Vector2(0, -400))
 		attack_melee_current_id = "smash_down"
-		attack_melee_set_hitbox(Vector2(192, 96), Vector2(64, 32))
+		attack_melee_set_hitbox(Vector2(256, 128), Vector2(32, 32))
 		
 		sprite.play("smash_down")
 		timer_windup.wait_time = 0.33
@@ -1719,12 +1737,53 @@ func attack_melee():
 	
 	hitbox_extra.scale.x = Globals.player_direction_x_active
 	
-	await get_tree().create_timer(0.15, true).timeout
+	await get_tree().create_timer(0.05, true).timeout
 	
-	collision_extra.disabled = false
-	hitbox_extra.monitorable = true
-	hitbox_extra.monitoring = true
-	decoration_collision_extra_particles.visible = true
+	if attack_melee_current_id == "smash_down":
+		collision_extra.disabled = false
+		hitbox_extra.monitorable = true
+		hitbox_extra.monitoring = true
+		decoration_collision_extra_particles.visible = true
+		decoration_collision_extra_particles.set_state(true)
+	
+	else:
+		collision_extra.disabled = true
+		hitbox_extra.monitorable = false
+		hitbox_extra.monitoring = false
+		decoration_collision_extra_particles.visible = false
+		decoration_collision_extra_particles.set_state(false)
+	
+	await get_tree().create_timer(0.05, true).timeout
+	
+	if attack_melee_current_id == "smash_down":
+		collision_extra.disabled = false
+		hitbox_extra.monitorable = true
+		hitbox_extra.monitoring = true
+		decoration_collision_extra_particles.visible = true
+		decoration_collision_extra_particles.set_state(true)
+	
+	else:
+		collision_extra.disabled = true
+		hitbox_extra.monitorable = false
+		hitbox_extra.monitoring = false
+		decoration_collision_extra_particles.visible = false
+		decoration_collision_extra_particles.set_state(false)
+	
+	await get_tree().create_timer(0.05, true).timeout
+	
+	if attack_melee_current_id == "smash_down":
+		collision_extra.disabled = false
+		hitbox_extra.monitorable = true
+		hitbox_extra.monitoring = true
+		decoration_collision_extra_particles.visible = true
+		decoration_collision_extra_particles.set_state(true)
+	
+	else:
+		collision_extra.disabled = true
+		hitbox_extra.monitorable = false
+		hitbox_extra.monitoring = false
+		decoration_collision_extra_particles.visible = false
+		decoration_collision_extra_particles.set_state(false)
 
 func stop_attack_melee():
 	decoration_collision_extra_particles.set_state(false)
@@ -1750,8 +1809,14 @@ var attack_melee_current_id : String = "none"
 var attack_melee_damage_value : int = 25 # This value is often changed right before an attack.
 
 func handle_attack_melee(): # The word "handle" refers to a function being executed every frame.
+	#if attack_melee_current_id == "smash_down" : modulate = Color.BLUE
+	#else : modulate = Color.RED
+	
 	if Globals.level_time_seconds < 4 : return
 	
+	#if not Input.is_action_pressed("attack_main") : return
+	
+	# Touch controls exception - [START]
 	if not Globals.mobile_touch_controls_active:
 		if Input.is_action_just_pressed("attack_main"):
 			if block_movement : return
@@ -1771,13 +1836,36 @@ func handle_attack_melee(): # The word "handle" refers to a function being execu
 		
 		attack_melee_hitbox.scale.x = Globals.player_direction_x_active
 		attack_melee_decoration_collision_particles.visible = attack_melee_active and timer_windup.time_left == 0.0 and timer_end_attack_melee.time_left > 0.0 # Will be true if the windup timer is finished and the attack timer is active.
+	# Touch controls exception - [END]
+	
+	#if attack_melee_active:
+		#modulate = Color.RED
+	#else:
+		#modulate = Color.BLUE
 	
 	if not attack_melee_active : return
 	
-	if attack_melee_current_id != "smash_down":
-		hitbox_extra.monitorable = false
-		hitbox_extra.monitoring = false
-		decoration_collision_extra_particles.visible = false
+	# Extra collision:
+	if hitbox_extra.monitoring:
+		for entity in hitbox_extra.get_overlapping_areas():
+			if not Globals.is_node_valid_entity(entity) : continue
+			
+			var target : Node = entity.get_parent()
+			
+			if not "invulnerable" in target : continue
+			if not "is_ready" in target : continue
+			
+			if not target.invulnerable and target.is_ready:
+				attack_melee_hit(target, 0.25, Vector2(250, 500), 1.0, 10)
+				
+				hitbox_extra.monitorable = false
+				hitbox_extra.monitoring = false
+				decoration_collision_extra_particles.visible = false
+	
+	#if attack_melee_current_id != "smash_down":
+		#hitbox_extra.monitorable = false
+		#hitbox_extra.monitoring = false
+		#decoration_collision_extra_particles.visible = false
 	
 	if attack_melee_current_id == "smash_down" and not sprite.is_playing():
 		if Input.is_action_pressed("attack_main"):
@@ -1793,6 +1881,7 @@ func handle_attack_melee(): # The word "handle" refers to a function being execu
 		if Input.is_action_pressed("attack_main"):
 			if block_movement : return
 			sprite.play("spin_down")
+		
 		else:
 			#Globals.spawn_message_object(str("attack_melee_current_id was set to 'spin_down_ender' (changed from %s)." % attack_melee_current_id), World, position + Vector2(0, -400))
 			attack_melee_current_id = "spin_down_ender"
@@ -1809,25 +1898,8 @@ func handle_attack_melee(): # The word "handle" refers to a function being execu
 			timer_windup.start()
 			timer_block_attack_melee.start()
 			timer_end_attack_melee.start()
-	
-	# Extra collision:
-	if hitbox_extra.monitoring:
-		for entity in hitbox_extra.get_overlapping_areas():
-			if not hitbox_extra.monitoring : return
 			
-			if not Globals.is_node_valid_entity(entity) : continue
-			
-			var target : Node = entity.get_parent()
-			
-			if not "invulnerable" in target : continue
-			if not "is_ready" in target : continue
-			
-			if not target.invulnerable and target.is_ready:
-				attack_melee_hit(target, 0.25, Vector2(250, 500), 1.0, 10)
-			
-			hitbox_extra.monitorable = false
-			hitbox_extra.monitoring = false
-			decoration_collision_extra_particles.visible = false
+			decoration_collision_extra_particles.set_state(false)
 	
 	# Regular collision:
 	if attack_melee_hitbox.monitoring:
@@ -1850,15 +1922,17 @@ func handle_attack_melee(): # The word "handle" refers to a function being execu
 						# Handle the short kick at the start of smash down.
 						attack_melee_hit(target, 0.3, Vector2(600, -350), 0.85, 25)
 						if not target.invulnerable and target.is_ready and not target.dead:
-							Globals.spawn_scenes(Globals.World, Globals.scene_effect_hit_enemy, 1, position + Vector2(Globals.player_direction_x_active * 96, 0), 4, Color.RED, Vector2(-0.75, -0.75), 10)
-							Globals.spawn_scenes(Globals.World, Globals.scene_effect_oneShot_enemy, 1, position + Vector2(Globals.player_direction_x_active * 96, 0), 4, Color.BLUE, Vector2(-0.75, -0.75), 10)
-							sfx_manager.sfx_play(Globals.sfx_slash, 1, randf_range(0.85, 1.15))
+							if "hittable" in target and target.hittable:
+								Globals.spawn_scenes(Globals.World, Globals.scene_effect_hit_enemy, 1, position + Vector2(Globals.player_direction_x_active * 96, 0), 4, Color.RED, Vector2(-0.75, -0.75), 10)
+								Globals.spawn_scenes(Globals.World, Globals.scene_effect_oneShot_enemy, 1, position + Vector2(Globals.player_direction_x_active * 96, 0), 4, Color.BLUE, Vector2(-0.75, -0.75), 10)
+								sfx_manager.sfx_play(Globals.sfx_slash, 1, randf_range(0.85, 1.15))
 					
 					else:
 						attack_melee_hit(target, 0.3, Vector2(600, -350), 0.85, 40)
 						if not target.invulnerable and target.is_ready and not target.dead:
-							Globals.spawn_scenes(Globals.World, Globals.scene_effect_hit_enemy, 1, position + Vector2(Globals.player_direction_x_active * 64, 32), 4, Color.RED, Vector2(-0.75, -0.75), 10)
-							Globals.spawn_scenes(Globals.World, Globals.scene_effect_oneShot_enemy, 1, position + Vector2(Globals.player_direction_x_active * 64, 32), 4, Color.BLUE, Vector2(-0.75, -0.75), 10)
+							if "hittable" in target and target.hittable:
+								Globals.spawn_scenes(Globals.World, Globals.scene_effect_hit_enemy, 1, position + Vector2(Globals.player_direction_x_active * 64, 32), 4, Color.RED, Vector2(-0.75, -0.75), 10)
+								Globals.spawn_scenes(Globals.World, Globals.scene_effect_oneShot_enemy, 1, position + Vector2(Globals.player_direction_x_active * 64, 32), 4, Color.BLUE, Vector2(-0.75, -0.75), 10)
 				
 				elif attack_melee_current_id == "spin_down":
 					attack_melee_hit(target, 0.1, Vector2(100, -100), 0.85, randi_range(25, 30))
@@ -1874,6 +1948,7 @@ func attack_melee_hit(target : Node, freeze_duration : float = 0.25, add_velocit
 	#Globals.spawn_message_object(str(timer_block_attack_melee.time_left), World, position + Vector2(200, -0))
 	
 	if not is_instance_valid(target) : return
+	if "hittable" in target and not target.hittable : return
 	
 	var hit_pos : Vector2
 	hit_pos = (target.position + position) / 2 + Vector2(randi_range(-4, 4) + 24 * Globals.player_direction_x_active, randi_range(-12, 12))
@@ -1896,10 +1971,11 @@ func attack_melee_hit(target : Node, freeze_duration : float = 0.25, add_velocit
 		target.attack_melee_block_movement = true
 	
 	target.modulate = Color.RED
+	if "sprite" in target : target.sprite.modulate = Color.RED
+	
+	target.handle_hit(self, f_damage_value)
 	
 	if target.entity_type == "enemy" or target.entity_type == "box" or target.can_move:
-		target.handle_hit(self, f_damage_value)
-		
 		if Globals.get_random_bool(20) : Globals.spawn_scenes(Globals.World, Globals.scene_particle_star, 1, hit_pos, 4, Color.BLUE, Vector2(0, 0), 10)
 		if Globals.get_random_bool(20) : Globals.spawn_scenes(Globals.World, Globals.scene_particle_special, 1, hit_pos, 4, Color.BLUE, Vector2(0, 0), 10)
 		if Globals.get_random_bool(20) : Globals.spawn_scenes(Globals.World, Globals.scene_particle_special2, 1, hit_pos, 4, Color.BLUE, Vector2(0, 0), 10)
@@ -1978,10 +2054,27 @@ func set_hitbox(state : bool = true):
 
 
 func debug_info():
-	#print(str(Engine.get_frames_per_second()))
 	if Globals.gameState_debug or Globals.debug_mode:
 		#Globals.smo(Globals.get_node_count("entity"))
-		if Globals.weapon_secondary == "none" : Globals.weapon_secondary = "tie_charged"
+		#print(str(Engine.get_frames_per_second()))
+		if Globals.weapon_secondary == "none" : Globals.weapon_secondary = "res://Projectiles/tie_charged.tscn"
+		
+		if Input.is_action_pressed("alt"):
+			if Globals.get_random_bool(10):
+				var number_active_entities : int = 0
+				for entity in Globals.get_nodes("entity"):
+					#print(entity.entity_name, " ", entity.active, " ", entity.is_in_group("level_object"))
+					if entity.active:
+						number_active_entities += 1
+				
+				Globals.smo(str("ACTIVE ENTITY COUNT: ", number_active_entities), randf_range(0.75, 1))
+				await Globals.await_timer(0.5)
+				Globals.smo(str("LEVEL OBJECT COUNT: ", Globals.get_node_count("level_object")), 1.0, self, Vector2(0, 256))
+			
+			#if not World.rl_force_disable:
+				#Globals.smo(str(Globals.World.rl_l_current_level_enemy_filepath).replace("[", "(").replace("]", ")").replace("res://Enemies/", ""), 1, Globals.World, Vector2(0, 0), Vector2(-0.33, -0.33))
+				#Globals.smo(str(Globals.World.rl_l_current_level_collectible_filepath).replace("[", "(").replace("]", ")").replace("res://Collectibles/", ""), 1, Globals.World, Vector2(32, -128), Vector2(-0.33, -0.33))
+				#Globals.smo(str(Globals.World.rl_l_current_level_box_filepath).replace("[", "(").replace("]", ")").replace("res://Boxes/", ""), 1, Globals.World, Vector2(64, -256), Vector2(-0.33, -0.33))
 
 
 func on_refreshed0_5():
@@ -2006,13 +2099,18 @@ func on_refreshed1_0():
 			sprite.position = sprite_start_pos
 	
 	#print(Globals.get_node_count("level_exit"))
-	if velocity.y > 4000:
-		#Globals.level_finished.emit()
-		#Globals.exit_activated.emit()
-		if Globals.get_node_count("level_exit") > 0:
-			#get_tree().get_first_node_in_group("level_exit").activate()
-			Globals.level_finished.emit()
-			Globals.exit_activated.emit()
+	if velocity.y > 4000 and not Globals.World.level_finished:
+		if Globals.World.is_ready and Globals.level_time_seconds > 15:
+			#Globals.level_finished.emit()
+			#Globals.exit_activated.emit()
+			if Globals.get_node_count("level_exit") > 0:
+				Globals.World.level_finished = true
+				#get_tree().get_first_node_in_group("level_exit").activate()
+				Globals.level_finished.emit()
+				Globals.exit_activated.emit()
+			else:
+				Globals.World.level_finished = true
+				Globals.change_main_scene(load("res://Levels/rl_glades.tscn"))
 	
 	#if Globals.get_random_bool(5):
 		#Globals.smo(str(Globals.get_entity_count()), 2, World, position, Vector2(12, 12))
@@ -2028,6 +2126,26 @@ func on_refreshed1_0():
 
 func on_refreshed2_0():
 	pass
+	
+	#for x in Globals.get_nodes("entity"):
+		#if Globals.get_random_bool(100) : print("DELETED: ", x.scene_file_path) ; x.queue_free()
 
 func on_refreshed4_0():
 	if not dash_active : can_dash = true
+	
+	Globals.gameState_roguelord = true
+	
+	if Globals.get_random_bool(1) : Globals.message("Try HOLDING either UP or DOWN while using your secondary attack (RMB or V), to use the projectile's alternative forms!")
+	elif Globals.get_random_bool(1) : Globals.message("You can SPIN your main weapon (the blue tie), by HOLDING the button (LMB or X) for a few seconds at the start of your attack chain. This attack can even be used on the portals, to make them open faster!")
+	
+	
+	if Globals.World.is_ready and Globals.level_time_seconds > 15:
+		var l_entity_unique_number : Array = []
+		for entity in get_tree().get_nodes_in_group("entity"):
+			if "unique_number" in entity:
+				if entity.unique_number == -1 : continue
+				
+				if entity.unique_number in l_entity_unique_number : entity.queue_free()
+				else : l_entity_unique_number.append(entity.unique_number)
+				#print(entity.unique_number)
+				#print(l_entity_unique_number)

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cm7pwg4vo8gbc"]
+[gd_scene load_steps=5 format=3 uid="uid://cm7pwg4vo8gbc"]
 
 [ext_resource type="Script" uid="uid://cxdq00t3arbj6" path="res://Other/Scenes/message_object.gd" id="1_20757"]
 [ext_resource type="PackedScene" uid="uid://iqc2mtwkiuud" path="res://Other/Scenes/User Interface/Text Manager/text_manager.tscn" id="1_kvqn5"]
 [ext_resource type="PackedScene" uid="uid://cd1ras6qhwjqa" path="res://Other/Scenes/animation_all.tscn" id="2_rbxiv"]
+[ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="3_yh4dr"]
 
 [node name="message_object" type="Node2D" groups=["message_object"]]
 z_index = 999
@@ -25,6 +26,7 @@ cooldown_next_character = 0.01
 character_anim_speed_scale = 8.0
 character_anim_backwards = true
 character_bg_simple = true
+character_theme = ExtResource("3_yh4dr")
 
 [node name="animation_all" parent="." instance=ExtResource("2_rbxiv")]
 speed_scale = 4.0

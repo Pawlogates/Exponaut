@@ -77,9 +77,6 @@ func _ready() -> void:
 		#character["theme_override_font_sizes/normal_font_size"] = 28
 		custom_minimum_size.x = 20
 	
-	if Globals.debug_mode:
-		if is_instance_valid(bg) : bg.color = Globals.l_color_all.pick_random()
-	
 	#if character.text == "m" or character.text == "C":
 		#custom_minimum_size.x = 28
 	#elif character.text == "w":
@@ -101,14 +98,22 @@ func _ready() -> void:
 	
 	#if not character["theme_override_font_sizes/normal_font_size"] == 46 and not character.text.is_valid_int():
 	
-	if character.text in ["l"] : custom_minimum_size.x = 8
-	elif character.text in ["i", "t", "r"] : custom_minimum_size.x = 10
-	elif character.text in ["d", "k", "n", "e", "c"] : custom_minimum_size.x = 12
-	elif character.text in ["o", "a", "g", "p", "s", "h"] : custom_minimum_size.x = 14
-	elif character.text in ["m", "n", "w"] : custom_minimum_size.x = 18
+	if character.text in ["l"] : custom_minimum_size.x = 10
+	elif character.text in ["d", "k", "c", "x", "v", "t", "i", "j"] : custom_minimum_size.x = 12
+	elif character.text in ["o", "g", "p", "s", "h", "r"] : custom_minimum_size.x = 14
+	elif character.text in ["u", "n", "e", "a", "s"] : custom_minimum_size.x = 16
+	elif character.text in ["m", "w"] : custom_minimum_size.x = 22
+	elif character.text in ["R", "B", "L", "Q", "S", "O", "E", "C"] : custom_minimum_size.x = 14
+	elif character.text in ["M"] : custom_minimum_size.x = 18
 	
 	#custom_minimum_size.y = 28
 	#custom_maximum_size.y = 28
+	
+	await Globals.await_timer(1.0)
+	
+	if Globals.debug_mode:
+		if is_instance_valid(bg) : bg.color = Globals.l_color_all.pick_random()
+		if is_instance_valid(bg) : bg.size = size
 
 func _process(delta: float) -> void:
 	if removable:

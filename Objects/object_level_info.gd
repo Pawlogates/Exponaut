@@ -1,6 +1,6 @@
 extends Control
 
-@onready var icon_level_completion_state: Node2D = $icon_level_completion_state
+@onready var icon_level_completion_state: Node2D = $level_info/icon_level_completion_state
 @onready var animation_level_info: AnimationPlayer = $animation_level_info
 @onready var fill: ColorRect = $level_info/fill
 
@@ -38,7 +38,7 @@ func _ready() -> void:
 	for segment in level_displayedName_segmented:
 		segment[0] = segment[0].to_upper()
 		level_displayedName += segment
-		level_displayedName + " "
+		level_displayedName += " "
 	
 	if level_id != "random":
 		if SaveData.get("info_"+level_id) == null : queue_free() ; return
@@ -73,7 +73,7 @@ func _ready() -> void:
 			%icon_levelAllCollectiblesCollected.visible = true
 			%unbeaten_label.visible = false
 	
-	label_level_info.z_index += 25 * randi_range(0, 100)
+	label_level_info.z_index += 10 * randi_range(1, 100)
 	
 	animation_level_info.play("fadeIn_info")
 

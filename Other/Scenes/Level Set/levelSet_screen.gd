@@ -66,11 +66,11 @@ func _ready():
 
 
 func place_level_icons(f_levelSet_id):
-	if levelSet_id == "none":
+	if f_levelSet_id == "none":
 		Globals.levelSet_id = "all"
-		levelSet_id = "all"
+		f_levelSet_id = "all"
 	
-	if levelSet_id == "all":
+	if f_levelSet_id == "all":
 		for level_filename in Globals.get_files("res://Levels"):
 			var level_icon = Globals.scene_levelSet_level_icon.instantiate()
 			level_icon.level_number = -1
@@ -79,7 +79,7 @@ func place_level_icons(f_levelSet_id):
 			$level_icon_container.add_child(level_icon)
 	
 	else:
-		for level_number in range(1, SaveData.get("info_" + levelSet_id)[1] + 1):
+		for level_number in range(1, SaveData.get("info_" + f_levelSet_id)[1] + 1):
 			var level_icon = Globals.scene_levelSet_level_icon.instantiate()
 			level_icon.level_number = level_number
 			$level_icon_container.add_child(level_icon)

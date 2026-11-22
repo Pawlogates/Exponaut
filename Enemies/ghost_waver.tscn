@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://q2qs8i8y1ohx"]
+
+[ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_s3hrd"]
+[ext_resource type="SpriteFrames" uid="uid://bixi26pqj0kom" path="res://Assets/Graphics/sprites/packed/enemies/enemy_ghost.tres" id="2_qmlsr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdeh8"]
+size = Vector2(62, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mpujj"]
+size = Vector2(32, 32)
+
+[node name="ghost_waver" instance=ExtResource("1_s3hrd")]
+texture_filter = 3
+collision_layer = 0
+collectable = false
+hittable = true
+score_value = 75
+movement_type = "wave_x"
+speed = 200
+jump_velocity_y = -1000
+fall_speed = 200
+family = "enemy"
+damage_to_entity = true
+damage_to_player = true
+pushable_by_entity = false
+pushable_by_player = false
+can_move = true
+ignore_collision = true
+spawn_entity_family_copy_entity = true
+on_death_delete_instantly = true
+t1_cooldown = 4.0
+t_trigger_jump = 1
+start_animation = "none"
+can_change_sprite_anim = true
+entity_name = "ghost_waver"
+entity_type = "enemy"
+
+[node name="sprite" parent="." index="1"]
+sprite_frames = ExtResource("2_qmlsr")
+animation = &"walk"
+frame_progress = 0.400587
+
+[node name="collision_main" parent="." index="2"]
+shape = SubResource("RectangleShape2D_hdeh8")
+
+[node name="collision_hitbox" parent="hitbox" index="0"]
+shape = SubResource("RectangleShape2D_mpujj")
+
+[node name="Label" type="Label" parent="." index="21"]
+offset_right = 40.0
+offset_bottom = 22.3333

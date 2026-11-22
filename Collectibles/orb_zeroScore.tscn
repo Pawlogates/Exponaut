@@ -6,6 +6,11 @@
 [node name="orb_zeroScore" instance=ExtResource("1_sofbr")]
 scale = Vector2(0.75, 0.75)
 score_value = 0
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
+damage_to_entity_contact = false
+damage_to_player_contact = false
 on_collected_anim_name = "none"
 on_collected_effect_thrownAway = true
 sfx_self_collected_filepath = "uid://d4hytvyyjnlug"

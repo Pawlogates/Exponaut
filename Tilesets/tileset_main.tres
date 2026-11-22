@@ -1026,12 +1026,15 @@ texture_region_size = Vector2i(64, 64)
 2:19/1/modulate = Color(0.560955, 0.560955, 0.560955, 1)
 2:19/2 = 2
 2:19/2/modulate = Color(0.237539, 0.237539, 0.237539, 1)
-6:13/next_alternative_id = 3
+6:13/next_alternative_id = 4
 6:13/0 = 0
 6:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 6:13/1 = 1
 6:13/2 = 2
 6:13/2/modulate = Color(0.703808, 0.703808, 0.703808, 1)
+6:13/3 = 3
+6:13/3/modulate = Color(0.703808, 0.703808, 0.703808, 1)
+6:13/3/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 6:10/next_alternative_id = 3
 6:10/0 = 0
 6:10/1 = 1
@@ -3496,18 +3499,26 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o10gl"]
 shader = ExtResource("8_wnv5j")
 shader_parameter/hue_value = 0.0
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2nitv"]
 shader = ExtResource("8_wnv5j")
 shader_parameter/hue_value = 0.0
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ry4i"]
 shader = ExtResource("8_wnv5j")
 shader_parameter/hue_value = 0.0
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r8elh"]
 shader = ExtResource("8_wnv5j")
 shader_parameter/hue_value = 0.0
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ahahn"]
 resource_name = "decorations2"

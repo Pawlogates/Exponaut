@@ -28,11 +28,11 @@ extends CanvasLayer
 @onready var th_back : TextureRect = lh_back.get_child(0)
 @onready var th_back2 : TextureRect = lh_back2.get_child(0)
 
-@onready var l_main_edge_top : ParallaxLayer = $bg_main_edge_top/layer
-@onready var l_front_edge_top : ParallaxLayer = $bg_front_edge_top/layer
-@onready var l_front2_edge_top : ParallaxLayer = $bg_front2_edge_top/layer
-@onready var l_back_edge_top : ParallaxLayer = $bg_back_edge_top/layer
-@onready var l_back2_edge_top : ParallaxLayer = $bg_back2_edge_top/layer
+@onready var l_main_edge_top : ParallaxLayer = get_node_or_null("bg_main_edge_top/layer")
+@onready var l_front_edge_top : ParallaxLayer = get_node_or_null("bg_front_edge_top/layer")
+@onready var l_front2_edge_top : ParallaxLayer = get_node_or_null("bg_front2_edge_top/layer")
+@onready var l_back_edge_top : ParallaxLayer = get_node_or_null("bg_back_edge_top/layer")
+@onready var l_back2_edge_top : ParallaxLayer = get_node_or_null("bg_back2_edge_top/layer")
 
 #@onready var t_main_edge_top : TextureRect = l_main_edge_top.get_child(0)
 #@onready var t_front_edge_top : TextureRect = l_front_edge_top.get_child(0)
@@ -108,7 +108,7 @@ var first_time : bool = true
 @export var randomize_texture_filepath_all : bool = false
 
 @export var layer_all_modulate : Color = Color(1, 1, 1, 1)
-@export var layer_all_add_modulate : Color = Color(0, 0, 0, 0)
+@export var layer_all_add_modulate : Color = Color(-0.5, -0.5, -0.5, 0)
 
 
 # Called when the node enters the scene tree for the first time.
@@ -223,13 +223,15 @@ func on_trigger_bg_change_entered():
 		for trigger in get_tree().get_nodes_in_group("trigger_bg_change"):
 			trigger.modulate = Color.PURPLE
 	
-	await get_tree().create_timer(0.25, true).timeout
+	if is_inside_tree() : await get_tree().create_timer(0.25, true).timeout
+	if not is_inside_tree() : return
 	bg_update_texture_filepath()
 	bg_update_other()
 	bg_fade_active = true
 	for trigger in get_tree().get_nodes_in_group("trigger_bg_change"):
 		trigger.modulate = Color.GREEN
-	await get_tree().create_timer(4, true).timeout
+	if is_inside_tree() : await get_tree().create_timer(4, true).timeout
+	if not is_inside_tree() : return
 	bg_fade_active = false
 	for trigger in get_tree().get_nodes_in_group("trigger_bg_change"):
 		trigger.modulate = Color.WHITE

@@ -11,7 +11,6 @@ movement_type = "move_x"
 speed = 1500
 acceleration = 750
 family = "enemy"
-damage_from_entity = true
 can_move = true
 can_move_y = false
 ignore_gravity = false
@@ -33,7 +32,7 @@ text_anim_speed_scale = 4.0
 text_anim_backwards = true
 text_next_character_cooldown = 0.5
 text_add_pos = Vector2(0, 0)
-tie_add_modulate = Color(0.255659, 0.255659, 0.255659, 1)
+tie_add_modulate = Color(0.111197, 0.111197, 0.111197, 1)
 entity_name = "bomb"
 entity_type = "projectile"
 

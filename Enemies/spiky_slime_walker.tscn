@@ -511,6 +511,7 @@ score_value = 100
 movement_type = "move_x"
 speed = 100
 family = "enemy"
+damage_from_entity = true
 damage_from_player = true
 damage_to_entity = true
 damage_to_player = true

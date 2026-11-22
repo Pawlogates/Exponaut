@@ -1,0 +1,97 @@
+[gd_scene load_steps=15 format=3 uid="uid://beqnnbshjtsru"]
+
+[ext_resource type="Script" uid="uid://8kfujfs6mg0x" path="res://Other/Effects/teleport_beam.gd" id="1_ebtpn"]
+[ext_resource type="PackedScene" uid="uid://cd1ras6qhwjqa" path="res://Other/Scenes/animation_all.tscn" id="1_mexih"]
+[ext_resource type="PackedScene" uid="uid://wy6nwo2heb78" path="res://Objects/Decorations/shadow_line.tscn" id="1_pn8cd"]
+[ext_resource type="AnimationLibrary" uid="uid://c0m65pn4posn8" path="res://Other/Animations/color.tres" id="2_pqd2n"]
+[ext_resource type="AnimationLibrary" uid="uid://hcdta174ln3f" path="res://Other/Animations/gear.tres" id="3_pn8cd"]
+[ext_resource type="AnimationLibrary" uid="uid://dti27low163p0" path="res://Other/Animations/general.tres" id="4_ebtpn"]
+[ext_resource type="AnimationLibrary" uid="uid://dggd8m0xy5yoj" path="res://Other/Animations/other_color.tres" id="5_g6a2w"]
+[ext_resource type="AnimationLibrary" uid="uid://wsw4glmskd6a" path="res://Other/Animations/other_general.tres" id="6_jjy7b"]
+[ext_resource type="AnimationLibrary" uid="uid://doy81j8yk4nnp" path="res://Other/Animations/player_sprite_color.tres" id="7_r7f3d"]
+[ext_resource type="AnimationLibrary" uid="uid://dtj0w3l6ivshu" path="res://Other/Animations/player_sprite_general.tres" id="8_c6d4y"]
+[ext_resource type="AnimationLibrary" uid="uid://oqwyjsjb12x8" path="res://Other/Animations/ui.tres" id="9_a3x2d"]
+[ext_resource type="PackedScene" uid="uid://dgb361xj37pqy" path="res://Other/Scenes/sfx_manager.tscn" id="12_g6a2w"]
+
+[sub_resource type="Animation" id="Animation_kwa3i"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.01, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sudnu"]
+_data = {
+&"RESET": SubResource("Animation_kwa3i")
+}
+
+[node name="effect_teleport_beam" type="Node2D"]
+process_mode = 3
+visible = false
+z_index = 501
+script = ExtResource("1_ebtpn")
+
+[node name="root" type="Node2D" parent="."]
+
+[node name="beam" type="Node2D" parent="root"]
+
+[node name="rect" type="ColorRect" parent="root/beam"]
+offset_left = -512.0
+offset_top = -2048.0
+offset_right = 512.0
+offset_bottom = 2048.0
+
+[node name="shadow2" parent="root/beam/rect" instance=ExtResource("1_pn8cd")]
+modulate = Color(1, 1, 1, 0.65098)
+layout_mode = 0
+offset_left = -512.0
+offset_top = 2080.0
+offset_right = -512.0
+offset_bottom = 2080.0
+rotation = -1.5708
+scale = Vector2(20, 12)
+
+[node name="shadow3" parent="root/beam/rect" instance=ExtResource("1_pn8cd")]
+modulate = Color(1, 1, 1, 0.65098)
+layout_mode = 0
+offset_left = 1536.0
+offset_top = 2112.0
+offset_right = 1536.0
+offset_bottom = 2112.0
+rotation = -1.5708
+scale = Vector2(20, -12)
+
+[node name="animation_all" parent="root/beam" instance=ExtResource("1_mexih")]
+libraries = {
+&"": SubResource("AnimationLibrary_sudnu"),
+&"color": ExtResource("2_pqd2n"),
+&"gear": ExtResource("3_pn8cd"),
+&"general": ExtResource("4_ebtpn"),
+&"other_color": ExtResource("5_g6a2w"),
+&"other_general": ExtResource("6_jjy7b"),
+&"player_sprite_color": ExtResource("7_r7f3d"),
+&"player_sprite_general": ExtResource("8_c6d4y"),
+&"ui": ExtResource("9_a3x2d")
+}
+autoplay = "general/scale_x_up"
+speed_scale = 2.0
+
+[node name="sfx_manager" parent="." instance=ExtResource("12_g6a2w")]

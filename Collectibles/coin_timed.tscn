@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://ck8hejss7023o"]
+[gd_scene load_steps=5 format=3 uid="uid://ck8hejss7023o"]
 
 [ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_bmcnr"]
 [ext_resource type="SpriteFrames" uid="uid://bamqicuy1s8xk" path="res://Assets/Graphics/sprites/packed/collectibles/coin.tres" id="2_syj8d"]
@@ -6,10 +6,17 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gymcb"]
 size = Vector2(32, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bmcnr"]
+size = Vector2(28, 28)
+
 [node name="coin_timed" instance=ExtResource("1_bmcnr")]
+hittable = true
+damage_from_entity = false
 damage_from_entity_contact = false
+damage_from_player = false
 damage_to_entity = true
 damage_to_entity_contact = false
+damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
 on_timeout_death = true
@@ -62,5 +69,5 @@ speed_scale = 2.0
 [node name="collision_main" parent="." index="2"]
 shape = SubResource("RectangleShape2D_gymcb")
 
-[node name="scan_stuck" parent="." index="21"]
-scale = Vector2(0.5, 0.5)
+[node name="collision_hitbox" parent="hitbox" index="0"]
+shape = SubResource("RectangleShape2D_bmcnr")

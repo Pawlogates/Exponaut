@@ -63,6 +63,7 @@ var bg_instant_offset = true
 
 # Randomized level: - [START]:
 @export var rl_force_disable : bool = false
+
 @export var rl_property_pickup_bool_quantity : int = 0
 @export var rl_property_pickup_int_float_quantity : int = 0
 @export var rl_property_pickup_Vector2_quantity : int = 0
@@ -73,6 +74,9 @@ var bg_instant_offset = true
 @export var rl_item_pickup_weapon_quantity : int = 0
 @export var rl_collectible_quantity : int = 0
 @export var rl_enemy_quantity : int = 0
+@export var rl_l_current_level_enemy_filepath : Array = []
+@export var rl_l_current_level_collectible_filepath : Array = []
+@export var rl_l_current_level_box_filepath : Array = []
 # Randomized level: - [START]:
 
 
@@ -146,6 +150,7 @@ var camera_effect_direction : Vector2 = Vector2(0, 0)
 @export var level_boundary_bottom : int = -1
 
 @export var level_size : Vector2 = Vector2(-1, -1)
+@export var level_size_tiles : Vector2 = Vector2(-1, -1)
 
 @export var is_nexus : bool = false
 
@@ -169,6 +174,15 @@ func _ready():
 	
 	level_filepath = scene_file_path
 	
+	if level_type == "debug":
+		Globals.gameState_debug = true
+		
+		debug_hide_screen_transitions = true
+		debug_force_camera_zoom = true
+		debug_force_camera_zoom_value = 0.75
+		Globals.camera_add_offset = Vector2(0, -128)
+		#Globals.reload_level_scene()
+	
 	if Globals.next_level_filepath != "none":
 		if level_filepath == Globals.next_level_filepath:
 			Globals.next_level_filepath = "none"
@@ -177,7 +191,10 @@ func _ready():
 	Globals.level_time_seconds = 0
 	
 	if Globals.is_list_null([level_boundary_left, level_boundary_top, level_boundary_right, level_boundary_bottom]):
-		var tileset_main_used_rect : Rect2i = tileset_main.get_used_rect()
+		var tileset_main_used_rect : Rect2i
+		if get_node_or_null("tileset_randomized_decoration") : tileset_main_used_rect = get_node("tileset_randomized_decoration").get_used_rect()
+		else : tileset_main_used_rect = tileset_main.get_used_rect()
+		
 		level_boundary_left = tileset_main_used_rect.position.x * 64
 		level_boundary_top = tileset_main_used_rect.position.y * 64
 		level_boundary_right = tileset_main_used_rect.size.x * 64 + level_boundary_left # its based off of a boundary that was arbitrarily increased by 64
@@ -185,10 +202,11 @@ func _ready():
 	
 	if not Globals.is_list_null([level_boundary_left, level_boundary_top, level_boundary_right, level_boundary_bottom]):
 		if level_size == Vector2(-1, -1) : level_size = Vector2(abs(level_boundary_right) + abs(level_boundary_left), abs(level_boundary_bottom) + abs(level_boundary_top))
+		if level_size_tiles == Vector2(-1, -1) : level_size_tiles = level_size / 64
 	
 	
-	print(level_boundary_left / 64, " ", level_boundary_right / 64)
-	print(level_boundary_top / 64, " ", level_boundary_bottom / 64)
+	print(int(level_boundary_left / 64), " ", int(level_boundary_right) / 64)
+	print(int(level_boundary_top / 64), " ", int(level_boundary_bottom) / 64)
 	
 	if abs(level_boundary_right) + abs(level_boundary_left) > 2400 and abs(level_boundary_bottom) + abs(level_boundary_top) > 1600:
 		camera_boundary_left = level_boundary_left - 32
@@ -197,32 +215,42 @@ func _ready():
 		camera_boundary_bottom = level_boundary_bottom + 32
 	
 	if Globals.gameState_roguelord and not rl_force_disable:
+		
+		#Globals.settings_level_object_active_range = 800
+		
 		if not is_nexus:
-			if abs(Globals.World.level_boundary_right) + abs(Globals.World.level_boundary_left) > 4800:
-				var level_exit : Node = load("res://Objects/level_exit.tscn").instantiate()
-				level_exit.position.x = randi_range(-256, 256)
-				level_exit.position.y = randi_range(-128, 128)
-				add_child(level_exit)
-				
-				rl_collectible_quantity = randi_range(4, 256)
-				rl_enemy_quantity = randi_range(1, 8)
-				rl_item_pickup_weapon_quantity = randi_range(0, 32)
-			
-			elif abs(Globals.World.level_boundary_right) + abs(Globals.World.level_boundary_left) > 2400:
-				rl_collectible_quantity = randi_range(2, 128)
-				rl_enemy_quantity = randi_range(1, 4)
-				rl_item_pickup_weapon_quantity = randi_range(0, 16)
-			
-			else:
+			if level_size_tiles.x < 32:
 				var randomized_level : Node = load("res://Other/Scenes/Random Decoration/randomized_level.tscn").instantiate()
 				add_child(randomized_level)
-				level_size *= randf_range(1, 2)
+				level_size *= randf_range(2, 8)
+				level_size_tiles *= randf_range(2, 8)
 				
-				rl_collectible_quantity = randi_range(1, 64)
-				rl_enemy_quantity = randi_range(1, 16)
-				rl_item_pickup_weapon_quantity = randi_range(0, 8)
+				var level_exit : Node
+				if Globals.get_random_bool(10) : level_exit = load("res://Objects/level_exit.tscn").instantiate()
+				else : level_exit = load("res://Objects/teleport_nexus.tscn").instantiate()
+				level_exit.position.x = randi_range(-640, 640)
+				level_exit.position.y = randi_range(-64, -320)
+				add_child(level_exit)
 			
-			rl_enemy_quantity = rl_enemy_quantity + Globals.player_level * 2
+			rl_l_current_level_enemy_filepath.append(Globals.get_file_random(["res://Enemies/"]))
+			for x in 10:
+				if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 40 + x))) : continue
+				rl_l_current_level_enemy_filepath.append(Globals.get_file_random(["res://Enemies/"]))
+			
+			rl_l_current_level_collectible_filepath.append(Globals.get_file_random(["res://Collectibles/"]))
+			for x in 10:
+				if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 20 + x))) : continue
+				rl_l_current_level_collectible_filepath.append(Globals.get_file_random(["res://Collectibles/"]))
+			
+			rl_l_current_level_box_filepath.append(Globals.get_file_random(["res://Boxes/"]))
+			for x in 10:
+				if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 10 + x))) : continue
+				rl_l_current_level_box_filepath.append(Globals.get_file_random(["res://Boxes/"]))
+			
+			
+			rl_enemy_quantity = randi_range(1 + (int(level_size_tiles.x / 10) + int(level_size_tiles.y / 20)), int(level_size_tiles.x / 40) + int(level_size_tiles.y / 20))
+			rl_collectible_quantity = int(rl_enemy_quantity * randf_range(1.0, 4.0))
+			rl_item_pickup_weapon_quantity = randi_range(4, 32)
 			
 			rl_property_pickup_bool_quantity = randi_range(0, 4)
 			rl_property_pickup_int_float_quantity = randi_range(0, 4)
@@ -230,6 +258,7 @@ func _ready():
 			rl_property_pickup_Array_quantity = randi_range(0, 4)
 			rl_property_pickup_range_int_float_quantity = randi_range(0, 4)
 			rl_property_pickup_range_vector2_quantity = randi_range(0, 4)
+	
 	
 	if not rl_force_disable:
 		if rl_collectible_quantity:
@@ -253,7 +282,7 @@ func _ready():
 		
 		if rl_item_pickup_weapon_quantity:
 			for pickup in range(rl_item_pickup_weapon_quantity):
-				if Globals.get_random_bool(75) : continue
+				if Globals.get_random_bool(25) : continue
 				Globals.spawn_scenes(self, load("res://Collectibles/random_item_weapon.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(1, 1) * -0.5, 1, ["on_spawn_delete_if_stuck"], [true])
 		
 		if rl_property_pickup_bool_quantity:
@@ -268,7 +297,7 @@ func _ready():
 	if Globals.debug_mode:
 		debug_hide_screen_transitions = true
 		debug_force_camera_zoom = true
-		debug_force_camera_zoom_value = 0.1
+		debug_force_camera_zoom_value = 0.25
 		debug_show_unloader_range = true
 	
 	
@@ -288,6 +317,11 @@ func _ready():
 	for node in Globals.get_nodes("loader_chunk") : node.queue_free()
 	
 	await Globals.await_timer(0.25)
+	
+	if Globals.gameState_roguelord and not rl_force_disable and not is_nexus:
+		for entity in Globals.get_nodes("entity"):
+			if Globals.get_random_bool(75) and not entity.is_in_group("rl_entity"):
+				entity.queue_free()
 	
 	Globals.level_collectibles = len(get_tree().get_nodes_in_group("collectible")) - len(get_tree().get_nodes_in_group("exclude_collected"))
 	
@@ -331,7 +365,7 @@ func _ready():
 	await Globals.await_timer(0.75)
 	
 	# CHUNK-BASED UNLOADING:
-	if Globals.get_node_count("entity") > Globals.settings_chunk_entity_threshold:
+	if Globals.get_node_count("level_object") > Globals.settings_chunk_entity_threshold:
 		var chunk_size : Vector2 = Vector2(2048, 2048)
 		for x in 24:
 			for y in 24:
@@ -392,7 +426,7 @@ func _ready():
 	
 	get_tree().paused = false
 	
-	Globals.level_score = 0
+	if not Globals.gameState_roguelord : Globals.level_score = 0
 	Globals.score_multiplier = 0
 	
 	Globals.combo_streak = 0
@@ -428,7 +462,7 @@ func _ready():
 	
 	get_tree().paused = false
 	
-	Globals.level_score = 0
+	if not Globals.gameState_roguelord : Globals.level_score = 0
 	Globals.combo_score = 0
 	Globals.combo_streak = 0
 	Globals.combo_tier = 0
@@ -601,6 +635,9 @@ func _ready():
 	if is_instance_valid(Globals.Player):
 		Player.block_movement_full = false
 		Player.velocity = Vector2(0, 0)
+		
+		Globals.spawn_scenes(Globals.World, load("res://Other/Effects/teleport_beam_rotating_multiple.tscn"), 1, Globals.player_position, 10, Color(0, 0, 0, 0), Vector2(-0.9, -0.9))
+		Globals.spawn_scenes(Globals.World, load("res://Other/Effects/teleport_beam_vertical.tscn"), 1, Globals.player_position, 10, Color(0, 0, 0, 0), Vector2(0, 0))
 	
 	Globals.set_mouse_mode(false)
 	
@@ -614,22 +651,27 @@ func _ready():
 		#Player.position.x += randi_range(-1000, 1000)
 		#Player.position.y += randi_range(-400, 100)
 	
-	await get_tree().create_timer(randf_range(4.0, 24.0), false).timeout
+	if is_inside_tree():
+		if Globals.debug_show_unloader_range:
+			await get_tree().create_timer(randf_range(6.0, 8.0), false).timeout
+		else:
+			await get_tree().create_timer(randf_range(1.0, 4.0), false).timeout
 	
 	Globals.debug_show_unloader_range = false
 	Globals.debug_force_camera_zoom = false
 	Globals.debug_force_camera_zoom_value = 1.0
 	Globals.debug_hide_screen_transitions = false
 	
-	if Globals.gameState_roguelord and not Globals.gameState_entityEditor:
-		await get_tree().create_timer(randf_range(24, 48 + Globals.player_level * 4), false).timeout
-		#Globals.reload_level_scene(false)
-		Globals.level_finished.emit()
-		Globals.exit_activated.emit()
+	if not is_nexus and not level_type == "debug":
+		if Globals.gameState_roguelord and not Globals.gameState_entityEditor:
+			await get_tree().create_timer(240 + randf_range(4, 60), false).timeout
+			#Globals.reload_level_scene(false)
+			Globals.level_finished.emit()
+			Globals.exit_activated.emit()
 
 
 #MAIN START
-func _physics_process(delta):
+func _physics_process(_delta):
 	#print(Globals.transition_triggered)
 	#if Input.is_action_just_pressed("alt"):
 		#SaveData.load_playerData(Globals.opposite_bool(Globals.transition_triggered))
@@ -649,16 +691,19 @@ func _physics_process(delta):
 	if is_instance_valid(label_level_time):
 		level_time = Time.get_ticks_msec() - level_start_time
 		Globals.level_time = level_time
-		level_time_seconds = level_time / 1000.0
+		level_time_seconds = int(level_time / 1000.0)
 		Globals.level_time_seconds = level_time_seconds
-		level_time_minutes = level_time_seconds / 60
+		level_time_minutes = int(level_time_seconds / 60)
 		Globals.level_time_minutes = level_time_minutes
 		
 		if level_time_seconds >= 100 : label_level_time.visible_characters = 9
 		elif level_time_seconds >= 10 : label_level_time.visible_characters = 8
 		else : label_level_time.visible_characters = 7
 		
-		label_level_time.text = str(level_time_seconds) + " : " + str(level_time - level_time_seconds * 1000) + "00000000000000000"
+		if not Globals.debug_mode:
+			label_level_time.text = str(level_time_seconds) + " : " + str(level_time - level_time_seconds * 1000) + "00000000000000000"
+		else:
+			label_level_time.text = str(Engine.get_frames_per_second())
 		
 		if level_time_seconds > 60 : label_level_time.modulate = Color.RED ; label_level_time.scale = Vector2(2, 2)
 		elif level_time_seconds > 45 : label_level_time.modulate = Color.PINK ; label_level_time.scale = Vector2(1.5, 1.5)
@@ -703,6 +748,7 @@ var level_completion_state : int = -1
 func on_level_finished():
 	if level_finished : return
 	if exit_activated : return
+	if Globals.level_time_seconds < 15 : return
 	
 	exit_activated = true
 	
@@ -746,7 +792,7 @@ func go_to_next_level():
 	
 	Globals.change_main_scene(next_level_filepath)
 	
-	Globals.level_score = 0
+	if not Globals.gameState_roguelord : Globals.level_score = 0
 	Globals.combo_score = 0
 	Globals.combo_tier = 1
 	Globals.collected_in_cycle = 0
@@ -1025,6 +1071,7 @@ func change_main_scene_menu_start():
 
 func retry_checkpoint():
 	await Overlay.animation("black_fade_in", 1, false, true)
+	if not is_inside_tree() : return
 	
 	if level_type == "overworld" : await SaveData.load_levelState(Globals.level_id)
 	elif level_type == "levelSet" : await SaveData.load_levelState(Globals.level_id, 1)
@@ -1038,11 +1085,13 @@ func retry_checkpoint():
 	Player.velocity = Vector2(0, 0)
 	
 	await get_tree().create_timer(0.25, false).timeout
+	if not is_inside_tree() : return
 	
 	Player.position = Player.last_checkpoint_pos
 	Player.velocity = Vector2(0, 0)
 	
 	await get_tree().create_timer(0.25, false).timeout
+	if not is_inside_tree() : return
 	
 	Player.block_movement_full = false
 	Player.position = Player.last_checkpoint_pos
@@ -1053,6 +1102,7 @@ func retry_checkpoint():
 	Overlay.animation("black_fade_out", 1, false, false)
 	
 	await get_tree().create_timer(1.05, false).timeout
+	if not is_inside_tree() : return
 	
 	Globals.player_respawned.emit()
 
@@ -1243,7 +1293,26 @@ func rl_spawn_scenes(scene_filepath : String, quantity : int = 1):
 		if rarity > 1 : new_scene_filepath = scene_filepath + str(rarity) + ".tscn"
 		else : new_scene_filepath = scene_filepath + ".tscn"
 		
-		Globals.spawn_scenes(self, new_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
+		#Globals.spawn_scenes(self, new_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
+		
+		for entity_scene_filepath in rl_l_current_level_enemy_filepath:
+			
+			if entity_scene_filepath == "res://Enemies/entity_randomized.tscn":
+				if Globals.get_random_bool(95) : continue
+			
+			var spawned_scenes : Array = await Globals.spawn_scenes(self, entity_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
+			for scene in spawned_scenes:
+				scene.add_to_group("rl_entity")
+		
+		for entity_scene_filepath in rl_l_current_level_collectible_filepath:
+			var spawned_scenes : Array = await Globals.spawn_scenes(self, entity_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
+			for scene in spawned_scenes:
+					scene.add_to_group("rl_entity")
+		
+		for entity_scene_filepath in rl_l_current_level_box_filepath:
+			var spawned_scenes : Array = await Globals.spawn_scenes(self, entity_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
+			for scene in spawned_scenes:
+				scene.add_to_group("rl_entity")
 
 
 func set_triggers_camera(state : bool = true):

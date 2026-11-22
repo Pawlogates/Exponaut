@@ -1,23 +1,26 @@
 extends Control
 
-@onready var icon: Sprite2D = $icon
+@onready var icon: AnimatedSprite2D = $sprite
 @onready var container_sell: VBoxContainer = $container_main/container_sell
 @onready var label_sell_reward: Label = $container_main/container_sell/label_sell_reward
 @onready var btn_sell: Button = $container_main/container_sell/btn_sell
 @onready var container_dismantle: VBoxContainer = $container_main/container_dismantle
 @onready var btn_dismantle: Button = $container_main/container_dismantle/btn_dismantle
 @onready var label_dismantle_reward: Label = $container_main/container_dismantle/label_dismantle_reward
-@onready var label_name: Label = $container_main/label_name
-@onready var menu_bg: Control = $menu_bg
+@onready var label_name: Label = $label_name
+@onready var hint_RMB: Label = $hint_RMB
+@onready var bg: Control = $bg
 @onready var container_main: Control = $container_main
+@onready var icon_animation_all: AnimationPlayer = $sprite/animation_all
+@onready var bg_animation_all: AnimationPlayer = $bg/animation_all
+@onready var sfx_manager: Node2D = $sfx_manager
 
 
-@export var item_name : String = "phaser"
+@export var item_filepath : String = "res://Collectibles/apple.tscn"
+@export var item_name : String = "apple"
 @export var item_durability : float = 100.0
 @export var item_level : int = 1
 @export var item_rarity : int = 1
-
-@export var icon_rect : Rect2 = Rect2(384.0, 640.0, 64, 64)
 
 
 var sell_reward : int = 9999
@@ -31,6 +34,19 @@ var hovered : bool = false # Should be true only if mouse is currently placed ov
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	icon.position = Vector2(64, 64)
+	
+	var temp_scene : Node = load(item_filepath).instantiate()
+	
+	add_child(temp_scene)
+	await Globals.await_timer(0.25)
+	if not is_instance_valid(temp_scene) : return
+	icon.sprite_frames = temp_scene.sprite.sprite_frames
+	await Globals.await_timer(0.25)
+	temp_scene.queue_free()
+	
+	item_name = item_filepath.replace("res://Projectiles/", "").replace("res://Collectibles/", "").replace("res://Boxes/", "").replace("res://Enemies/", "").replace(".tscn", "")
+	
 	label_name.text = str(item_name)
 	sell_reward = item_durability * item_level * (item_rarity * item_rarity)
 	label_sell_reward.text = str(sell_reward)
@@ -45,30 +61,34 @@ func _ready():
 	if item_rarity == 4 : icon.modulate = Color.MEDIUM_PURPLE
 	if item_rarity == 5 : icon.modulate = Color.GOLD
 	
-	if item_rarity == 1 : menu_bg.modulate = Color.WHITE
-	if item_rarity == 2 : menu_bg.modulate = Color.GREEN_YELLOW
-	if item_rarity == 3 : menu_bg.modulate = Color.SKY_BLUE
-	if item_rarity == 4 : menu_bg.modulate = Color.MEDIUM_PURPLE
-	if item_rarity == 5 : menu_bg.modulate = Color.GOLD
+	if item_rarity == 1 : bg.modulate = Color.WHITE
+	if item_rarity == 2 : bg.modulate = Color.GREEN_YELLOW
+	if item_rarity == 3 : bg.modulate = Color.SKY_BLUE
+	if item_rarity == 4 : bg.modulate = Color.MEDIUM_PURPLE
+	if item_rarity == 5 : bg.modulate = Color.GOLD
 
 func _process(delta):
 	if hovered:
-		label_name.modulate.a = move_toward(label_name.modulate.a, 1.0, delta)
+		label_name.modulate.a = move_toward(label_name.modulate.a, 1.0, delta * 2)
+		hint_RMB.modulate.a = move_toward(hint_RMB.modulate.a, 1.0, delta * 0.25)
 		
 		if Input.is_action_just_pressed("RMB"):
-			focused = true
+			if not focused:
+				focused = true
+				bg_animation_all.play("general/shake_slight")
+			else:
+				focused = false
+				bg_animation_all.stop()
 		
 		elif Input.is_action_just_pressed("LMB"):
-			if item_name in Globals.qs_list_weapon_name:
-				if item_rarity > 1 and FileAccess.file_exists("res://Projectiles/" + item_name + "_" + str(item_rarity) + ".tscn"):
-					Globals.weapon_secondary = item_name + "_" + str(item_rarity)
-				elif FileAccess.file_exists("res://Projectiles/" + item_name + ".tscn"):
-					Globals.weapon_secondary = item_name
-				
+			if FileAccess.file_exists(item_filepath):
+				Globals.weapon_secondary = item_filepath
+				sfx_manager.sfx_play(Globals.sfx_mechanical3)
 				Globals.spawn_message_object("Equipped: %s (press RMB or V to use it)." % Globals.weapon_secondary, 1.0, Overlay, Vector2(960, 540))
 	
 	else:
 		label_name.modulate.a = move_toward(label_name.modulate.a, 0.0, delta)
+		hint_RMB.modulate.a = move_toward(hint_RMB.modulate.a, 0.0, delta * 4)
 	
 	
 	if focused:
@@ -79,6 +99,30 @@ func _process(delta):
 
 func _on_mouse_entered() -> void:
 	hovered = true
+	
+	bg.outline_left.modulate -= Color.GREEN / 5
+	bg.outline_bottom.modulate -= Color.ORANGE_RED / 4
+	bg.outline_right.modulate -= Color.YELLOW / 3
+	bg.outline_top.modulate -= Color.GREEN / 2
+	#bg.outline_left.modulate *= 2
+	bg.fill.modulate.b -= 0.5
+	bg.fill.modulate *= 1.5
+	
+	icon_animation_all.speed_scale = 2
+	icon_animation_all.play("general/reflect_straight")
+	
+	sfx_manager.sfx_play(Globals.sfx_count)
 
 func _on_mouse_exited() -> void:
 	hovered = false
+	
+	bg.outline_left.modulate += Color.GREEN / 5
+	bg.outline_bottom.modulate += Color.ORANGE_RED / 4
+	bg.outline_right.modulate += Color.YELLOW / 3
+	bg.outline_top.modulate += Color.GREEN / 2
+	#bg.outline_left.modulate /= 2
+	bg.fill.modulate.b += 0.5
+	bg.fill.modulate /= 1.5
+	
+	icon_animation_all.speed_scale = 1
+	icon_animation_all.play_backwards("general/reflect_straight")

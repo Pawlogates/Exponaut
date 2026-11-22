@@ -11,6 +11,7 @@ var chunk_color : Color
 
 var master_node : Node
 
+var m_unique_number : int
 var m_scene_filepath : String
 var m_position : Vector2
 var m_velocity : Vector2
@@ -47,12 +48,16 @@ func on_screen_entered() -> void:
 	#Globals.set_pause(true)
 	
 	var new_master_node : Node = load(m_scene_filepath).instantiate()
-	if "position" in new_master_node : new_master_node.position.x = m_position.x
-	if "position" in new_master_node : new_master_node.position.y = m_position.y
-	if "velocity" in new_master_node : new_master_node.velocity.x = m_velocity.x
-	if "velocity" in new_master_node : new_master_node.velocity.y = m_velocity.y
-	if "start_pos" in new_master_node : new_master_node.start_pos.x = m_start_pos.x
-	if "start_pos" in new_master_node : new_master_node.start_pos.y = m_start_pos.y
+	if "unique_number" in new_master_node : new_master_node.unique_number = m_unique_number
+	if "position" in new_master_node:
+		new_master_node.position.x = m_position.x
+		new_master_node.position.y = m_position.y
+	if "velocity" in new_master_node:
+		new_master_node.velocity.x = m_velocity.x
+		new_master_node.velocity.y = m_velocity.y
+	if "start_pos" in new_master_node:
+		new_master_node.start_pos.x = m_start_pos.x
+		new_master_node.start_pos.y = m_start_pos.y
 	if "health_value" in new_master_node : new_master_node.health_value = m_health_value
 	if "dead" in new_master_node : new_master_node.dead = m_dead
 	if "collected" in new_master_node : new_master_node.collected = m_collected
@@ -107,6 +112,7 @@ func save():
 		"m_collected" : m_collected,
 		"m_destroyed" : m_destroyed,
 		"m_delete_on_load" : m_delete_on_load,
+		"m_unique_number" : m_unique_number
 	}
 	
 	return save_dict

@@ -11,11 +11,6 @@ make_black = false
 
 [node name="container_decoration" type="Node2D" parent="."]
 
-[node name="scan_visible" type="VisibleOnScreenNotifier2D" parent="."]
-visible = false
-scale = Vector2(4, 4)
-rect = Rect2(-400, -400, 800, 800)
-
 [node name="debug_marker" type="ColorRect" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
@@ -29,6 +24,3 @@ offset_bottom = 6.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.529412, 0.223529, 0, 1)
-
-[connection signal="screen_entered" from="scan_visible" to="." method="_on_scan_visible_screen_entered"]
-[connection signal="screen_exited" from="scan_visible" to="." method="_on_scan_visible_screen_exited"]

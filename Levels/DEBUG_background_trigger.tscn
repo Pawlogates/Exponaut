@@ -361,7 +361,6 @@ tile_set = SubResource("TileSet_8dv7h")
 [node name="trigger_positional" parent="." index="16" instance=ExtResource("104_7neyc")]
 scale = Vector2(32, 8)
 maxOffset_Y = -250
-zoomCamera = false
 
 [node name="trigger_bg_change" parent="." index="17" instance=ExtResource("105_ymepd")]
 position = Vector2(480, -416)

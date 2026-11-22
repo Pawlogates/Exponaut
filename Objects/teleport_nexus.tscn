@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://d20rl32qfy421"]
+[gd_scene load_steps=10 format=3 uid="uid://d20rl32qfy421"]
 
 [ext_resource type="Script" uid="uid://cdm6hvrd1x3xc" path="res://Scripts/level_exit.gd" id="1_clfyd"]
 [ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_kjshs"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://drbm0wuk71bi" path="res://Other/Scenes/scan_stuck.tscn" id="4_kjshs"]
 [ext_resource type="PackedScene" uid="uid://b2a845i4npe34" path="res://Other/Scenes/animation_general.tscn" id="5_3ku5a"]
 [ext_resource type="PackedScene" uid="uid://bgcgpxrksdo80" path="res://Other/Scenes/animation_gear.tscn" id="6_mbeos"]
+[ext_resource type="PackedScene" uid="uid://dgb361xj37pqy" path="res://Other/Scenes/sfx_manager.tscn" id="7_mbeos"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8h05s"]
 size = Vector2(32, 32)
@@ -13,6 +14,8 @@ size = Vector2(32, 32)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t2jqn"]
 shader = ExtResource("2_kjshs")
 shader_parameter/hue_value = 1.125
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [node name="teleporter_nexus" type="Area2D" groups=["level_exit"]]
 z_index = 1
@@ -184,5 +187,7 @@ autoplay = "loop_scale"
 [node name="animation_gear" parent="bg2/rotating_orbs" instance=ExtResource("6_mbeos")]
 autoplay = "rotate_back"
 speed_scale = -0.5
+
+[node name="sfx_manager" parent="." instance=ExtResource("7_mbeos")]
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

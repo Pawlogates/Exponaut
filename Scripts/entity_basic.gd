@@ -127,6 +127,9 @@ var direction_active_y = -1
 var velocity_last_x = 25
 var velocity_last_y = -25
 
+var last_health_value : int = -1
+
+
 var start_pos = Vector2(-1, -1) # If equal to Vector2(-1, -1), it will be assigned at _ready().
 var start_scale = Vector2(-1, -1)
 var sprite_start_modulate = Color(-1, -1, -1, -1)
@@ -134,6 +137,13 @@ var sprite_start_modulate = Color(-1, -1, -1, -1)
 var sprite_start_pos = Vector2(-1, -1)
 var sprite_start_scale = Vector2(-1, -1)
 var start_modulate = Color(-1, -1, -1, -1)
+
+var hitbox_start_pos : Vector2 = Vector2(-1, -1)
+var hitbox_start_size : Vector2 = Vector2(-1, -1)
+var hitbox_start_scale : Vector2 = Vector2(-1, -1)
+
+var start_health_value : int = -1
+
 
 var collected = false
 var dead = false
@@ -151,6 +161,7 @@ var only_visual = false
 var removable = false
 
 var always_active = false
+var instantly_active = false
 
 signal collected_majorCollectible_module
 signal collected_majorCollectible_key
@@ -184,6 +195,15 @@ var effect_collected_multiple_active = false
 var item_weapon_info : Array = ["none", -1.0, -1, -1]
 
 var never_unload : bool = false
+
+var times_collected : int = 0
+var times_hit : int = 0
+var times_killed : int = 0
+var times_entered : int = 0
+var times_collided : int = 0
+
+var level_time_on_spawn : int = -1
+var level_time_seconds_on_spawn : int = -1
 
 
 # Start of properties.
@@ -220,9 +240,9 @@ var never_unload : bool = false
 
 @export_enum("Player", "enemy", "none", "all") var family : String = "all"
 
-@export var damage_from_entity = false
+@export var damage_from_entity = true
 @export var damage_from_entity_contact = true # Only takes effect if "damage_from_entity" is true.
-@export var damage_from_player = false
+@export var damage_from_player = true
 @export var damage_from_player_contact = false
 
 @export var damage_to_entity = false
@@ -305,7 +325,7 @@ var never_unload : bool = false
 @export var on_floor_change_velocity = false
 @export var on_floor_change_velocity_x = true
 @export var on_floor_change_velocity_y = true
-@export var on_floor_change_velocity_value : Vector2 = Vector2(0, -250) # Disabled if equal to "-1".
+@export var on_floor_change_velocity_value : Vector2 = Vector2(500, -750) # Disabled if equal to "-1".
 @export var on_floor_change_velocity_multiplier = Vector2(0.5, 0.5)
 @export var on_floor_float = false
 @export var on_floor_death = false
@@ -352,6 +372,7 @@ var never_unload : bool = false
 @export var spawn_entity_add_scale_range_keep_equal : bool = true # If equal to "true", the entity's "scale.y" will copy its "scale.x".
 @export var spawn_entity_family_copy_entity : bool = false # Should be disabled if the entity spawns collectibles.
 @export var spawn_entity_direction_copy_entity : bool = false
+@export var spawn_entity_direction_active_x_copy_entity : bool = true
 @export var spawn_entity_add_z_index : int = 0
 
 @export var limit_spawn_entity_cooldown = false
@@ -389,10 +410,10 @@ var never_unload : bool = false
 @export var on_timeout_change_movement_type_cooldown = 2.5
 @export_enum("normal", "move_x", "move_y", "move_xy", "follow_player_x", "follow_player_y", "follow_player_xy", "follow_player_x_if_spotted", "follow_player_y_if_spotted", "follow_player_xy_if_spotted", "chase_player_x", "chase_player_y", "chase_player_xy", "chase_player_x_if_spotted", "chase_player_y_if_spotted", "chase_player_xy_if_spotted", "wave_x", "wave_y", "move_around_startPosition_x", "move_around_startPosition_y", "move_around_startPosition_xy", "move_around_startPosition_x_if_not_spotted", "move_around_startPosition_y_if_not_spotted", "move_around_startPosition_xy_if_not_spotted") var on_timeout_change_movement_type_name : String = "normal"
 
-@export var collidable_cooldown = 0.05
+@export var collidable_cooldown : float = 0.15
 
-@export var on_death_rotate_sprite : int = 0
-@export var on_death_rotate_sprite_range : Array = [-1, -1]
+@export var on_death_rotate_sprite : int = 160
+@export var on_death_rotate_sprite_range : Array = [-45, 45]
 @export var hittable_if_dead : bool = false
 
 # Behavior triggered on entity death:
@@ -463,6 +484,17 @@ var never_unload : bool = false
 @export var on_hit_spawn_entity3_cooldown = 0.5
 
 
+@export var spawned_scenes_instantly_active : bool = false
+
+@export var spawned_scenes_override_damage : bool = false
+@export var spawned_scenes_damage_to_player : bool = false # These have no effect if override is set to false.
+@export var spawned_scenes_damage_to_entity : bool = false
+@export var spawned_scenes_damage_from_player : bool = false
+@export var spawned_scenes_damage_from_entity : bool = false
+
+@export var spawned_scenes_add_pos : Vector2 = Vector2(0, 0)
+
+
 # Behavior triggered on entity spotting a "target" entity:
 @export var patrolling = false
 @export var patrolling_targets = ["Player"] # A valid target is a node with either a matching group name, entity_type or family.
@@ -471,6 +503,8 @@ var never_unload : bool = false
 
 @export_enum("Player", "enemy", "none", "all") var on_patrolling_spotted_spawn_entity_family: String = "enemy"
 @export var patrolling_change_direction_cooldown : float = 4.0
+@export var patrolling_on_target_lost_change_direction_x : bool = true
+@export var patrolling_on_target_lost_change_direction_x_value : int = 0
 @export var on_patrolling_show_text : bool = true
 
 @export var on_patrolling_spotted_jump : bool = false
@@ -639,11 +673,11 @@ var never_unload : bool = false
 @export var on_destroyed_block_movement : bool = false
 
 
-@export var on_collected_unlock_item_name : String = "none"
+@export var on_collected_unlock_item_filepath : String = "none"
 @export var on_collected_unlock_item_rarity : int = 0 # Rarity range is 0-4.
 @export var on_collected_unlock_item_level : int = 1
 @export var on_collected_unlock_item_durability : float = 100.0 # Durability of -1 means a permanent unlock.
-var unlock_item_info : Array = ["none", -1, -1, -1] # [item_name, item_rarity, item_level, item_durability]
+var unlock_item_info : Array = ["none", -1, -1, -1] # [item_filepath, item_rarity, item_level, item_durability]
 
 @export var on_collected_unlock_random_item_weapon : bool = false
 @export var item_text_message_copy_weapon_info : bool = false
@@ -786,6 +820,13 @@ var unlock_item_info : Array = ["none", -1, -1, -1] # [item_name, item_rarity, i
 @export var on_collected_spawn_entity3_add_velocity_range : Array = [Vector2(-200, -600), Vector2(200, -50)]
 @export var on_collected_spawn_entity3_cooldown = 0.5
 
+@export var on_collected_change_velocity : bool = false
+@export var on_first_time_collected_block_collected : bool = false
+@export var on_collected_change_velocity_value : Vector2 = Vector2(-1, -1)
+@export var on_collected_change_direction : bool = false
+@export var on_collected_change_direction_value : int = -1 # Set to -1 for random direction on being collected.
+
+
 @export var remove_delay = 1.0
 
 @export var on_floor_bounce = true
@@ -842,10 +883,11 @@ var unlock_item_info : Array = ["none", -1, -1, -1] # [item_name, item_rarity, i
 @export var on_spawn_anim_speed : float = 1.0
 @export_enum("none", "general/fade_out_up", "general/rotate_around_y_fade_out", "general/reflect_straight", "general/rotate_away_up_right", "general/rotate_away_up_right_scale_up") var on_collected_anim_name : String = "general/fade_out_up"
 @export var on_collected_anim_speed : float = 1.0
-@export_enum("none", "general/fade_out_up", "general/rotate_around_y_fade_out", "general/reflect_straight", "general/rotate_away_up_right", "general/rotate_away_up_right_scale_up") var on_death_anim_name : String = "none"
+@export_enum("none", "general/fade_out_up", "general/rotate_around_y_fade_out", "general/reflect_straight", "general/rotate_away_up_right", "general/rotate_away_up_right_scale_up", "general/scale_down") var on_death_anim_name : String = "none"
 @export var on_death_anim_speed : float = 1.0
 
 @export var anim_advance_position_x : bool = true
+@export var anim_on_floor_stop : bool = true
 
 @export var on_spawn_sprite_anim_name_color : String = "none"
 @export var on_spawn_sprite_anim_name_general : String = "none"
@@ -884,7 +926,7 @@ var effect_thrownAway_rotation = randi_range(-720, 720)
 var effect_thrownAway_velocity : Vector2 = Vector2(0, 0)
 var effect_thrownAway_applied_velocity = false
 
-var unique_number = randi_range(0, 999)
+var unique_number : int = -1
 # Effect Thrown Away: - [END]
 
 @export var idle_sfx = false
@@ -999,8 +1041,9 @@ var unique_number = randi_range(0, 999)
 @export var block_effect_dead : bool = false
 
 # Effects applied to the tie background sprite that shows up only if the entity was spawned by the player, as a tie.
-@export var tie_add_modulate : Color = Color.WHITE
-@export var tie_add_scale : Vector2 = Vector2(0, 0)
+@export var tie_add_modulate : Color = Color(0, 0, 0, 0)
+@export var tie_add_scale : Vector2 = Vector2(-0.5, -0.5)
+@export var tie_add_position : Vector2 = Vector2(0, 0)
 
 @export_group("") # End of section.
 
@@ -1045,7 +1088,11 @@ func remove_if_corpse():
 
 # Executes on entity being added to the scene tree.
 func basic_on_spawn():
-	print("ON SPAWN")
+	if instantly_active:
+		set_hitbox(true)
+		set_hitbox(false)
+		set_hitbox(true)
+	
 	if is_instance_valid(glow_light):
 		if sprite_glow_light : glow_light.visible = true
 		else : glow_light.queue_free()
@@ -1060,8 +1107,6 @@ func basic_on_spawn():
 	elif direction_active_x > 0 : scan_ledge.position.x = 32
 	
 	#basic_on_inactive()
-	
-	delete_unneeded_nodes()
 	
 	if on_timeout_jump:
 		c_jump.wait_time = on_timeout_jump_cooldown + randf_range(-0.1, 0.1)
@@ -1089,8 +1134,9 @@ func basic_on_spawn():
 		#c_action.start()
 	
 	
-	if collidable_cooldown != -1.0 and collidable_cooldown != 0.0:
+	if collidable_cooldown != -1.0:
 		c_collidable.wait_time = collidable_cooldown
+	if collidable_cooldown != 0.0:
 		c_collidable.start()
 	
 	if idle_sfx:
@@ -1106,18 +1152,29 @@ func basic_on_spawn():
 		c_change_ignore_gravity.wait_time = on_timeout_change_ignore_gravity_cooldown + randf_range(-0.1, 0.1)
 		c_change_ignore_gravity.start()
 	
-	await get_tree().create_timer(1.0, true).timeout
+	if is_inside_tree() : await get_tree().create_timer(0.1, true).timeout
+	
+	delete_unneeded_nodes()
+	
+	if instantly_active:
+		set_hitbox(true)
+		set_hitbox(false)
+		set_hitbox(true)
+	
+	if is_inside_tree() : await get_tree().create_timer(1.0, true).timeout
 	
 	if not scan_visible.is_on_screen() : basic_on_inactive()
 
 
 # Executes on entity entering the camera view.
 func basic_on_inactive():
-	print(entity_editor_preview, " ", always_active, " ", is_ready)
+	#print(entity_editor_preview, " ", always_active, " ", is_ready)
 	if entity_editor_preview : return
 	if always_active : return
 	if not is_ready : print("Attempted to set an entity state to inactive, but the entity was not yet ready (its 'is_ready' property is false).") ; return
+	if is_instance_valid(scan_ledge) and not scan_ledge.is_colliding() : return
 	
+	if not active : return
 	active = false
 	
 	Globals.dm(str("Entity %s has been made INACTIVE." % entity_name), "ORANGE_RED")
@@ -1153,16 +1210,17 @@ func basic_on_inactive():
 
 # Executes on entity leaving the camera view.
 func basic_on_active():
-	print("ON ACTIVE ATTEMPT")
 	if entity_editor_preview : return
 	if dead or collected : return
 	if not enabled : return
-	print("ON ACTIVE")
+	
+	if active : return
+	active = true
+	
 	Globals.dm(str("Entity %s has been made ACTIVE." % entity_name), "ORANGE")
 	
 	set_process(true)
 	set_physics_process(true)
-	print("ON ACTIVE FR")
 	#set_process_input(true)
 	#set_process_internal(true)
 	#set_process_unhandled_input(true)
@@ -1172,7 +1230,9 @@ func basic_on_active():
 	sprite.visible = true
 	sprite.set_active(true)
 	
-	if not ignore_collision:
+	if ignore_collision:
+		if is_instance_valid(collision_main) : collision_main.disabled = true
+	else:
 		if is_instance_valid(collision_main) : collision_main.disabled = false
 	
 	t_state_attacking.set_paused(false)
@@ -1184,19 +1244,18 @@ func basic_on_active():
 	
 	synchronize_animation()
 	
-	await get_tree().create_timer(0.5, false).timeout
-	
-	if reset_puzzle_restored:
-		await Globals.World.reset_puzzle_all_nodes_ready
-		reset_puzzle_block_movement = false
+	if is_inside_tree() : await get_tree().create_timer(0.25, false).timeout
 	
 	hitbox.set_monitorable(true)
 	hitbox.set_monitoring(true)
 	
+	if is_inside_tree() : await get_tree().create_timer(0.5, false).timeout
+	
+	if reset_puzzle_restored:
+		if is_inside_tree() : await Globals.World.reset_puzzle_all_nodes_ready
+		reset_puzzle_block_movement = false
+	
 	reset_puzzle_restored = false
-	
-	
-	active = true
 
 
 func enemy_stunned():
@@ -1250,13 +1309,15 @@ func delete_entity():
 
 
 func set_hitbox(f_active : bool, deferred : bool = true):
+	if times_collected : await Globals.await_timer(1.0)
+	
 	if deferred:
 		hitbox.set_deferred("monitoring", f_active)
 		hitbox.set_deferred("monitorable", f_active)
 	
 	else:
-		hitbox.set_monitorable(active)
-		hitbox.set_monitoring(active)
+		hitbox.set_monitorable(f_active)
+		hitbox.set_monitoring(f_active)
 
 
 func delete_unneeded_nodes():
@@ -1269,11 +1330,13 @@ func delete_unneeded_nodes():
 	if not reset_puzzle:
 		$scan_reset_puzzle_coverage.queue_free()
 	
+	await Globals.await_timer(30.0) # This is to allow the ledge scanner to be used for determining if an entity's position is somewhat stabilized.
+	
 	if not on_ledge_turn:
 		$scan_ledge.queue_free()
 	
-	if not can_move:
-		if is_instance_valid(scan_stuck) : scan_stuck.queue_free()
+	#if not can_move:
+		#if is_instance_valid(scan_stuck) : scan_stuck.queue_free()
 
 
 func save():
@@ -1296,6 +1359,5 @@ func save():
 
 
 func on_refreshed_2_0():
-	pass
-	#if dead:
-		#animation_all.play(on_death_anim_name)
+	if not scan_visible.is_on_screen() : basic_on_inactive()
+	if velocity.y > 4000 : queue_free()

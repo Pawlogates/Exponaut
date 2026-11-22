@@ -8,17 +8,17 @@ size = Vector2(32, 32)
 
 [node name="ice_shard_small" instance=ExtResource("1_ny0gx")]
 scale = Vector2(0.5, 0.5)
+collectable = false
 hittable = true
-damage_value = 3
-score_value = 1
+damage_value = 7
 damage_to_entity = true
 set_player_attack_cooldown_value = 0.25
 can_move = true
 ignore_gravity = false
 on_timeout_death = true
 on_timeout_death_cooldown = 8.0
+on_death_delete_instantly = true
 on_touch_modulate = Color(0.384314, 0.270588, 1, 1)
-on_floor_bounce = true
 start_animation = "none"
 sprite_rotation_copy_velocity_x = true
 entity_name = "ice_shard_small"
@@ -29,6 +29,3 @@ sprite_frames = ExtResource("2_spict")
 
 [node name="collision_main" parent="." index="2"]
 shape = SubResource("RectangleShape2D_511gd")
-
-[node name="scan_stuck" parent="." index="21"]
-scale = Vector2(0.5, 0.5)

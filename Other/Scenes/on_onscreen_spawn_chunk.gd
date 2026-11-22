@@ -6,6 +6,8 @@ var trigger_instantly : bool = false
 var number_activated : int = 0
 var active : bool = true
 
+var chunk_id : int = -1
+
 # NOTE: The rare instances of loader duplication are most likely caused by short and slightly randomized delays.
 
 var chunk_position : Vector2 = Vector2(-1, -1)
@@ -24,11 +26,11 @@ var chunk_color : Color
 #var m_delete_on_load : bool
 
 
-var scene_data : Array = ["m_scene1_filepath", "/root/Globals", Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), -1, false, false, false, false]
+var scene_data : Array = ["m_unique_number", "m_scene1_filepath", "/root/Globals", Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), -1, false, false, false, false]
 
 var list_scene_data : Array = [
-	["m_scene1_filepath", "/root/Globals", Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), -1, false, false, false, false],
-	["m_scene1_filepath", "/root/Globals", Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), -1, false, false, false, false]
+	["m_unique_number", "m_scene1_filepath", "/root/Globals", Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), -1, false, false, false, false],
+	["m_unique_number", "m_scene1_filepath", "/root/Globals", Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), Vector2(-1, -1), -1, false, false, false, false]
 ]
 
 var scenes_active : bool = false # Whether the chunk is currently loaded.
@@ -59,7 +61,7 @@ func on_screen_entered() -> void:
 	scenes_active = true
 	active = false
 	
-	Globals.set_pause(true)
+	#Globals.set_pause(true)
 	
 	if not is_instance_valid(Globals.World) : return
 	
@@ -90,6 +92,8 @@ func on_screen_entered() -> void:
 	#active = false
 	
 	for f_scene_data in list_scene_data:
+		#await Globals.await_timer(randf_range(0.05, 1.0))
+		
 		scene_data = f_scene_data
 		
 		var new_loader : Node = load("res://Other/Scenes/on_onscreen_spawn_master_node.tscn").instantiate()
@@ -97,12 +101,15 @@ func on_screen_entered() -> void:
 		if len(scene_data) >= 3 and scene_data[2] is Vector2 and scene_data[2] != Vector2(-1, -1): # If the scene is an entity.
 			if "m_scene_filepath" in new_loader : new_loader.m_scene_filepath = scene_data[0]
 			# This spot is taken by node path.
-			if "m_position" in new_loader : new_loader.m_position.x = scene_data[2]
-			if "m_position" in new_loader : new_loader.m_position.y = scene_data[3]
-			if "m_velocity" in new_loader : new_loader.m_velocity.x = scene_data[4]
-			if "m_velocity" in new_loader : new_loader.m_velocity.y = scene_data[5]
-			if "m_start_pos" in new_loader : new_loader.m_start_pos_x = scene_data[6]
-			if "m_start_pos" in new_loader : new_loader.m_start_pos_y = scene_data[7]
+			if "m_position" in new_loader:
+				new_loader.m_position.x = scene_data[2]
+				new_loader.m_position.y = scene_data[3]
+			if "m_velocity" in new_loader:
+				new_loader.m_velocity.x = scene_data[4]
+				new_loader.m_velocity.y = scene_data[5]
+			if "m_start_pos" in new_loader:
+				new_loader.m_start_pos_x = scene_data[6]
+				new_loader.m_start_pos_y = scene_data[7]
 			if "m_health_value" in new_loader : new_loader.m_health_value = scene_data[8]
 			#print(scene_data)
 			#print(scene_data[8])
@@ -110,11 +117,13 @@ func on_screen_entered() -> void:
 			if "m_collected" in new_loader : new_loader.m_collected = scene_data[10]
 			if "m_destroyed" in new_loader : new_loader.m_destroyed = scene_data[11]
 			if "m_delete_on_load" in new_loader : new_loader.m_delete_on_load = scene_data[12]
+			if "m_unique_number" in new_loader : new_loader.m_unique_number = scene_data[13]
 		
 		else: # If the scene is not an entity (so its most likely a deco tile or block).
 			if "m_scene_filepath" in new_loader : new_loader.m_scene_filepath = scene_data[0]
 			if "m_position" in new_loader : new_loader.m_position.x = scene_data[2]
 			if "m_position" in new_loader : new_loader.m_position.y = scene_data[3]
+			if "m_unique_number" in new_loader : new_loader.m_unique_number = scene_data[13]
 		
 		new_loader.chunk_color = chunk_color
 		
@@ -131,7 +140,7 @@ func on_screen_entered() -> void:
 	
 	#scenes_active = true
 	
-	Globals.await_timer(0.1)
+	await Globals.await_timer(0.1)
 	active = true
 	Globals.set_pause(false)
 	
@@ -151,10 +160,12 @@ func on_screen_exited():
 		scenes_active = false
 		if is_instance_valid(scene):
 			if is_instance_valid(scene.master_node) : scene.master_node.queue_free()
-			else : print("A chunk tried deleting one of its spawned entity loaders' master node, but it wasn't in the scene tree. This should never happen, but lets proceed anyway.")
+			else:
+				if Globals.debug_mode : print("A chunk tried deleting one of its spawned entity loaders' master node, but it wasn't in the scene tree. This should never happen, but lets proceed anyway.")
+			
 			scene.queue_free()
 		
-		print("A chunk has fully deleted one of its entity loaders (alongside its master node).")
+		if Globals.debug_mode : print("A chunk has fully deleted one of its entity loaders (alongside its master node).")
 	
 	#spawned_scenes = []
 	#scenes_active = false
@@ -185,7 +196,6 @@ func _on_cooldown_check_if_visible_timeout() -> void:
 	
 		if not active : return
 		if not scenes_active:
-			
 			await on_screen_entered()
 	
 	elif scenes_active:

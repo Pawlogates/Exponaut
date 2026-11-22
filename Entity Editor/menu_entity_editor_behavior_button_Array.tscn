@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dxg2wqo60cu4f"]
 
 [ext_resource type="PackedScene" uid="uid://b212itlhyclqg" path="res://Other/Scenes/User Interface/Menus/menu_core.tscn" id="1_k6d6o"]
-[ext_resource type="Script" uid="uid://u8362on3kbas" path="res://Other/Scenes/Entity Editor/menu_entity_editor_behavior_button.gd" id="2_jvfyx"]
+[ext_resource type="Script" uid="uid://yv1153863xr1" path="res://Entity Editor/menu_entity_editor_behavior_button.gd" id="2_0kuim"]
 [ext_resource type="PackedScene" uid="uid://cw2j64pbmrk6p" path="res://Other/Scenes/User Interface/General/UI_button_general.tscn" id="3_unfvl"]
 [ext_resource type="Texture2D" uid="uid://b6i8btdm7ebml" path="res://Assets/Graphics/icons/default3.png" id="4_jvfyx"]
 [ext_resource type="PackedScene" uid="uid://8melvub701c3" path="res://Other/Scenes/animation_entity_editor_general.tscn" id="5_jvfyx"]
@@ -16,7 +16,7 @@ offset_top = -80.0
 offset_right = 80.0
 offset_bottom = 80.0
 mouse_filter = 0
-script = ExtResource("2_jvfyx")
+script = ExtResource("2_0kuim")
 rl_pickup = false
 
 [node name="container_buttons" type="Control" parent="." index="5"]

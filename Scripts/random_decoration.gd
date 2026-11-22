@@ -1,15 +1,14 @@
 extends Node2D
 
-@onready var square: ColorRect = get_node("square")
-@onready var back: Sprite2D = get_node("back")
-@onready var front: ColorRect = $front
+@onready var square : ColorRect = get_node_or_null("square")
+@onready var back : Sprite2D = get_node_or_null("back")
+@onready var front : ColorRect = get_node_or_null("front")
 
-@onready var container_decoration: Node2D = $container_decoration
-@onready var container_orb_shadow: Node2D = $container_orb_shadow
-@onready var container_rectangle: Node2D = $container_rectangle
+@onready var container_decoration : Node2D = get_node_or_null("container_decoration")
+@onready var container_orb_shadow : Node2D = get_node_or_null("container_orb_shadow")
+@onready var container_rectangle : Node2D = get_node_or_null("container_rectangle")
 
-@onready var scan_visible: VisibleOnScreenNotifier2D = $scan_visible
-@onready var debug_marker: ColorRect =get_node("debug_marker")
+@onready var debug_marker : ColorRect =get_node("debug_marker")
 
 
 @export_enum("dirt", "stone", "wood", "brick") var deco_type : String = "dirt"
@@ -22,15 +21,28 @@ extends Node2D
 @export var deco_spread = 16
 @export var make_black = true
 
+var times_decoration_created : int = 0
+
+var unique_number : int = -1
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	await Globals.await_timer(randf_range(0.05, 0.25))
+	
+	unique_number = randi_range(0, 9999)
+	
+	Globals.refreshed4_0.connect(on_refreshed4_0)
+	
+	add_to_group("level_object")
+	var scan_always_active : Node = preload("res://Other/Scenes/scan_always_active.tscn").instantiate()
+	add_child(scan_always_active)
+	
 	if is_instance_valid(debug_marker) : debug_marker.queue_free()
-	scan_visible.visible = true
 	
-	await get_tree().create_timer(4.0, true).timeout
+	#if Globals.get_random_bool(50):
+	#await Globals.await_timer(randf_range(0.05, 0.5))
 	
-	if not scan_visible.is_on_screen():
-		decoration_delete()
+	decoration_create()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -42,6 +54,9 @@ func spawn_glow_shadow():
 
 
 func decoration_create():
+	if times_decoration_created : return
+	times_decoration_created += 1
+	
 	if deco_layer == "main":
 		if not is_instance_valid(container_orb_shadow):
 			var new_container_orb_shadow : Node = load("res://Other/Scenes/Random Decoration/container_orb_shadow.tscn").instantiate()
@@ -146,9 +161,10 @@ func decoration_delete():
 		container_orb_shadow.queue_free()
 
 
-func _on_scan_visible_screen_entered() -> void:
-	decoration_create()
+var loader_node : Node
 
-
-func _on_scan_visible_screen_exited() -> void:
-	decoration_delete()
+func on_refreshed4_0():
+	if is_instance_valid(Globals.World):
+		if Globals.World.is_ready and Globals.level_time_seconds > 30:
+			if not is_instance_valid(loader_node):
+				queue_free()

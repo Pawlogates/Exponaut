@@ -554,7 +554,7 @@ layer_3/tile_data = PackedInt32Array(-393092, 720898, 0, -327556, 720898, 2, -26
 [node name="tileset_main_precise" parent="." index="3" instance=ExtResource("4_rwybr")]
 
 [node name="tileset_objects" parent="." index="4" instance=ExtResource("3_poajd")]
-layer_0/tile_data = PackedInt32Array(393279, 5, 3342336, 393287, 5, 3342336, -458706, 5, 3342336, -982993, 5, 3342336, -982998, 5, 3342336, -983003, 5, 3342336, -983008, 5, 3342336, -983013, 5, 3342336, 458727, 5, 3342336, -65563, 5, 3342336, 393271, 5, 3342336)
+layer_0/tile_data = PackedInt32Array(393279, 5, 3342336, 393287, 5, 3342336, -458706, 5, 3342336, -982993, 5, 3342336, -982998, 5, 3342336, -983003, 5, 3342336, -983008, 5, 3342336, -983013, 5, 3342336, 458727, 5, 3342336, -65563, 5, 3342336, 393271, 5, 3342336, 69, 5, 3342336, -458757, 5, 3342336, 458776, 5, 3342336, -65516, 1, 1310720)
 
 [node name="tileset_objects_precise" parent="." index="5" instance=ExtResource("5_y4f24")]
 tile_set = SubResource("TileSet_8dv7h")
@@ -651,4 +651,5 @@ position = Vector2(3696, 544)
 message_text = "Press LMB or X to use your melee attack! Hit the portal gems to choose and enter a biome..."
 anim_hide_cooldown = 12.0
 pause_duration = 8.0
-camera_target_offset = Vector2(-256, 128)
+camera_target_offset = Vector2(256, 0)
+start_hidden_show_cooldown = 10.0

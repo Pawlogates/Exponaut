@@ -9,9 +9,7 @@ size = Vector2(54, 54)
 [node name="piggybank_coins_timed" instance=ExtResource("1_ckyds")]
 collectable = false
 hittable = true
-damage_from_entity = true
-damage_from_entity_contact = false
-damage_from_player = true
+health_value = 1
 can_move = true
 ignore_gravity = false
 on_death_spawn_entity = true

@@ -7,14 +7,13 @@
 size = Vector2(32, 32)
 
 [node name="rock" instance=ExtResource("1_eblmw")]
-modulate = Color(2.763, 2.21, 2.762, 1)
 collectable = false
 hittable = true
-damage_from_player = true
-damage_from_player_contact = false
+damage_from_entity = false
+damage_from_entity_contact = false
+damage_from_player = false
 damage_to_entity = true
 damage_to_entity_contact = false
-damage_to_player = true
 can_move = true
 ignore_gravity = false
 immortal = true
@@ -23,6 +22,7 @@ sprite_rotation_copy_velocity_x = true
 entity_name = "rock"
 
 [node name="sprite" parent="." index="1"]
+modulate = Color(0, 0, 0.5, 1)
 sprite_frames = ExtResource("2_fpdmr")
 
 [node name="collision_main" parent="." index="2"]

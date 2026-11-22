@@ -1,11 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://bftpinyt3ba4w"]
+[gd_scene load_steps=9 format=3 uid="uid://bftpinyt3ba4w"]
 
 [ext_resource type="Script" uid="uid://bo73bryxhfnk8" path="res://Other/Scenes/display_information.gd" id="1_fvvwl"]
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="1_ky7ft"]
 [ext_resource type="Theme" uid="uid://d14ynkscdpslh" path="res://Other/Themes/main.tres" id="2_hik14"]
 [ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="3_2twy5"]
 [ext_resource type="PackedScene" uid="uid://41015ioi3b3" path="res://Other/Scenes/User Interface/Menus/menu_single_button_display_information.tscn" id="3_fvvwl"]
-[ext_resource type="Theme" uid="uid://cfdyinxw562my" path="res://Other/Themes/text_score_display.tres" id="5_rgd4f"]
 [ext_resource type="Texture2D" uid="uid://bl3hgxl8owky7" path="res://Assets/Graphics/icons/icon_discord.png" id="5_yy13d"]
 
 [sub_resource type="Gradient" id="Gradient_2twy5"]
@@ -289,8 +288,13 @@ layout_mode = 1
 offset_top = 472.0
 offset_bottom = 216.0
 
+[node name="UI_button_general" parent="menu_single_button/container_buttons" index="0"]
+text_manager_message = "Click to join."
+decoration_base_size = Vector2(320, 64)
+
 [node name="text_manager" parent="menu_single_button/container_buttons/UI_button_general" index="1"]
-character_theme = ExtResource("5_rgd4f")
+text_font_size = 24
+character_theme = ExtResource("1_ky7ft")
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
@@ -302,7 +306,7 @@ text = "Close"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = -8
-position = Vector2(192, 624)
+position = Vector2(192, 648)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_yy13d")
 

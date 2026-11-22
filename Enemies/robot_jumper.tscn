@@ -510,7 +510,6 @@ speed = 100
 jump_velocity_y = -650
 friction = 800
 family = "enemy"
-damage_from_player = true
 damage_to_player = true
 can_move = true
 ignore_gravity = false

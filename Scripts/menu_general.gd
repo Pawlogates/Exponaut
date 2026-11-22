@@ -4,7 +4,7 @@ extends Control
 # Note: The Level Set screen reuses "menu_main", with more buttons disabled (using exported properties), unlike the settings menu. The reason is that unlike Settings, the Level Set screen doesn't require many buttons, and all of the needed ones overlap with the Main Menu anyway.
 
 @onready var container_buttons = $container_buttons # It is crucial to add a container node to the menu core for the menu to work. It's not added by default only because it would limit the type of container used, to just one (nodes in inherited scenes do not allow you to change their type).
-@onready var bg: ColorRect = $bg
+@onready var bg : ColorRect = get_node_or_null("bg")
 
 @onready var t_destabilized: Timer = $timer_destabilized
 @onready var c_toggle_button_destabilize_modulate_reversed: Timer = $cooldown_toggle_button_destabilize_modulate_reversed
@@ -339,12 +339,14 @@ func _on_btn_start_new_game_pressed(block_buttons_time : float = 999.0) -> void:
 	
 	await get_tree().create_timer(0.25, true).timeout
 	
+	Globals.gameState_roguelord = true
+	
 	var game_started : bool = false
 	while not game_started:
 		print("checking player name")
 		if Globals.gameState_debug : await get_tree().create_timer(0.25, true).timeout
 		else : await get_tree().create_timer(0.5, true).timeout
-		print(SaveData.player_name)
+		print("PLAYER NAME: ", SaveData.player_name)
 		if SaveData.player_name != "none":
 			game_started = true
 			

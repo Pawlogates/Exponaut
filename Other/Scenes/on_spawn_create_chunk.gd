@@ -29,6 +29,10 @@ func _ready() -> void:
 	
 	await create_chunk()
 	
+	if Globals.debug_show_unloader_range:
+		label_list_scene_data.visible = true
+		rect_size.visible = true
+	
 	if not Globals.debug_mode:
 		if Globals.debug_hide_screen_transitions : await Globals.await_timer(2.0)
 		queue_free()
@@ -81,15 +85,20 @@ func create_chunk():
 		if "entity_type" in scene:
 			
 			#if scene.entity_type == "block":
-				#print("YES ", scene.entity_type, " ", scene.is_in_group("level_object"), " ", scene.never_unload, " ", scene.effect_thrownAway_active, " ", scene.reset_puzzle, " ", scene.reset_puzzle_inside_zone, " ", scene.entity_editor_preview, " ", scene.on_collected_unlock_item_name)
+				#print("YES ", scene.entity_type, " ", scene.is_in_group("level_object"), " ", scene.never_unload, " ", scene.effect_thrownAway_active, " ", scene.reset_puzzle, " ", scene.reset_puzzle_inside_zone, " ", scene.entity_editor_preview, " ", scene.on_collected_unlock_item_filepath)
 			
-			if scene.use_own_unloader or scene.never_unload or scene.effect_thrownAway_active or scene.reset_puzzle or scene.reset_puzzle_inside_zone or scene.entity_editor_preview or scene.on_collected_unlock_item_name != "none":
+			if scene.use_own_unloader or scene.never_unload or scene.effect_thrownAway_active or scene.reset_puzzle or scene.reset_puzzle_inside_zone or scene.entity_editor_preview or scene.on_collected_unlock_item_filepath != "none":
 				continue
 		
 		#if scene.is_in_group("entity") : print(scene.start_pos)
 		
-		if scene.is_in_group("entity") : list_scene_data.append([scene.scene_file_path, "/root/Globals", scene.position.x, scene.position.y, scene.velocity.x, scene.velocity.y, scene.start_pos.x, scene.start_pos.y, scene.health_value, scene.dead, scene.collected, scene.destroyed, scene.delete_on_load])
-		else : list_scene_data.append([scene.scene_file_path, "/root/Globals", scene.position.x + scene.get_parent().position.x, scene.position.y + scene.get_parent().position.y, -1, -1, -1, -1, -1, false, false, false, false])
+		if "unique_number" in scene:
+			if scene.is_in_group("entity") : list_scene_data.append([scene.scene_file_path, "/root/Globals", scene.position.x, scene.position.y, scene.velocity.x, scene.velocity.y, scene.start_pos.x, scene.start_pos.y, scene.health_value, scene.dead, scene.collected, scene.destroyed, scene.delete_on_load, scene.unique_number])
+			else : list_scene_data.append([scene.scene_file_path, "/root/Globals", scene.position.x + scene.get_parent().position.x, scene.position.y + scene.get_parent().position.y, -1, -1, -1, -1, -1, false, false, false, false, scene.unique_number])
+		else:
+			if scene.is_in_group("entity") : list_scene_data.append([scene.scene_file_path, "/root/Globals", scene.position.x, scene.position.y, scene.velocity.x, scene.velocity.y, scene.start_pos.x, scene.start_pos.y, scene.health_value, scene.dead, scene.collected, scene.destroyed, scene.delete_on_load, -1])
+			else : list_scene_data.append([scene.scene_file_path, "/root/Globals", scene.position.x + scene.get_parent().position.x, scene.position.y + scene.get_parent().position.y, -1, -1, -1, -1, -1, false, false, false, false, -1])
+		
 		scene.queue_free()
 	
 	await Globals.await_timer(0.25)

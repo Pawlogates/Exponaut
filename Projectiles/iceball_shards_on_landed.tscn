@@ -7,6 +7,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gyrbp"]
 shader = ExtResource("2_s38tr")
 shader_parameter/hue_value = 0.2
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w0vbj"]
 size = Vector2(64, 64)
@@ -35,11 +37,10 @@ on_timeout_death_cooldown = 6.0
 on_timeout_change_movement_type = true
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://dd2c3g6pd8hfq"
-on_death_spawn_entity_quantity = 4
+on_death_spawn_entity_quantity = 3
 can_collect = true
 force_direction_x_inactive = true
 immortal = true
-on_floor_bounce = true
 on_floor_bounce_velocity_multiplier = 1.1
 on_landed_spawn_entity = true
 on_landed_spawn_entity_scene_filepath = "uid://dd2c3g6pd8hfq"

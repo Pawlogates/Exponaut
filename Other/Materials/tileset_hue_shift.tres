@@ -5,3 +5,5 @@
 [resource]
 shader = ExtResource("1_8uhnj")
 shader_parameter/hue_value = 0.4
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0

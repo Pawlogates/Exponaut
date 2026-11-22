@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://iqc2mtwkiuud" path="res://Other/Scenes/User Interface/Text Manager/text_manager.tscn" id="6_st4tt"]
 
 [node name="menu_entity_editor_behavior_button_Array" groups=["menu_entity_editor_behavior_button"] instance=ExtResource("1_k6d6o")]
-modulate = Color(1, 1, 1, 1)
 z_index = 1
 custom_minimum_size = Vector2(160, 160)
 offset_left = -80.0
@@ -18,6 +17,7 @@ offset_right = 80.0
 offset_bottom = 80.0
 mouse_filter = 0
 script = ExtResource("2_jvfyx")
+rl_pickup = false
 
 [node name="container_buttons" type="Control" parent="." index="5"]
 z_index = 1
@@ -108,7 +108,6 @@ offset_right = 512.0
 offset_bottom = 64.0
 grow_horizontal = 1
 grow_vertical = 1
-text_full = "none"
 character_bg_simple = true
 
 [node name="tm_behavior_value" parent="container_text_managers" index="1" instance=ExtResource("6_st4tt")]
@@ -122,7 +121,6 @@ offset_right = 512.0
 offset_bottom = 128.0
 grow_horizontal = 1
 grow_vertical = 1
-text_full = "none"
 character_bg_simple = true
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

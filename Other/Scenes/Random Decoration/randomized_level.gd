@@ -1,9 +1,13 @@
 extends TileMapLayer
 
+@export var on_spawn_delete : bool = false
+
 @export var level_size : Vector2 = Vector2(200, 100)
 var target_pos : Vector2 = Vector2(-1 * (level_size.x / 2), -1 * (level_size.y / 2))
 
 func _ready() -> void:
+	if on_spawn_delete : queue_free() ; return
+	
 	level_size *= randf_range(0.25, 1.5)
 	#if Globals.get_random_bool(10) : queue_free()
 	
