@@ -194,7 +194,7 @@ var effect_collected_multiple_active = false
 
 var item_weapon_info : Array = ["none", -1.0, -1, -1]
 
-var never_unload : bool = false
+var never_unload : bool = true
 
 var times_collected : int = 0
 var times_hit : int = 0
@@ -232,7 +232,7 @@ var level_time_seconds_on_spawn : int = -1
 @export var jump_velocity_y = -600
 @export var jump_velocity_x = 400 # This is only used when a modified jump is executed, and is ignored when the normal jump is activated (which is most of the time, an exception being one of the general timer behaviors for example).
 @export var acceleration = 200
-@export var friction = 500
+@export var friction = 1000
 @export var fall_speed = 1000
 
 @export var always_max_speed = false
@@ -260,7 +260,7 @@ var level_time_seconds_on_spawn : int = -1
 @export var cooldown_attack_limit : float = 1.5
 
 @export var set_player_attack_cooldown = false
-@export var set_player_attack_cooldown_value = 1.5
+@export var set_player_attack_cooldown_value = 0.5
 
 @export_group("") # Section end.
 
@@ -673,13 +673,25 @@ var level_time_seconds_on_spawn : int = -1
 @export var on_destroyed_block_movement : bool = false
 
 
+@export var on_collected_add_item_self : bool = true
+
+@export var on_collected_add_item_filepath : String = "none"
+@export var on_collected_add_item_rarity : int = -1
+@export var on_collected_add_item_level : int = 1
+@export var on_collected_add_item_durability : float = 100.0
+
 @export var on_collected_unlock_item_filepath : String = "none"
-@export var on_collected_unlock_item_rarity : int = 0 # Rarity range is 0-4.
+@export var on_collected_unlock_item_rarity : int = -1 # Rarity range is 0-4. Set to -1 for random rarity.
 @export var on_collected_unlock_item_level : int = 1
 @export var on_collected_unlock_item_durability : float = 100.0 # Durability of -1 means a permanent unlock.
-var unlock_item_info : Array = ["none", -1, -1, -1] # [item_filepath, item_rarity, item_level, item_durability]
+
+var unlock_item_info : Array = ["none", -1, -1, -1, -1] # [item_filepath, item_quantity, item_rarity, item_level, item_durability]
+var item_rarity : int = -1
+
+var rarity_shine_around : Node
 
 @export var on_collected_unlock_random_item_weapon : bool = false
+
 @export var item_text_message_copy_weapon_info : bool = false
 
 
@@ -1293,6 +1305,8 @@ func synchronize_animation():
 var delete_queued : bool = false # The entity will be deleted as soon as its not visible and doesn't currently make any sound.
 
 func delete_entity():
+	#print_stack()
+	
 	#if entity_name == "coin_timed":
 		#print(entity_editor_preview, " ", reset_puzzle_delete_node_queued)
 		#print(delete_queued)

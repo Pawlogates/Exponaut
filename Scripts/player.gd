@@ -1811,6 +1811,7 @@ var attack_melee_damage_value : int = 25 # This value is often changed right bef
 func handle_attack_melee(): # The word "handle" refers to a function being executed every frame.
 	#if attack_melee_current_id == "smash_down" : modulate = Color.BLUE
 	#else : modulate = Color.RED
+	#print(Globals.level_time_seconds)
 	
 	if Globals.level_time_seconds < 4 : return
 	
@@ -2067,9 +2068,9 @@ func debug_info():
 					if entity.active:
 						number_active_entities += 1
 				
-				Globals.smo(str("ACTIVE ENTITY COUNT: ", number_active_entities), randf_range(0.75, 1))
+				Globals.smo(str("ACTIVE ENTITY COUNT: ", number_active_entities), randf_range(0.75, 1), self, Vector2(0, 300))
 				await Globals.await_timer(0.5)
-				Globals.smo(str("LEVEL OBJECT COUNT: ", Globals.get_node_count("level_object")), 1.0, self, Vector2(0, 256))
+				Globals.smo(str("LEVEL OBJECT COUNT: ", Globals.get_node_count("level_object")), 1.0, self, Vector2(0, 400))
 			
 			#if not World.rl_force_disable:
 				#Globals.smo(str(Globals.World.rl_l_current_level_enemy_filepath).replace("[", "(").replace("]", ")").replace("res://Enemies/", ""), 1, Globals.World, Vector2(0, 0), Vector2(-0.33, -0.33))
@@ -2099,8 +2100,12 @@ func on_refreshed1_0():
 			sprite.position = sprite_start_pos
 	
 	#print(Globals.get_node_count("level_exit"))
-	if velocity.y > 4000 and not Globals.World.level_finished:
+	if velocity.y > 4000 and (Globals.get_random_bool(5) or not Globals.World.level_finished):
 		if Globals.World.is_ready and Globals.level_time_seconds > 15:
+			if Globals.get_random_bool(5):
+				Globals.change_main_scene(load("res://Levels/rl_glades.tscn"))
+				return
+			
 			#Globals.level_finished.emit()
 			#Globals.exit_activated.emit()
 			if Globals.get_node_count("level_exit") > 0:
@@ -2127,16 +2132,26 @@ func on_refreshed1_0():
 func on_refreshed2_0():
 	pass
 	
+	#Globals.qs_collected_items = []
+	
+	#if Input.is_action_pressed("alt"):
+		#Globals.spawn_scenes(Globals.World, load("res://Objects/shrine_portal.tscn"), 1, position + Vector2(256 * Globals.player_direction_x_active, 0), -1)
+	
 	#for x in Globals.get_nodes("entity"):
 		#if Globals.get_random_bool(100) : print("DELETED: ", x.scene_file_path) ; x.queue_free()
 
 func on_refreshed4_0():
+	# melee attack sometimes stays blocked forever, and needs a failsafe fix
+	#if Globals.level_time_seconds > 10 : pass
+	
+	update_inventory()
+	
 	if not dash_active : can_dash = true
 	
 	Globals.gameState_roguelord = true
 	
-	if Globals.get_random_bool(1) : Globals.message("Try HOLDING either UP or DOWN while using your secondary attack (RMB or V), to use the projectile's alternative forms!")
-	elif Globals.get_random_bool(1) : Globals.message("You can SPIN your main weapon (the blue tie), by HOLDING the button (LMB or X) for a few seconds at the start of your attack chain. This attack can even be used on the portals, to make them open faster!")
+	if Globals.get_random_bool(1) : Globals.message("Try HOLDING either UP or DOWN while using your secondary attack (RMB or V), to use the projectile's alternative forms!", 4, Vector2(0, -512))
+	elif Globals.get_random_bool(1) : Globals.message("You can SPIN your main weapon (the blue tie), by HOLDING the button (LMB or X) for a few seconds at the start of your attack chain. This attack can even be used on the portals, to make them open faster!", 6, Vector2(0, -320))
 	
 	
 	if Globals.World.is_ready and Globals.level_time_seconds > 15:
@@ -2149,3 +2164,35 @@ func on_refreshed4_0():
 				else : l_entity_unique_number.append(entity.unique_number)
 				#print(entity.unique_number)
 				#print(l_entity_unique_number)
+
+
+func update_inventory():
+	#return
+	var new_inventory : Array = []
+	var new_l_collected_item_info : Array = []
+	
+	for item_info : Array in Globals.qs_collected_items:
+		var item_filepath : String = item_info[0]
+		var item_quantity : int = item_info[1]
+		var item_rarity : int = item_info[2]
+		var item_durability : int = item_info[3]
+		var new_item_info : Array = [item_filepath, item_quantity, item_rarity, 999.9]
+		
+		var new_collected_item_info : Array = [item_filepath, item_rarity] # used for faster duplicate handling
+		
+		if not [item_filepath, item_rarity] in new_l_collected_item_info:
+			#print("*******************")
+			#print("\n", new_l_collected_item_info, "\n")
+			new_inventory.append(new_item_info)
+			new_l_collected_item_info.append(new_collected_item_info)
+		
+		else:
+			for f_new_item_info in new_inventory:
+				if item_filepath == f_new_item_info[0] and item_rarity == f_new_item_info[2]:
+					print(f_new_item_info[1], " += ", item_info[1])
+					f_new_item_info[1] += item_info[1]
+	
+	Globals.qs_collected_items = new_inventory
+	print(new_inventory)
+	Globals.qs_l_collected_item_info = new_l_collected_item_info
+	print(new_l_collected_item_info)

@@ -5124,7 +5124,7 @@ layer_4/tile_data = PackedInt32Array(393273, 458752, 12, 589767, 327680, 8053063
 [node name="tileset_objects" parent="." index="3" instance=ExtResource("3_wupxo")]
 z_index = 4
 position = Vector2(1, 0)
-layer_0/tile_data = PackedInt32Array(7, 5, 65536)
+layer_0/tile_data = PackedInt32Array(7, 5, 65536, 2, 5, 65536, 3, 5, 65536, 4, 5, 65536, 5, 5, 65536, 6, 5, 65536, -262138, 5, 65536, 65532, 5, 65536, -327684, 5, 65536, -327683, 5, 65536, 65528, 5, 65536, -196618, 5, 65536, -196617, 5, 65536, -196616, 5, 65536, -196615, 5, 65536, -262154, 5, 65536, -262153, 5, 65536, -262152, 5, 65536, -262151, 5, 65536, -196619, 5, 65536, -196620, 5, 65536, 12, 5, 65536, 13, 5, 65536, -131061, 5, 65536, 10, 5, 65536)
 
 [node name="tileset_objects_precise" parent="." index="4" instance=ExtResource("5_6k4f8")]
 tile_set = SubResource("TileSet_8dv7h")

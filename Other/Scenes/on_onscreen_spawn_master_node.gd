@@ -67,6 +67,7 @@ func on_screen_entered() -> void:
 	Globals.World.add_child(new_master_node)
 	master_node = new_master_node
 	if "loader_node" in new_master_node : new_master_node.loader_node = self
+	if "never_unload" in new_master_node : new_master_node.never_unload = false
 	
 	if Globals.debug_show_unloader_range : master_node.modulate = chunk_color
 	

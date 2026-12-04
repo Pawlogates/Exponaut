@@ -10,7 +10,7 @@ var display_level_info : Node
 var active = false
 var entered = false
 
-@export var level_id : String = "none"
+@export var level_id : String = "random"
 var level_filePath : String = "none"
 @export var particle_quantity = 25
 
@@ -21,18 +21,18 @@ var cooldown_open_portal : float = 10.0
 func _ready():
 	Globals.refreshed1_0.connect(on_refreshed0_5)
 	
+	if level_id == "random":
+		level_filePath = "res://Levels/" + Globals.get_files("res://Levels/", "rl_").pick_random()
+	
+	else:
+		level_filePath = str("res://Levels/%s.tscn" % level_id)
+	
 	cooldown_open_portal = 7.5 + randf_range(0.01, 2.5)
 	cooldown_open_portal -= 0.5 * Globals.player_level
 	
 	#if Globals.level_number == -1 : level_id = "DEBUG_7"
 	
 	await get_tree().create_timer(0.5, true).timeout
-	
-	if level_id == "random":
-		level_filePath = "res://Levels/" + Globals.get_files("res://Levels/", "rl_").pick_random()
-	
-	else:
-		level_filePath = str("res://Levels/%s.tscn" % level_id)
 	
 	#level_completionState = LevelTransition.get_node("%SaveData").get("state_" + level_id)
 	#level_score = LevelTransition.get_node("%SaveData").get("score_" + level_id)
@@ -59,9 +59,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_entered(area):
-	if Globals.level_time_seconds < 15 : return
+	if Globals.level_time_seconds < 10 and not (Globals.gameState_debug and Input.is_action_just_pressed("alt")) : return
 	
-	if not active:
+	if not active and not (Globals.gameState_debug and Input.is_action_just_pressed("alt")):
 		print("Entered a shrine portal but it was inactive.")
 		return
 	
@@ -134,7 +134,6 @@ func portal_open():
 	display_level_info.level_filePath = level_filePath
 	display_level_info.level_id = level_id
 	Globals.World.add_child(display_level_info)
-	
 	
 	animation_level_portal.speed_scale = 1
 	portal_orb_up.speed_scale = 1

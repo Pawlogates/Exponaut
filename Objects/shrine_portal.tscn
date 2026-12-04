@@ -110,7 +110,7 @@ _data = {
 &"portal_open": SubResource("Animation_3d3ut")
 }
 
-[node name="Shrine Portal" type="Area2D" groups=["persistent"]]
+[node name="Shrine Portal" type="Area2D" groups=["level_object", "persistent", "shrine_portal"]]
 process_mode = 3
 z_index = 250
 collision_layer = 0

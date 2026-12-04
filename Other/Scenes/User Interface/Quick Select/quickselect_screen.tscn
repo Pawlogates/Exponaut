@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://tolmaonlxbva"]
+[gd_scene load_steps=10 format=3 uid="uid://tolmaonlxbva"]
 
 [ext_resource type="Script" uid="uid://odgblhkpw3bh" path="res://Scripts/quickselect_screen.gd" id="1_owl74"]
 [ext_resource type="Texture2D" uid="uid://cgij2ayo7erbd" path="res://Assets/Graphics/sprites/sprites_userInterface.png" id="2_mi3sp"]
@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cems3m2yqtxcc" path="res://Objects/Decorations/gear_basic.tscn" id="4_23pmt"]
 [ext_resource type="PackedScene" uid="uid://cx0qivojararm" path="res://Objects/Decorations/decoration_gear_random_type_small.tscn" id="5_cv0yi"]
 [ext_resource type="Theme" uid="uid://8i27k6tj1d3o" path="res://Other/Themes/basic.tres" id="6_cv0yi"]
+[ext_resource type="PackedScene" uid="uid://v151qvyxpbng" path="res://Other/Scenes/sprite.tscn" id="7_sond6"]
+[ext_resource type="Theme" uid="uid://d14ynkscdpslh" path="res://Other/Themes/main.tres" id="8_ug57j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iyhe0"]
 atlas = ExtResource("2_mi3sp")
@@ -51,7 +53,6 @@ texture = SubResource("AtlasTexture_iyhe0")
 [node name="menu_bg" parent="." instance=ExtResource("3_rtc3l")]
 z_index = 10
 layout_mode = 1
-randomize_basic = false
 margin = Vector2(64, 64)
 
 [node name="gear" parent="." instance=ExtResource("4_23pmt")]
@@ -130,3 +131,63 @@ theme = ExtResource("6_cv0yi")
 theme_override_font_sizes/font_size = 28
 text = "Press TAB to close inventory.
 Press ALT + V (or RMB) to..."
+
+[node name="container_coins" type="Control" parent="."]
+z_index = 75
+anchors_preset = 0
+offset_left = -106.0
+offset_top = 580.0
+offset_right = 86.0
+offset_bottom = 676.0
+
+[node name="menu_bg" parent="container_coins" instance=ExtResource("3_rtc3l")]
+modulate = Color(1, 0.866667, 0.298039, 1)
+layout_mode = 1
+
+[node name="sprite" parent="container_coins" instance=ExtResource("7_sond6")]
+position = Vector2(152, 48)
+
+[node name="label_player_coins" type="Label" parent="container_coins"]
+texture_filter = 6
+layout_mode = 0
+offset_left = 16.0
+offset_top = 24.0
+offset_right = 120.0
+offset_bottom = 72.0
+theme = ExtResource("8_ug57j")
+theme_override_font_sizes/font_size = 28
+text = "9999999"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="container_weapon_main" type="Control" parent="."]
+z_index = 50
+anchors_preset = 0
+offset_left = 1616.0
+offset_top = 508.0
+offset_right = 1744.0
+offset_bottom = 636.0
+
+[node name="menu_bg" parent="container_weapon_main" instance=ExtResource("3_rtc3l")]
+modulate = Color(0.784314, 0.392157, 0.603922, 1)
+layout_mode = 1
+
+[node name="sprite" parent="container_weapon_main" instance=ExtResource("7_sond6")]
+position = Vector2(64, 64)
+scale = Vector2(0.9, 0.9)
+
+[node name="container_weapon_secondary" type="Control" parent="."]
+z_index = 25
+anchors_preset = 0
+offset_left = 1632.0
+offset_top = 660.0
+offset_right = 1728.0
+offset_bottom = 756.0
+
+[node name="menu_bg" parent="container_weapon_secondary" instance=ExtResource("3_rtc3l")]
+modulate = Color(0.768627, 0.133333, 0.258824, 1)
+layout_mode = 1
+
+[node name="sprite" parent="container_weapon_secondary" instance=ExtResource("7_sond6")]
+position = Vector2(48, 48)
+scale = Vector2(0.66, 0.66)

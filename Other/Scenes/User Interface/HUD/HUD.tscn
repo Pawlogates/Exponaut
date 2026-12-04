@@ -26,7 +26,7 @@ offset_bottom = -8.0
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="label_level_time" type="Label" parent="container_time"]
+[node name="label_level_time" type="Label" parent="container_time" groups=["hud_level_time_display"]]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2

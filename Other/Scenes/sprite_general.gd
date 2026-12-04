@@ -36,7 +36,7 @@ func _ready() -> void:
 	
 	master_node = get_parent()
 	
-	await get_tree().create_timer(randf_range(0.25, 1), true).timeout
+	await get_tree().create_timer(randf_range(0.75, 1.25), true).timeout
 	
 	if outline_enabled:
 		for x in range(1, outline_part_quantity + 1):

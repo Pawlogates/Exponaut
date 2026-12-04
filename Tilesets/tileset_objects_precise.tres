@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=151 format=3 uid="uid://3eelrj6nm5ad"]
+[gd_resource type="TileSet" load_steps=150 format=3 uid="uid://3eelrj6nm5ad"]
 
 [ext_resource type="PackedScene" uid="uid://gfyn23vnn7dt" path="res://Objects/Spikes/spikes_UP.tscn" id="1_7p0oe"]
 [ext_resource type="PackedScene" uid="uid://uy1qact2xjfv" path="res://Blocks/move_block_h.tscn" id="5_0s6s8"]
@@ -44,7 +44,6 @@
 [ext_resource type="PackedScene" uid="uid://cry8t6ojcoabt" path="res://Blocks/button_block_blue_DOWN.tscn" id="43_a7gk6"]
 [ext_resource type="PackedScene" uid="uid://bedqky14s4a01" path="res://Blocks/button_block_green_LEFT.tscn" id="44_ab34f"]
 [ext_resource type="PackedScene" uid="uid://cjiup7b3smvl7" path="res://Enemies/robot_follower_on_spotted.tscn" id="44_w3nap"]
-[ext_resource type="PackedScene" uid="uid://vbijka3yorms" path="res://Enemies/robot_wanderer.tscn" id="45_a7gk6"]
 [ext_resource type="PackedScene" uid="uid://cbw7wydf50ye3" path="res://Blocks/button_block_green_RIGHT.tscn" id="45_y0h4a"]
 [ext_resource type="PackedScene" uid="uid://dgl6svqvfsnc0" path="res://Blocks/key_block.tscn" id="46_a4wbo"]
 [ext_resource type="PackedScene" uid="uid://bb52wg803hnl8" path="res://Enemies/robot_floater.tscn" id="46_ab34f"]
@@ -105,21 +104,21 @@
 [ext_resource type="PackedScene" uid="uid://te8fh170lfh3" path="res://Objects/Decorations/deco_clipped_black_circle_3_LEFT_DOWN.tscn" id="91_opnn7"]
 [ext_resource type="PackedScene" uid="uid://dvnkjcyuugq3n" path="res://Objects/Decorations/deco_clipped_black_circle_3_RIGHT_UP.tscn" id="92_ke8yd"]
 [ext_resource type="PackedScene" uid="uid://bvlq4mlnesa8a" path="res://Objects/Decorations/deco_black_gear.tscn" id="93_q3frn"]
-[ext_resource type="PackedScene" uid="uid://hq4cxsvbv03l" path="res://Enemies/togglebot.tscn" id="94_gce4p"]
+[ext_resource type="PackedScene" uid="uid://hq4cxsvbv03l" path="res://Enemies/robot_walker_on_timeout_toggle_shield.tscn" id="94_gce4p"]
 [ext_resource type="PackedScene" uid="uid://cvsvcd3o2wh6y" path="res://Objects/Decorations/deco_clipped_black_gear_2_LEFT.tscn" id="94_rhwrg"]
-[ext_resource type="PackedScene" uid="uid://dl5rmfn0uwiny" path="res://Enemies/tank.tscn" id="95_24lij"]
+[ext_resource type="PackedScene" uid="uid://dl5rmfn0uwiny" path="res://Enemies/robot_shooter_move_x.tscn" id="95_24lij"]
 [ext_resource type="PackedScene" uid="uid://byymdvbfugma2" path="res://Objects/Decorations/deco_clipped_black_gear_2_RIGHT.tscn" id="95_wxcyi"]
 [ext_resource type="PackedScene" uid="uid://bwgekhrjg7e48" path="res://Objects/Decorations/deco_clipped_black_gear_3_LEFT_DOWN.tscn" id="96_4gwmu"]
-[ext_resource type="PackedScene" uid="uid://q2qs8i8y1ohx" path="res://Enemies/waver.tscn" id="96_ames8"]
-[ext_resource type="PackedScene" uid="uid://cdr0hhmywmwnx" path="res://Enemies/slammer.tscn" id="97_816uw"]
+[ext_resource type="PackedScene" uid="uid://q2qs8i8y1ohx" path="res://Enemies/ghost_waver.tscn" id="96_ames8"]
+[ext_resource type="PackedScene" uid="uid://cdr0hhmywmwnx" path="res://Enemies/robot_slammer.tscn" id="97_816uw"]
 [ext_resource type="PackedScene" uid="uid://xe21ii4kq5p2" path="res://Objects/Spikes/spikes_DOWN.tscn" id="97_ames8"]
 [ext_resource type="PackedScene" uid="uid://2y43xaryl123" path="res://Objects/Decorations/deco_clipped_black_gear_3_RIGHT_UP.tscn" id="97_bxlt4"]
 [ext_resource type="PackedScene" uid="uid://bmwd62fifkheo" path="res://Objects/Spikes/spikes_LEFT.tscn" id="98_816uw"]
-[ext_resource type="PackedScene" uid="uid://o6g4kgbs434v" path="res://Enemies/slammer_spawn_spiky_ball.tscn" id="98_n2x1u"]
+[ext_resource type="PackedScene" uid="uid://o6g4kgbs434v" path="res://Enemies/robot_slammer_spawn_spiky_ball.tscn" id="98_n2x1u"]
 [ext_resource type="PackedScene" uid="uid://dot3amb8ff65t" path="res://Objects/Spikes/spikes_RIGHT.tscn" id="99_n2x1u"]
 [ext_resource type="PackedScene" uid="uid://oxvewjp1soes" path="res://Projectiles/bomb.tscn" id="102_61geq"]
 [ext_resource type="PackedScene" uid="uid://nlbbhgnny7rs" path="res://Projectiles/explosion.tscn" id="103_8a77s"]
-[ext_resource type="PackedScene" uid="uid://rpgaf3ib74ux" path="res://Enemies/scannot.tscn" id="104_8hd6h"]
+[ext_resource type="PackedScene" uid="uid://rpgaf3ib74ux" path="res://Enemies/robot_floating_follower_homing_bombs_on_spotted.tscn" id="104_8hd6h"]
 [ext_resource type="PackedScene" uid="uid://dk7a7juo42qwa" path="res://Enemies/entity_randomized.tscn" id="108_y6jnx"]
 [ext_resource type="PackedScene" uid="uid://xtsa3kj57iry" path="res://Boxes/gem_level_portal.tscn" id="111_0kb8g"]
 [ext_resource type="PackedScene" uid="uid://bkcka0v37j3sl" path="res://Boxes/piggybank_orb_red.tscn" id="112_fndqm"]
@@ -194,12 +193,10 @@ scenes/6/scene = ExtResource("99_n2x1u")
 resource_name = "enemies"
 scenes/1/scene = ExtResource("94_gce4p")
 scenes/2/scene = ExtResource("44_w3nap")
-scenes/3/scene = ExtResource("45_a7gk6")
 scenes/4/scene = ExtResource("46_ab34f")
 scenes/5/scene = ExtResource("102_61geq")
 scenes/6/scene = ExtResource("103_8a77s")
 scenes/7/scene = ExtResource("104_8hd6h")
-scenes/9/scene = ExtResource("45_a7gk6")
 scenes/10/scene = ExtResource("95_24lij")
 scenes/11/scene = ExtResource("96_ames8")
 scenes/12/scene = ExtResource("97_816uw")

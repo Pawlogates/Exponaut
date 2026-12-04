@@ -79,6 +79,10 @@ func on_refreshed2_0():
 	
 	if is_out_of_bounds():
 		randomize_position()
+		
+		if "velocity" in master_node:
+			master_node.velocity.y = clamp(master_node.velocity.y, -800, 800)
+			master_node.velocity.x = clamp(master_node.velocity.x, -1200, 1200)
 	
 	#print(master_node.position.y, " ", Globals.World.level_boundary_bottom)
 	

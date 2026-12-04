@@ -1,4 +1,4 @@
-[gd_scene load_steps=138 format=3 uid="uid://0kssgxutpinv"]
+[gd_scene load_steps=139 format=3 uid="uid://0kssgxutpinv"]
 
 [ext_resource type="PackedScene" uid="uid://pu6px63ietmi" path="res://Other/Scenes/world.tscn" id="1_jdv6x"]
 [ext_resource type="PackedScene" uid="uid://b6sm67hlya8p" path="res://Tilesets/tileset_main.tscn" id="2_0icex"]
@@ -111,6 +111,7 @@
 [ext_resource type="PackedScene" uid="uid://cbt6crrcy7rqj" path="res://Triggers/trigger_positional.tscn" id="107_rwybr"]
 [ext_resource type="PackedScene" uid="uid://b4xa4j618bi3v" path="res://Objects/spawner_dust.tscn" id="110_3psl6"]
 [ext_resource type="PackedScene" uid="uid://bpxd8r4jkw7uh" path="res://Objects/sign_message.tscn" id="111_r4x2o"]
+[ext_resource type="PackedScene" uid="uid://c5we8ft88dt1o" path="res://Objects/shrine_portal.tscn" id="112_7e5m0"]
 
 [sub_resource type="Animation" id="Animation_3507k"]
 length = 0.001
@@ -653,3 +654,6 @@ anim_hide_cooldown = 12.0
 pause_duration = 8.0
 camera_target_offset = Vector2(256, 0)
 start_hidden_show_cooldown = 10.0
+
+[node name="Shrine Portal" parent="." index="33" instance=ExtResource("112_7e5m0")]
+position = Vector2(224, -64)

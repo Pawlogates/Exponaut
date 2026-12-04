@@ -550,6 +550,20 @@ offset_right = 1840.0
 offset_bottom = 48.0
 scale = Vector2(0.25, 0.25)
 
+[node name="hint_debug_tools" type="Label" parent="debug_buttons"]
+layout_mode = 0
+offset_top = 160.0
+offset_right = 448.0
+offset_bottom = 334.0
+mouse_filter = 0
+theme = ExtResource("10_sduws")
+theme_override_font_sizes/font_size = 40
+text = "PRESS THESE BUTTONS
+TO TOGGLE THE
+DEBUG TOOLS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="touch_screen_button_general" parent="debug_buttons" instance=ExtResource("12_h25gk")]
 modulate = Color(1, 0.337255, 0.258824, 1)
 z_index = 10
@@ -605,3 +619,5 @@ theme_override_font_sizes/font_size = 40
 text = "debug
 tools"
 horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="debug_buttons/hint_debug_tools" to="." method="_on_hint_debug_tools_mouse_entered"]

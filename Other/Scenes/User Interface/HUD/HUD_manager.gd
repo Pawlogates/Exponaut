@@ -32,8 +32,11 @@ func _ready() -> void:
 	update_collected_collectibles()
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("0"):
-		animation_player.play("hide")
+	if Input.is_action_just_pressed("3"):
+		if Input.is_action_pressed("alt") and Input.is_action_pressed("shift"):
+			animation_player.play("hide")
+			await Globals.await_timer(0.25)
+			visible = true
 
 
 func _on_animation_ui_animation_finished(anim_name: StringName) -> void:

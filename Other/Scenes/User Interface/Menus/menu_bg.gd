@@ -61,8 +61,9 @@ var edge_bottom_right_ready_pos : Vector2
 @export var edge_bottom_left_filepath : String = "res://Other/Scenes/User Interface/Menus/menu_bg_edge.tscn"
 @export var edge_bottom_right_filepath : String = "res://Other/Scenes/User Interface/Menus/menu_bg_edge.tscn"
 
-@export var randomize_basic : bool = true
+@export var randomize_basic : bool = false
 @export var randomize_advanced : bool = false
+@export var randomize_add_edges : bool = false
 
 @export var diffuse : bool = true
 
@@ -95,9 +96,8 @@ func _ready() -> void:
 		speed_multiplier3 = randi_range(0.05, 4)
 		speed_multiplier4 = randi_range(0.05, 4)
 	
-	if randomize_advanced:
-		width = randi_range(50, 2000)
-		height = randi_range(50, 1000)
+	if randomize_basic : deco_randomize_basic()
+	if randomize_advanced : deco_randomize_advanced()
 	
 	if width != -1 : outline_top.size.x = width
 	if width != -1 : outline_bottom.size.x = width
@@ -193,13 +193,32 @@ func _ready() -> void:
 		#edge_bottom_left.visible = false
 		#edge_bottom_right.visible = false
 	
-	#edge_top_left.scale *= outline_top_width / 8
-	#edge_top_right.scale *= outline_top_width / 8
-	#edge_bottom_left.scale *= outline_bottom_width / 8
-	#edge_bottom_right.scale *= outline_bottom_width / 8
+	edge_top_left.scale *= outline_top_width / 8
+	edge_top_right.scale *= outline_top_width / 8
+	edge_bottom_left.scale *= outline_bottom_width / 8
+	edge_bottom_right.scale *= outline_bottom_width / 8
 	
-	outline_right.position.x = outline_top.size.x
-	outline_bottom.position.y = outline_left.size.y
+	if outline_top_width == 4:
+		outline_top.size.x *= 1.25
+		outline_top.position += Vector2(-16, 0)
+	
+	if outline_bottom_width == 4:
+		outline_bottom.size.x *= 1.25
+		outline_bottom.position += Vector2(-24, 16)
+	
+	if outline_left_width == 4:
+		outline_left.size.y *= 1.25
+		outline_left.position += Vector2(0, -16)
+	
+	if outline_right_width == 4:
+		outline_right.size.y *= 1.25
+		outline_right.position += Vector2(12, -16)
+	
+	
+	if outline_right_width == 8:
+		outline_right.position.x = outline_top.size.x
+		outline_bottom.position.y = outline_left.size.y
+	
 	
 	outline_top.position -= margin / 4
 	outline_bottom.position -= margin / 4
@@ -243,6 +262,8 @@ func _ready() -> void:
 	width = outline_top.size.x
 	height = outline_left.size.y
 	
+	#adjust_deco_old()
+	
 	if diffuse:
 		outline_top.size.x -= randi_range(-width / 10, width)
 		outline_bottom.size.x -= randi_range(-width / 10, width)
@@ -284,15 +305,25 @@ func deco_create():
 	edge_bottom_left.rotation_degrees = 0
 	edge_bottom_right.rotation_degrees = -90
 	
-	edge_top_right.position.x = outline_top.size.x + 32
-	edge_top_right.position.y = edge_top_right_start_pos.y + 32
-	edge_bottom_right.position.x = outline_bottom.size.x
-	edge_bottom_right.position.y = edge_bottom_right_start_pos.y + 8
-	edge_bottom_left.position.x = edge_bottom_left_start_pos.x - 32
-	edge_bottom_left.position.y = edge_bottom_left_start_pos.y - 24
+	if outline_bottom_width == 8:
+		edge_top_right.position.x = outline_top.size.x + 32
+		edge_top_right.position.y = edge_top_right_start_pos.y + 32
+		edge_bottom_right.position.x = outline_bottom.size.x
+		edge_bottom_right.position.y = edge_bottom_right_start_pos.y + 8
+		edge_bottom_left.position.x = edge_bottom_left_start_pos.x - 32
+		edge_bottom_left.position.y = edge_bottom_left_start_pos.y - 24
 	
-	if randomize_basic:
-		
+	elif outline_bottom_width == 4:
+		edge_top_right.position.x = outline_top.size.x + 16
+		edge_top_right.position.y = edge_top_right_start_pos.y + 16
+		edge_bottom_right.position.x = outline_bottom.size.x + 8
+		edge_bottom_right.position.y = edge_bottom_right_start_pos.y + 4
+		edge_bottom_left.position.x = edge_bottom_left_start_pos.x - 8
+		edge_bottom_left.position.y = edge_bottom_left_start_pos.y - 11 # subpixel visual oddity "fix"
+		#edge_bottom_left.scale.y *= 1.05
+	
+	
+	if randomize_add_edges:
 		#if Globals.random_bool(1, 1):
 			#scale.x *= -1
 			#position.x += size.x
@@ -504,3 +535,7 @@ func deco_randomize_basic(multiplier : float = 1.0):
 	outline_bottom.size.x = outline_top.size.x
 	outline_left.size.y += randi_range(-15, 15)
 	outline_right.size.y = outline_left.size.y
+
+func deco_randomize_advanced(multiplier : float = 1.0):
+	width = randi_range(50, 2000)
+	height = randi_range(50, 1000)

@@ -1,17 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://bwr75mttg00q4"]
+[gd_scene load_steps=2 format=3 uid="uid://bwr75mttg00q4"]
 
 [ext_resource type="Script" uid="uid://beytu5l283ya8" path="res://Scripts/random_decoration.gd" id="1_wit3c"]
-[ext_resource type="PackedScene" uid="uid://ctk5elqvmpdtp" path="res://Other/Scenes/Random Decoration/container_orb_shadow.tscn" id="2_vonnc"]
-[ext_resource type="PackedScene" uid="uid://bmlgh0xj25hvb" path="res://Other/Scenes/Random Decoration/container_rectangle.tscn" id="3_q077x"]
 
 [node name="random_decoration" type="Node2D"]
 z_index = 10
 script = ExtResource("1_wit3c")
 deco_spread = 32
-
-[node name="container_orb_shadow" parent="." instance=ExtResource("2_vonnc")]
-
-[node name="container_rectangle" parent="." instance=ExtResource("3_q077x")]
 
 [node name="container_decoration" type="Node2D" parent="."]
 

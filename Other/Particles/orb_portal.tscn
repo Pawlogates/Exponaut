@@ -32,7 +32,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Shrine Portal Particle" type="CharacterBody2D"]
+[node name="Shrine Portal Particle" type="CharacterBody2D" groups=["particle"]]
 script = ExtResource("1_xnqb2")
 
 [node name="sprite" type="AnimatedSprite2D" parent="."]

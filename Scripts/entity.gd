@@ -14,23 +14,36 @@ func _ready():
 	#if entity_name == "explosion":
 		#print(instantly_active)
 	
-	if entity_type == "enemy":
-		damage_to_player = true
-		damage_to_player_contact = true
-		damage_from_player = true
-	
-	if entity_type == "box":
-		damage_from_player = true
-		damage_from_entity = true
-	
-	if entity_type == "projectile":
-		damage_to_entity = true
-		on_spawn_move_delay = 0.1
+	#if entity_type == "enemy":
+		#damage_to_player = true
+		#damage_to_player_contact = true
+		#damage_from_player = true
+	#
+	#if entity_type == "box":
+		#damage_from_player = true
+		#damage_from_entity = true
+	#
+	#if entity_type == "projectile":
+		#damage_to_entity = true
+		#on_spawn_move_delay = 0.1
 	
 	# These hardcoded entity property changes should eventually be removed completely.
 	#if entity_type == "collectible":
 		#damage_from_entity = false
 		#damage_from_player = false
+	
+	
+	if item_rarity == -1 : item_rarity = Globals.get_random_rarity()
+	
+	if item_rarity > 0:
+		rarity_shine_around = load("res://Objects/Decorations/deco_highlight_shine_around.tscn").instantiate()
+		rarity_shine_around.scale = Vector2(0.1, 0.1) + Vector2(0.05, 0.05) * item_rarity
+		
+		var l_rarity_color : Array = [Color.GREEN_YELLOW, Color.SKY_BLUE, Color.WEB_PURPLE, Color.DARK_ORANGE, Color.BLACK]
+		rarity_shine_around.modulate = l_rarity_color[item_rarity - 1]
+		rarity_shine_around.modulate.a = 0.25 * item_rarity
+		
+		sprite.add_child(rarity_shine_around)
 	
 	
 	if on_death_rotate_sprite_range != [-1, -1]:
@@ -83,22 +96,6 @@ func _ready():
 	
 	if Globals.gameState_roguelord:
 		z_index = 100
-	
-	if on_collected_unlock_item_filepath != "none":
-		unlock_item_info = [on_collected_unlock_item_filepath, on_collected_unlock_item_rarity, on_collected_unlock_item_level, on_collected_unlock_item_durability]
-		
-		#var item_saved_var_name : String = "qs_item_" + on_collected_unlock_item_filepath
-		#if get(item_saved_var_name) == -1: # If item's level is equal to -1, meaning its not been unlocked.
-			#set(item_saved_var_name, 0)
-	
-	if on_collected_unlock_random_item_weapon:
-		var rolled_weapon_filepath = Globals.get_file_random(["res://Projectiles/"])
-		
-		if Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 10.0), randi_range(1, 10), 1]
-		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 25.0), randi_range(1, 25), randi_range(1, 2)]
-		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 50), randi_range(1, 3)]
-		elif Globals.get_random_bool(75) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 75), randi_range(1, 4)]
-		else: item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 200), randi_range(1, 5)]
 	
 	if item_text_message_copy_weapon_info:
 		if item_weapon_info[3] == 1 : text_message = "[anim_loop_up_down]I" ; text_message_visible = "I" ; modulate = Color.WHITE
@@ -688,6 +685,7 @@ func _process(delta):
 	if is_hidden:
 		modulate.a = 0.0
 	
+	
 	#if not hitbox.monitoring : sprite.scale.x = 4
 	#else : sprite.scale.x = 1
 	
@@ -1006,7 +1004,7 @@ func inside_check_enter(area):
 			
 			velocity.y = Player.velocity.y * 1.25 + randf_range(50, -150)
 			
-			if abs(Player.velocity.x) > 250:
+			if abs(Player.velocity.x) > 500:
 				velocity.x += Player.velocity.x * 1.1 + randf_range(-5, 5)
 			else:
 				velocity.x += Globals.player_direction_x_active * 250 + randf_range(-5, 5)
@@ -1675,14 +1673,66 @@ func handle_collected(target : Node): # The main function of the "collectible" e
 		if is_instance_valid(Overlay.hud_player_experience):
 			Overlay.hud_player_experience.experience_increase(int(experience_value + (randi_range(0, Globals.player_level * Globals.player_level)) + randi_range(-experience_value * 0.1, experience_value * 0.1)))
 	
+	
+	if on_collected_add_item_filepath != "none":
+		
+		if item_rarity == -1:
+			if on_collected_add_item_rarity == -1:
+				item_rarity = Globals.get_random_rarity()
+			else:
+				item_rarity = on_collected_unlock_item_rarity
+		
+		unlock_item_info = [on_collected_add_item_filepath, clamp(Globals.combo_tier, 1, 99), item_rarity, -1.0]
+		Globals.qs_collected_items.append(unlock_item_info) # filepath, quantity, rarity, durability
+		
+		Globals.spawn_scenes(Overlay, load("res://Other/Scenes/hint_scroll_down.tscn"), 1, Vector2(960, 900), -1)
+		Globals.smo(str("+%s %s" % [clamp(Globals.combo_tier, 1, 99), entity_name]))
+	
+	
+	if on_collected_add_item_self:
+		
+		if item_rarity == -1:
+			if on_collected_add_item_rarity == -1:
+				item_rarity = Globals.get_random_rarity()
+			else:
+				item_rarity = on_collected_unlock_item_rarity
+		
+		unlock_item_info = [scene_file_path, clamp(Globals.combo_tier, 1, 99), item_rarity, -1.0]
+		Globals.qs_collected_items.append(unlock_item_info) # filepath, quantity, rarity, durability
+		
+		Globals.spawn_scenes(Overlay, load("res://Other/Scenes/hint_scroll_down.tscn"), 1, Vector2(960, 900), -1)
+		Globals.smo(str("+%s %s" % [clamp(Globals.combo_tier, 1, 99), entity_name]))
+	
+	
 	if on_collected_unlock_item_filepath != "none":
-		Globals.smo(str("You have unlocked a new weapon type: %s" % unlock_item_info[0].replace("res://Projectiles/", "").replace(".tscn", "")))
+		
+		if item_rarity == -1:
+			if on_collected_unlock_item_rarity == -1:
+				item_rarity = Globals.get_random_rarity()
+			else:
+				item_rarity = on_collected_unlock_item_rarity
+		
+		unlock_item_info = [on_collected_unlock_item_filepath, clamp(Globals.combo_tier, 1, 99), item_rarity, -1.0]
 		Globals.qs_collected_items.append(unlock_item_info)
+		
+		Globals.smo(str("You have unlocked a new weapon type: %s" % unlock_item_info[0].replace("res://Projectiles/", "").replace(".tscn", "")), 4)
 		Globals.spawn_scenes(Overlay, load("res://Other/Scenes/hint_scroll_down.tscn"), 1, Vector2(960, 900), -1)
 	
+	
 	if on_collected_unlock_random_item_weapon:
-		Globals.smo(str("You have unlocked a new weapon type: %s" % item_weapon_info[0].replace("res://Projectiles/", "").replace(".tscn", "")))
-		Globals.qs_collected_items.append(item_weapon_info)
+	
+		var rolled_weapon_filepath = Globals.get_file_random(["res://Projectiles/"])
+		if Globals.get_random_bool(90) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 10.0), randi_range(1, 10), 1]
+		elif Globals.get_random_bool(90) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 25.0), randi_range(1, 25), randi_range(1, 2)]
+		elif Globals.get_random_bool(90) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 50), randi_range(1, 3)]
+		elif Globals.get_random_bool(90) : item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 75), randi_range(1, 4)]
+		else: item_weapon_info = [rolled_weapon_filepath, randf_range(0.1, 100.0), randi_range(1, 200), randi_range(1, 5)]
+		
+		
+		unlock_item_info = [rolled_weapon_filepath, clamp(Globals.combo_tier, 1, 99), item_rarity, -1.0]
+		Globals.qs_collected_items.append(unlock_item_info)
+		
+		Globals.smo(str("You have unlocked a new weapon type: %s" % unlock_item_info[0].replace("res://Projectiles/", "").replace(".tscn", "")), 4)
 		Globals.spawn_scenes(Overlay, load("res://Other/Scenes/hint_scroll_down.tscn"), 1, Vector2(960, 900), -1)
 	
 	
@@ -1761,16 +1811,23 @@ func handle_collected(target : Node): # The main function of the "collectible" e
 func handle_hittable(target):
 	if dead : return
 	
-	if entity_type == "enemy":
-		#Globals.smo(str(entity_name, " FRIENDLY: ", is_friendly(target)))
+	if target.is_in_group("entity"):
+		if (damage_from_entity and damage_from_entity_contact) and (target.damage_to_entity and target.damage_to_entity_contact):
 		
-		if is_friendly(target) : return
-		#elif (family == "Player" and target.family == "enemy" or family == "enemy" and target.family == "Player"):
-			#Globals.smo(str(entity_name, " 5555"))
-		else : handle_hit(target)
+			if entity_type == "enemy":
+				#Globals.smo(str(entity_name, " FRIENDLY: ", is_friendly(target)))
+				
+				if is_friendly(target) : return
+				#elif (family == "Player" and target.family == "enemy" or family == "enemy" and target.family == "Player"):
+					#Globals.smo(str(entity_name, " 5555"))
+				else : handle_hit(target)
+			
+			else:
+				handle_hit(target)
 	
-	else:
-		handle_hit(target)
+	elif target.is_in_group("Player"):
+		if damage_from_player and damage_from_player_contact:
+			handle_hit(target)
 
 
 func handle_collidable(_body):
@@ -2072,7 +2129,7 @@ func handle_damage(value, type : String = "normal", source : Node = self):
 			if family == "enemy" or damage_from_player:
 				health_value -= value ; health_value = clamp(health_value, 0, 9999)
 		
-		elif source.family == "enemy":
+		else:
 			if family == "Player" or damage_from_entity:
 				if entity_type == "box":
 					health_value -= value * 4 ; health_value = clamp(health_value, 0, 9999)

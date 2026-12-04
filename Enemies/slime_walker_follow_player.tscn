@@ -1,8 +1,15 @@
-[gd_scene load_steps=16 format=3 uid="uid://d1uk4uus2sc6y"]
+[gd_scene load_steps=18 format=3 uid="uid://cvpdm32ey0c2l"]
 
-[ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_obf70"]
-[ext_resource type="SpriteFrames" uid="uid://7ree2fflq7ta" path="res://Assets/Graphics/sprites/packed/enemies/glades_slime.tres" id="3_tteay"]
-[ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="4_d4dqt"]
+[ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_7k2qt"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_hl7ar"]
+[ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="3_0tnt6"]
+[ext_resource type="SpriteFrames" uid="uid://7ree2fflq7ta" path="res://Assets/Graphics/sprites/packed/enemies/glades_slime.tres" id="3_yxpss"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yxpss"]
+shader = ExtResource("2_hl7ar")
+shader_parameter/hue_value = 0.725
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="Animation" id="Animation_snhod"]
 length = 0.001
@@ -502,18 +509,15 @@ _data = {
 &"rotate_around_y_fade_out": SubResource("Animation_75qk4")
 }
 
-[node name="glades_walker" instance=ExtResource("1_obf70")]
+[node name="slime" instance=ExtResource("1_7k2qt")]
 collision_layer = 0
 collectable = false
 hittable = true
-health_value = 2000
-score_value = 750
-experience_value = 2000
-movement_type = "move_x"
-speed = 50
+health_value = 200
+score_value = 100
+movement_type = "follow_player_x"
+speed = 100
 family = "enemy"
-damage_from_entity = true
-damage_from_player = true
 damage_to_entity = true
 damage_to_player = true
 pushable_by_entity = false
@@ -521,60 +525,40 @@ pushable_by_player = false
 can_move = true
 ignore_gravity = false
 on_ledge_turn = true
-on_hit_change_direction_x_copy_entity = true
 on_death_spawn_entity = true
 on_death_spawn_entity_scene_filepath = "uid://ck8hejss7023o"
-on_death_spawn_entity_quantity = 12
-on_death_spawn_entity2 = true
-on_death_spawn_entity2_chance = 50.0
-on_death_spawn_entity2_scene_filepath = "uid://1ryqdsnja4rm"
-on_death_spawn_entity2_quantity = 4
-on_death_spawn_entity3 = true
-on_death_spawn_entity3_scene_filepath = "uid://oxvewjp1soes"
+on_death_spawn_entity_quantity = 4
 on_hit_spawn_entity = true
 on_hit_spawn_entity_chance = 5.0
 on_hit_spawn_entity_scene_filepath = "uid://ck8hejss7023o"
-on_hit_spawn_entity2 = true
-on_hit_spawn_entity2_chance = 1.0
-on_hit_spawn_entity2_scene_filepath = "uid://1ryqdsnja4rm"
-on_hit_spawn_entity3 = true
-on_hit_spawn_entity3_chance = 10.0
-on_hit_spawn_entity3_scene_filepath = "uid://oxvewjp1soes"
-on_hit_spawn_entity3_add_velocity_range = [Vector2(-100, -1200), Vector2(100, -200)]
-patrolling = true
-on_patrolling_spotted_jump = true
 breakable = true
 start_animation = "none"
 can_change_sprite_anim = true
 on_death_effect_thrownAway = true
 on_death_decoration_nodes_effect_thrownAway = true
-on_alt_walk_alt_show_text = true
-on_alt_walk_alt_text_message = "[anim_rotate_around_y_fade_out]++++++++++"
-on_alt_walk_alt_text_delete_cooldown = 1.0
-on_alt_walk_alt_text_add_scale = Vector2(-0.4, -0.4)
-on_alt_walk_alt_text_add_pos = Vector2(0, 0)
-sfx_self_death_filepath = "uid://ra31d4a8kue6"
+idle_sfx = true
+idle_sfx_randomize_cooldown = true
 on_wall_sprite_anim_reflect_straight = true
-block_effect_dead = true
-entity_name = "glades_walker"
+entity_name = "togglebot"
 entity_type = "enemy"
 
 [node name="sprite" parent="." index="1"]
-modulate = Color(1.38, 0.55, 1.113, 1)
-sprite_frames = ExtResource("3_tteay")
-animation = &"flight"
+material = SubResource("ShaderMaterial_yxpss")
+sprite_frames = ExtResource("3_yxpss")
+animation = &"walk"
+frame_progress = 0.857029
 
 [node name="animation_general" parent="sprite" index="17"]
 libraries = {
 &"": SubResource("AnimationLibrary_5w5jm")
 }
 
-[node name="decoration_gear4" parent="sprite/container_effect_thrownAway" index="0" instance=ExtResource("4_d4dqt")]
+[node name="decoration_gear4" parent="sprite/container_effect_thrownAway" index="0" instance=ExtResource("3_0tnt6")]
 z_index = -4
 position = Vector2(-21, -5)
 scale = Vector2(0.085, 0.085)
 
-[node name="decoration_gear5" parent="sprite/container_effect_thrownAway" index="1" instance=ExtResource("4_d4dqt")]
+[node name="decoration_gear5" parent="sprite/container_effect_thrownAway" index="1" instance=ExtResource("3_0tnt6")]
 z_index = -4
 position = Vector2(15, 2)
 scale = Vector2(0.085, 0.085)
@@ -584,3 +568,6 @@ modulate = Color(1, 1, 1, 0.01)
 
 [node name="CollisionShape2D" parent="scan_reset_puzzle_coverage" index="0"]
 debug_color = Color(0.87254, 0.318312, 0.37752, 0)
+
+[node name="cooldown_toggle_hitbox" parent="." index="22"]
+wait_time = 0.05

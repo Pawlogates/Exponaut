@@ -50,6 +50,18 @@ var dead = false
 var damage_value = 15
 var direction_active_x : int = 1
 
+var damage_to_entity : bool = true
+var damage_to_entity_contact : bool = true
+var damage_to_player : bool = false
+var damage_to_player_contact : bool = false
+
+var damage_from_entity : bool = false
+var damage_from_entity_contact : bool = false
+var damage_from_player : bool = false
+var damage_from_player_contact : bool = false
+
+var active : bool = true
+
 
 func _ready():
 	set_name("player_projectile_phaser") # why?

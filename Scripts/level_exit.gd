@@ -1,6 +1,7 @@
 extends Node2D
 
 var number_activated : int = 0
+var active : bool = false
 
 @onready var bg_animation_general: AnimationPlayer = $bg/animation_general2
 @onready var bg_animation_gear: AnimationPlayer = $bg/animation_gear2
@@ -13,12 +14,19 @@ var number_activated : int = 0
 
 
 func _ready() -> void:
+	add_to_group("level_object")
+	
 	bg_animation_general.speed_scale = randf_range(0.75, 1.25)
 	bg_animation_gear.speed_scale = randf_range(0.75, 1.25)
 	orbs_animation_general.speed_scale = randf_range(0.75, 1.25)
 	orbs_animation_gear.speed_scale = randf_range(0.75, 1.25)
+	
+	await Globals.await_timer(4)
+	
+	active = true
 
 func _on_area_entered(area):
+	if not active : return
 	if not area.is_in_group("player_hitbox") : return
 	if Globals.node_exists("screen_results_level") : return
 	#if Globals.World.level_finished : return

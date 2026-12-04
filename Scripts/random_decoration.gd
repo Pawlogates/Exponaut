@@ -27,7 +27,10 @@ var unique_number : int = -1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	await Globals.await_timer(randf_range(0.05, 0.25))
+	if deco_layer == "bg" : if Globals.get_random_bool(90) : queue_free()
+	if is_instance_valid(debug_marker) : debug_marker.queue_free()
+	
+	await get_tree().create_timer(randf_range(0.01, 1.0), true).timeout
 	
 	unique_number = randi_range(0, 9999)
 	
@@ -37,16 +40,14 @@ func _ready() -> void:
 	var scan_always_active : Node = preload("res://Other/Scenes/scan_always_active.tscn").instantiate()
 	add_child(scan_always_active)
 	
-	if is_instance_valid(debug_marker) : debug_marker.queue_free()
-	
 	#if Globals.get_random_bool(50):
 	#await Globals.await_timer(randf_range(0.05, 0.5))
 	
 	decoration_create()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+#func _process(_delta: float) -> void:
+	#pass
 
 func spawn_glow_shadow():
 	if Globals.get_random_bool(2) : return
@@ -62,7 +63,10 @@ func decoration_create():
 			var new_container_orb_shadow : Node = load("res://Other/Scenes/Random Decoration/container_orb_shadow.tscn").instantiate()
 			add_child(new_container_orb_shadow)
 			container_orb_shadow = new_container_orb_shadow
-	
+		
+		await get_tree().create_timer(randf_range(0.01, 1.0), true).timeout
+		
+		
 		if not is_instance_valid(container_rectangle):
 			var new_container_rectangle : Node = load("res://Other/Scenes/Random Decoration/container_rectangle.tscn").instantiate()
 			add_child(new_container_rectangle)
@@ -70,10 +74,10 @@ func decoration_create():
 		
 		if Globals.get_random_bool(1) : Globals.spawn_scenes(container_decoration, load("res://Objects/Decorations/decoration_gear_random_type_tiny.tscn"), 1, Vector2(randi_range(-64, 64), randi_range(-32, 64)), -1)
 		
-		if is_instance_valid(back):
-			back.queue_free()
-		if is_instance_valid(front):
-			front.modulate.a = 1
+		#if is_instance_valid(back):
+			#back.queue_free()
+		#if is_instance_valid(front):
+			#front.modulate.a = 1
 	
 	# hack below
 	if is_instance_valid(back):
@@ -149,16 +153,18 @@ func decoration_create():
 			deco_part.modulate = Color.BLACK
 			deco_part.modulate.a = randf_range(0.1, 1)
 		
+		if not is_instance_valid(container_decoration) : return
+		
 		if not Globals.get_random_bool(deco_skip_chance) : container_decoration.add_child(deco_part)
 
-func decoration_delete():
-	if is_instance_valid(container_decoration):
-		for node in container_decoration.get_children():
-			node.queue_free()
-	if is_instance_valid(container_rectangle):
-		container_rectangle.queue_free()
-	if is_instance_valid(container_orb_shadow):
-		container_orb_shadow.queue_free()
+#func decoration_delete(): # unused due to unloading
+	#if is_instance_valid(container_decoration):
+		#for node in container_decoration.get_children():
+			#node.queue_free()
+	#if is_instance_valid(container_rectangle):
+		#container_rectangle.queue_free()
+	#if is_instance_valid(container_orb_shadow):
+		#container_orb_shadow.queue_free()
 
 
 var loader_node : Node

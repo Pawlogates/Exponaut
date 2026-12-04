@@ -20,6 +20,7 @@ _data = {
 [node name="ScoreDisplay" type="Node2D" groups=["score_display"]]
 process_mode = 3
 position = Vector2(32, 32)
+scale = Vector2(0.75, 0.75)
 script = ExtResource("2_y2l1u")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

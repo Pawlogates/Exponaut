@@ -530,8 +530,13 @@ func reassign_general():
 	return [World, Player]
 
 
+var block_change_main_scene : bool = false
+
 # Do not change the required type of the "scene_filepath" variable, as there may still be calls passing it as a [PackedScene].
 func change_main_scene(scene_filepath, _instant : bool = false, anim_name : String = "black_fade_in", _anim_delay : float = 0.0):
+	if block_change_main_scene : return
+	block_change_main_scene = true
+	
 	if scene_filepath is PackedScene:
 		var scene = scene_filepath.instantiate()
 		scene_filepath = scene.scene_file_path
@@ -561,6 +566,8 @@ func change_main_scene(scene_filepath, _instant : bool = false, anim_name : Stri
 	await get_tree().create_timer(0.25, true).timeout
 	
 	main_scene_changed.emit()
+	
+	block_change_main_scene = false
 
 
 var block_online : bool = true
@@ -625,7 +632,7 @@ var left_total_majorCollectibles_key : int = 0
 var left_total_enemies : int = 0
 
 # Entity Editor - [START]
-var weapon_main : String = "melee_tie_spinner"
+var weapon_main : String = "res://Projectiles/tie_charged.tscn"
 var weapon_secondary : String = "none" # The name of the secondary projectile, which there is a specific amount of, unlike the complex main projectile that can have an uncountable amount of variation.
 var weapon : Dictionary = {"apply_default" : true} # All the property values needed to construct the main projectile.
 # Note: At some point, the "weapon" variable should be renamed to "weapon_custom", which is more accurate.
@@ -730,10 +737,12 @@ func update_entity():
 
 # Entity Editor - [END]
 
-# Quickselect - [START]
-# ["example" (name), 4 (rarity : 0-4), 100.0 (durability : 0.0-9999.9)]
+# Quickselect - [START] # Should be renamed to "inventory".
+# ["example.tscn" (scene_filepath), 99 (quantity), 4 (rarity : 0-4), 100.0 (durability : 0.0-9999.9)]
 var qs_collected_items : Array = []
+var qs_l_collected_item_info : Array = [] # A simple list used just for performance reasons. It is updated inside the Player ("func update_inventory():") every 4 seconds, and any item duplicates are handled there as well.
 
+# unused?
 var qs_list_weapon_name : Array = ["tie_charged", "iceball_shard_small", "iceball_into_shards_on_timeout", "iceball_shards_on_landed", "fireball", "fireball_into_bomb", "fireball_into_bombs_over_time", "fire", "flamethrower", "saw", "boomerang", "bomb", "rocket", "saw_small"]
 
 var qs_item_info_tie_charged : Dictionary = {"item_scene_filepath" : load("res://Projectiles/tie_charged.tscn"), "icon_rect" : Rect2(384.0, 256.0, 128, 128)}
@@ -1350,20 +1359,22 @@ func handle_debug_actions():
 				on_key_spawn_entity()
 			
 			elif Input.is_action_just_pressed("move_left"):
-				on_key_spawn_entity_filepath = get_file_random()
-				on_key_spawn_entity()
-				
+			
 				if on_key_spawn_entity_filepath_l_blocked != []:
 					on_key_spawn_entity_filepath_l_blocked.clear()
 					smo("The blocked file list has been reset (relevant for ALT + D).", 2, main_scene, Vector2(0, -640))
 					smo("The entity category has been reset.", 6, main_scene, Vector2(0, -128))
+				
+				else:
+					on_key_spawn_entity_filepath = get_file_random()
+					on_key_spawn_entity()
 			
 			elif Input.is_action_just_pressed("move_right"):
 				if on_key_spawn_entity_filepath_l_blocked == []:
 					on_key_spawn_entity_filepath_category = "Collectibles"
 					if get_random_bool(50):
 						if get_random_bool(50) : on_key_spawn_entity_filepath_category = "Enemies"
-						elif get_random_bool(25) : on_key_spawn_entity_filepath_category = "Boxes"
+						elif get_random_bool(75) : on_key_spawn_entity_filepath_category = "Boxes"
 						elif get_random_bool(25) : on_key_spawn_entity_filepath_category = "Projectiles"
 						else : on_key_spawn_entity_filepath_category = "Blocks"
 					
@@ -1381,11 +1392,16 @@ func handle_debug_actions():
 						break
 				
 				on_key_spawn_entity_filepath_l_blocked.append(on_key_spawn_entity_filepath)
-				smo(on_key_spawn_entity_filepath, 4, main_scene, Vector2(0, -128))
+				smo(clean_up(on_key_spawn_entity_filepath), 4, main_scene, Vector2(0, -128))
 		
 		
 		if Input.is_action_just_pressed("1"):
-			delete_all_entities()
+		
+			if Input.is_action_pressed("shift"):
+				delete_all_level_objects()
+			
+			else:
+				delete_all_entities()
 		
 		elif Input.is_action_just_pressed("2"):
 			if not target_camera:
@@ -1412,25 +1428,30 @@ func handle_debug_actions():
 				if is_instance_valid(World.tileset_main) : World.tileset_main.visible = opposite_bool(World.tileset_main.visible)
 		
 		elif Input.is_action_just_pressed("4"):
-			if get_random_bool(75):
-				Engine.time_scale = randf_range(0.1, 4.0)
+			if Engine.time_scale == 1.0:
+				if get_random_bool(75):
+					Engine.time_scale = randf_range(1.25, 4.0)
+				else:
+					Engine.time_scale = randf_range(0.1, 0.9)
 			else:
 				Engine.time_scale = 1.0
 			
 			spawn_message_object(str("Engine time scale has been set to: %s." % Engine.time_scale))
 			
-			Overlay.hud_player_experience.level_current = 0
-			Overlay.hud_player_experience.on_level_next()
+			if is_instance_valid(Overlay.hud_player_experience):
+				Overlay.hud_player_experience.level_current = 0
+				Overlay.hud_player_experience.on_level_next()
 		
 		elif Input.is_action_just_pressed("5"):
 			Globals.level_score = randi_range(-100000, 999999)
 			Overlay.hud_player_experience.on_level_next()
+			qs_collected_items = []
 		
 		elif Input.is_action_just_pressed("6"):
 			#levelSet_id = "all"
 			#change_main_scene(scene_levelSet_screen)
 			
-			change_main_scene(load("res://Levels/rl_glades.tscn"))
+			change_main_scene(load("res://Levels/debug.tscn"))
 		
 		elif Input.is_action_just_pressed("8"):
 			if get_window().content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT:
@@ -2177,7 +2198,7 @@ func handle_debug_tools():
 			Overlay.get_node("debug_display_messages").delete_messages(true)
 
 
-func spawn_message_object(message_text = "message", message_anim_speed : float = 2.0, target : Node = main_scene, add_position : Vector2 = Player.position, add_scale : Vector2 = Vector2(0, 0), spawn_delay : float = 0.0):
+func spawn_message_object(message_text = "message", message_anim_speed : float = 8.0, target : Node = main_scene, add_position : Vector2 = Player.position, add_scale : Vector2 = Vector2(0, 0), spawn_delay : float = 0.0):
 	if spawn_delay : await get_tree().create_timer(spawn_delay, true).timeout
 	#if not is_inside_tree() : return
 	
@@ -2190,7 +2211,7 @@ func spawn_message_object(message_text = "message", message_anim_speed : float =
 	message_object.message_anim_speed = message_anim_speed
 	target.add_child(message_object)
 
-func smo(message_text = "message", message_anim_speed : float = 2.0, target : Node = main_scene, add_position : Vector2 = Globals.player_position, add_scale : Vector2 = Vector2(0, 0), spawn_delay : float = 0.0):
+func smo(message_text = "message", message_anim_speed : float = 8.0, target : Node = main_scene, add_position : Vector2 = Globals.player_position, add_scale : Vector2 = Vector2(0, 0), spawn_delay : float = 0.0):
 	spawn_message_object(message_text, message_anim_speed, target, add_position, add_scale, spawn_delay)
 
 
@@ -2214,9 +2235,14 @@ var next_level_filepath : String = "none"
 
 
 func delete_all_entities():
-	for entity in get_tree().get_nodes_in_group("entity") + get_tree().get_nodes_in_group("level_object") + get_tree().get_nodes_in_group("menu_entity_editor_behavior_button"):
+	for entity in get_tree().get_nodes_in_group("entity"):
 		if not entity.is_in_group("entity_editor_preview"):
 			entity.queue_free()
+
+func delete_all_level_objects():
+	for level_object in get_tree().get_nodes_in_group("entity") + get_tree().get_nodes_in_group("level_object") + get_tree().get_nodes_in_group("menu_entity_editor_behavior_button") + get_tree().get_nodes_in_group("shrine_portal") + get_tree().get_nodes_in_group("particle"):
+		if not level_object.is_in_group("entity_editor_preview"):
+			level_object.queue_free()
 
 func reload_lists_general():
 	#qs_list_weapon_name = await get_files("res://Projectiles", "rocket")
@@ -2393,3 +2419,24 @@ func on_key_spawn_entity():
 	var spawned_scenes : Array = await spawn_scenes(World, on_key_spawn_entity_filepath, 1, Player.position + Vector2(randi_range(-256, 256), randi_range(-256, 64)), 30)
 	for scene in spawned_scenes:
 		scene.add_to_group("level_object")
+
+
+func get_random_rarity():
+	var item_rarity : int = 0
+	var rarity_set : bool = false
+	
+	while not rarity_set:
+		if get_random_bool(25) : item_rarity += 1 ; rarity_set = false
+		else : rarity_set = true
+		if item_rarity >= 4 : break
+	
+	return item_rarity
+
+
+func clean_up(value):
+	if value is String:
+		var l_redundant_text : Array = [".tscn", "res://Collectibles/", "res://Enemies/", "res://Boxes/", "res://Projectiles/"]
+		for redundant_text in l_redundant_text:
+			value = value.replace(redundant_text, "")
+	
+	return value

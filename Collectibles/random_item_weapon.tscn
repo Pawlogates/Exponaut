@@ -15,6 +15,7 @@ damage_to_player_contact = false
 can_move = true
 ignore_gravity = false
 on_spawn_show_text = true
+on_collected_add_item_self = false
 on_collected_unlock_random_item_weapon = true
 item_text_message_copy_weapon_info = true
 start_animation = "none"

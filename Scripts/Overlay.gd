@@ -9,8 +9,13 @@ extends CanvasLayer
 @onready var hud_combo_manager : Node
 @onready var hud_score_display : Node
 
+@onready var hud_level_time_display : Node
+
 @onready var screen_color = $screen_color
 @onready var animation_player = $AnimationPlayer
+
+@onready var hint_debug_tools: Label = $debug_buttons/hint_debug_tools
+
 
 func _ready():
 	Globals.gameState_changed.connect(reassign_general)
@@ -28,6 +33,7 @@ func _ready():
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("0"):
 		screen_color.visible = false
+		reassign_general()
 
 
 # Called from anywhere outside of this script. Example: animation("black_fade_in", 1.0, false, true)
@@ -69,6 +75,8 @@ func reassign_general():
 	
 	hud_combo_manager = get_tree().get_first_node_in_group("combo_manager")
 	hud_score_display = get_tree().get_first_node_in_group("score_display")
+	
+	hud_level_time_display = get_tree().get_first_node_in_group("hud_level_time_display")
 
 
 func screen_black():
@@ -85,3 +93,8 @@ func screen_hide():
 func on_refreshed2_0():
 	if Globals.debug_hide_screen_transitions:
 		if is_instance_valid(screen_color) : screen_color.visible = false
+
+
+func _on_hint_debug_tools_mouse_entered() -> void:
+	if not Globals.gameState_justStarted:
+		hint_debug_tools.visible = false

@@ -1,8 +1,8 @@
-[gd_scene load_steps=16 format=3 uid="uid://cxrjuhh6rwmi3"]
+[gd_scene load_steps=16 format=3 uid="uid://cp0u6b4p87wee"]
 
-[ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_dwh6e"]
-[ext_resource type="SpriteFrames" uid="uid://bgfn75cett8p4" path="res://Assets/Graphics/sprites/packed/enemies/enemy_hedgehog.tres" id="2_obhxx"]
-[ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="3_ou6xf"]
+[ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_kg3f5"]
+[ext_resource type="SpriteFrames" uid="uid://bsnva6afckdr4" path="res://Assets/Graphics/sprites/packed/enemies/glades_slime_harmless.tres" id="2_kg3f5"]
+[ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="3_mu21n"]
 
 [sub_resource type="Animation" id="Animation_snhod"]
 length = 0.001
@@ -502,16 +502,17 @@ _data = {
 &"rotate_around_y_fade_out": SubResource("Animation_75qk4")
 }
 
-[node name="togglebot" instance=ExtResource("1_dwh6e")]
+[node name="slime" instance=ExtResource("1_kg3f5")]
 collision_layer = 0
 collectable = false
 hittable = true
-health_value = 125
+health_value = 200
 score_value = 100
 movement_type = "move_x"
 speed = 100
 family = "enemy"
-damage_to_player = true
+damage_to_entity_contact = false
+damage_to_player_contact = false
 pushable_by_entity = false
 pushable_by_player = false
 can_move = true
@@ -535,21 +536,21 @@ entity_name = "togglebot"
 entity_type = "enemy"
 
 [node name="sprite" parent="." index="1"]
-modulate = Color(0.218, 3.867, 1.105, 1)
-sprite_frames = ExtResource("2_obhxx")
+sprite_frames = ExtResource("2_kg3f5")
 animation = &"attack"
+frame_progress = 0.229549
 
 [node name="animation_general" parent="sprite" index="17"]
 libraries = {
 &"": SubResource("AnimationLibrary_5w5jm")
 }
 
-[node name="decoration_gear4" parent="sprite/container_effect_thrownAway" index="0" instance=ExtResource("3_ou6xf")]
+[node name="decoration_gear4" parent="sprite/container_effect_thrownAway" index="0" instance=ExtResource("3_mu21n")]
 z_index = -4
 position = Vector2(-21, -5)
 scale = Vector2(0.085, 0.085)
 
-[node name="decoration_gear5" parent="sprite/container_effect_thrownAway" index="1" instance=ExtResource("3_ou6xf")]
+[node name="decoration_gear5" parent="sprite/container_effect_thrownAway" index="1" instance=ExtResource("3_mu21n")]
 z_index = -4
 position = Vector2(15, 2)
 scale = Vector2(0.085, 0.085)

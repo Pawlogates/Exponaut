@@ -13,6 +13,8 @@ shader_parameter/diffusion = -2.495
 [node name="piggybank_orb_red" instance=ExtResource("1_bgohy")]
 collectable = false
 hittable = true
+damage_to_entity = true
+damage_to_entity_contact = false
 damage_to_player_contact = false
 can_move = true
 ignore_gravity = false

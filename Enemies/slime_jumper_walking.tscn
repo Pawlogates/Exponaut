@@ -1,8 +1,15 @@
-[gd_scene load_steps=16 format=3 uid="uid://bh63kyuem67yy"]
+[gd_scene load_steps=18 format=3 uid="uid://bh63kyuem67yy"]
 
 [ext_resource type="PackedScene" uid="uid://wgtcgh1uo037" path="res://Other/Scenes/entity_base.tscn" id="1_lwd8d"]
-[ext_resource type="SpriteFrames" uid="uid://b1qdjut2q8ia1" path="res://Assets/Graphics/sprites/packed/enemies/enemy_frog.tres" id="2_gh0ty"]
+[ext_resource type="Shader" uid="uid://cmxevu6p4n1ey" path="res://Other/Shaders/hueShift_effect.gdshader" id="2_gh0ty"]
 [ext_resource type="PackedScene" uid="uid://dlpjl7dfwlbdb" path="res://Objects/Decorations/decoration_gear_random_type.tscn" id="3_f1l6v"]
+[ext_resource type="SpriteFrames" uid="uid://7ree2fflq7ta" path="res://Assets/Graphics/sprites/packed/enemies/glades_slime.tres" id="3_wuhdc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xto6"]
+shader = ExtResource("2_gh0ty")
+shader_parameter/hue_value = 0.39
+shader_parameter/strength = 1.0
+shader_parameter/diffusion = 0.0
 
 [sub_resource type="Animation" id="Animation_snhod"]
 length = 0.001
@@ -502,7 +509,7 @@ _data = {
 &"rotate_around_y_fade_out": SubResource("Animation_75qk4")
 }
 
-[node name="slime_jumper" instance=ExtResource("1_lwd8d")]
+[node name="slime" instance=ExtResource("1_lwd8d")]
 collision_layer = 0
 collectable = false
 hittable = true
@@ -535,8 +542,8 @@ entity_name = "slime_jumper"
 entity_type = "enemy"
 
 [node name="sprite" parent="." index="1"]
-modulate = Color(0.933333, 1, 0.27451, 1)
-sprite_frames = ExtResource("2_gh0ty")
+material = SubResource("ShaderMaterial_5xto6")
+sprite_frames = ExtResource("3_wuhdc")
 outline_color = Color(1, 0.458824, 0, 1)
 
 [node name="animation_general" parent="sprite" index="17"]

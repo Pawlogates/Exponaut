@@ -14,11 +14,6 @@ var debug_screen: Control # Added and deleted on demand.
 
 @onready var screen_levelFinished = Node
 
-@onready var hud_level_time = Node
-@onready var hud_player_health = Node
-@onready var hud_collected_keys = Node
-@onready var hud_total_keys = Node
-
 var level_filepath : String = "default"
 
 
@@ -64,19 +59,56 @@ var bg_instant_offset = true
 # Randomized level: - [START]:
 @export var rl_force_disable : bool = false
 
+@export var rl_enemy_quantity : int = -1
+@export var rl_collectible_quantity : int = -1
+@export var rl_box_quantity : int = -1
+
+@export var rl_item_pickup_weapon_quantity : int = -1
+
+@export_file("*.tscn") var rl_biome_enemy1_filepath = "res://Enemies/slime_walker_harmless.tscn"
+@export_file("*.tscn") var rl_biome_enemy2_filepath = "res://Enemies/slime_walker.tscn"
+@export_file("*.tscn") var rl_biome_enemy3_filepath = "res://Enemies/slime_jumper_forward.tscn"
+@export_file("*.tscn") var rl_biome_enemy4_filepath = "res://Enemies/slime_walker_follow_player_if_spotted.tscn"
+@export_file("*.tscn") var rl_biome_enemy5_filepath = "res://Enemies/slime_jumper_walking.tscn"
+@export_file("*.tscn") var rl_biome_enemy6_filepath = "res://Enemies/slime_walker_follow_player.tscn"
+@export_file("*.tscn") var rl_biome_enemy7_filepath = "res://Enemies/slime_jumper.tscn"
+@export_file("*.tscn") var rl_biome_enemy8_filepath = "res://Enemies/slime_walker_harmless.tscn"
+@export_file("*.tscn") var rl_biome_enemy9_filepath = "none"
+@export_file("*.tscn") var rl_biome_enemy10_filepath = "none"
+
+@export_file("*.tscn") var rl_biome_collectible1_filepath = "res://Collectibles/apple_floating.tscn"
+@export_file("*.tscn") var rl_biome_collectible2_filepath = "res://Collectibles/apple.tscn"
+@export_file("*.tscn") var rl_biome_collectible3_filepath = "res://Collectibles/grape.tscn"
+@export_file("*.tscn") var rl_biome_collectible4_filepath = "res://Collectibles/orange.tscn"
+@export_file("*.tscn") var rl_biome_collectible5_filepath = "res://Collectibles/jewel.tscn"
+@export_file("*.tscn") var rl_biome_collectible6_filepath = "none"
+@export_file("*.tscn") var rl_biome_collectible7_filepath = "none"
+@export_file("*.tscn") var rl_biome_collectible8_filepath = "none"
+@export_file("*.tscn") var rl_biome_collectible9_filepath = "none"
+@export_file("*.tscn") var rl_biome_collectible10_filepath = "none"
+
+@export_file("*.tscn") var rl_biome_box1_filepath = "res://Boxes/piggybank_coins_timed.tscn"
+@export_file("*.tscn") var rl_biome_box2_filepath = "res://Boxes/piggybank_coins.tscn"
+@export_file("*.tscn") var rl_biome_box3_filepath = "res://Boxes/multiple_apple.tscn"
+@export_file("*.tscn") var rl_biome_box4_filepath = "res://Boxes/multiple_apple_and_grape.tscn"
+@export_file("*.tscn") var rl_biome_box5_filepath = "res://Boxes/piggybank_coins_and_gems.tscn"
+@export_file("*.tscn") var rl_biome_box6_filepath = "none"
+@export_file("*.tscn") var rl_biome_box7_filepath = "none"
+@export_file("*.tscn") var rl_biome_box8_filepath = "none"
+@export_file("*.tscn") var rl_biome_box9_filepath = "none"
+@export_file("*.tscn") var rl_biome_box10_filepath = "none"
+
+
+@export var rl_l_current_level_enemy_filepath : Array = []
+@export var rl_l_current_level_collectible_filepath : Array = []
+@export var rl_l_current_level_box_filepath : Array = []
+
 @export var rl_property_pickup_bool_quantity : int = 0
 @export var rl_property_pickup_int_float_quantity : int = 0
 @export var rl_property_pickup_Vector2_quantity : int = 0
 @export var rl_property_pickup_Array_quantity : int = 0
 @export var rl_property_pickup_range_int_float_quantity : int = 0
 @export var rl_property_pickup_range_vector2_quantity : int = 0
-
-@export var rl_item_pickup_weapon_quantity : int = 0
-@export var rl_collectible_quantity : int = 0
-@export var rl_enemy_quantity : int = 0
-@export var rl_l_current_level_enemy_filepath : Array = []
-@export var rl_l_current_level_collectible_filepath : Array = []
-@export var rl_l_current_level_box_filepath : Array = []
 # Randomized level: - [START]:
 
 
@@ -168,6 +200,8 @@ func _ready():
 	
 	Globals.gameState_changed.emit()
 	
+	Globals.refreshed4_0.connect(on_refreshed4_0)
+	
 	Globals.exit_activated.connect(on_exit_activated)
 	Globals.level_finished.connect(on_level_finished)
 	
@@ -215,6 +249,21 @@ func _ready():
 		camera_boundary_bottom = level_boundary_bottom + 32
 	
 	if Globals.gameState_roguelord and not rl_force_disable:
+		if Globals.player_level > 4:
+			rl_biome_enemy1_filepath = Globals.get_file_random()
+			rl_biome_enemy2_filepath = Globals.get_file_random()
+			rl_biome_enemy3_filepath = Globals.get_file_random()
+			
+			rl_biome_box1_filepath = Globals.get_file_random()
+			rl_biome_box2_filepath = Globals.get_file_random()
+			rl_biome_box3_filepath = Globals.get_file_random()
+			rl_biome_box4_filepath = Globals.get_file_random()
+			
+			rl_biome_collectible1_filepath = Globals.get_file_random()
+			rl_biome_collectible2_filepath = Globals.get_file_random()
+			rl_biome_collectible3_filepath = Globals.get_file_random()
+			rl_biome_collectible4_filepath = Globals.get_file_random()
+			rl_biome_collectible5_filepath = Globals.get_file_random()
 		
 		#Globals.settings_level_object_active_range = 800
 		
@@ -232,25 +281,33 @@ func _ready():
 				level_exit.position.y = randi_range(-64, -320)
 				add_child(level_exit)
 			
-			rl_l_current_level_enemy_filepath.append(Globals.get_file_random(["res://Enemies/"]))
-			for x in 10:
-				if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 40 + x))) : continue
-				rl_l_current_level_enemy_filepath.append(Globals.get_file_random(["res://Enemies/"]))
+			#rl_l_current_level_enemy_filepath.append(Globals.get_file_random(["res://Enemies/"]))
+			#for x in 10:
+				#if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 40 + x))) : continue
+				#rl_l_current_level_enemy_filepath.append(Globals.get_file_random(["res://Enemies/"]))
+			#
+			#rl_l_current_level_collectible_filepath.append(Globals.get_file_random(["res://Collectibles/"]))
+			#for x in 10:
+				#if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 20 + x))) : continue
+				#rl_l_current_level_collectible_filepath.append(Globals.get_file_random(["res://Collectibles/"]))
+			#
+			#rl_l_current_level_box_filepath.append(Globals.get_file_random(["res://Boxes/"]))
+			#for x in 10:
+				#if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 10 + x))) : continue
+				#rl_l_current_level_box_filepath.append(Globals.get_file_random(["res://Boxes/"]))
 			
-			rl_l_current_level_collectible_filepath.append(Globals.get_file_random(["res://Collectibles/"]))
-			for x in 10:
-				if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 20 + x))) : continue
-				rl_l_current_level_collectible_filepath.append(Globals.get_file_random(["res://Collectibles/"]))
 			
-			rl_l_current_level_box_filepath.append(Globals.get_file_random(["res://Boxes/"]))
-			for x in 10:
-				if Globals.get_random_bool(x * x * (10.0 + randf_range(-1, 10 + x))) : continue
-				rl_l_current_level_box_filepath.append(Globals.get_file_random(["res://Boxes/"]))
+			if rl_enemy_quantity == -1 : rl_enemy_quantity = randi_range(1 + (int(level_size_tiles.x / 10) + int(level_size_tiles.y / 20)), int(level_size_tiles.x / 40) + int(level_size_tiles.y / 20))
+			if rl_collectible_quantity == -1 : rl_collectible_quantity = int(rl_enemy_quantity * randf_range(1.0, 4.0)) + randi_range(0, 32)
+			if rl_box_quantity == -1:
+				if Globals.get_random_bool(5):
+					rl_box_quantity = int(rl_collectible_quantity * randf_range(0.1, 2.0)) + randi_range(0, 32)
+				elif Globals.get_random_bool(10):
+					rl_box_quantity = int(rl_collectible_quantity * randf_range(0.1, 1.0)) + randi_range(0, 16)
+				else:
+					rl_box_quantity = int(rl_collectible_quantity * randf_range(0.1, 0.5)) + randi_range(0, 8)
 			
-			
-			rl_enemy_quantity = randi_range(1 + (int(level_size_tiles.x / 10) + int(level_size_tiles.y / 20)), int(level_size_tiles.x / 40) + int(level_size_tiles.y / 20))
-			rl_collectible_quantity = int(rl_enemy_quantity * randf_range(1.0, 4.0))
-			rl_item_pickup_weapon_quantity = randi_range(4, 32)
+			if rl_item_pickup_weapon_quantity == -1 : rl_item_pickup_weapon_quantity = randi_range(1, 12) + rl_enemy_quantity * randf_range(0.1, 1)
 			
 			rl_property_pickup_bool_quantity = randi_range(0, 4)
 			rl_property_pickup_int_float_quantity = randi_range(0, 4)
@@ -261,34 +318,15 @@ func _ready():
 	
 	
 	if not rl_force_disable:
-		if rl_collectible_quantity:
-			for pickup in range(rl_collectible_quantity):
-				
-				if Globals.get_random_bool(99):
-					if Globals.get_random_bool(33) : Globals.spawn_scenes(self, load("res://Collectibles/apple_floating.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
-					else : Globals.spawn_scenes(self, load("res://Collectibles/apple.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
-					
-				else:
-					if Globals.get_random_bool(33) : Globals.spawn_scenes(self, load("res://Collectibles/apple_floating.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
-					else : Globals.spawn_scenes(self, load("res://Collectibles/apple.tscn"), randi_range(1, 12), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
-			
-			# A rare posibility of spawning more items.
-			while not Globals.get_random_bool(99):
-				if Globals.get_random_bool(33) : Globals.spawn_scenes(self, load("res://Collectibles/apple_floating.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
-				else : Globals.spawn_scenes(self, load("res://Collectibles/apple.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(0, 0), 1, ["on_spawn_delete_if_stuck"], [true])
-			
-		if rl_enemy_quantity:
-			rl_spawn_scenes("res://Enemies/glades_walker", randi_range(1, rl_enemy_quantity))
+		rl_spawn_scenes("enemy")
+		rl_spawn_scenes("collectible")
+		rl_spawn_scenes("box")
+		#rl_spawn_scenes("block")
 		
-		if rl_item_pickup_weapon_quantity:
-			for pickup in range(rl_item_pickup_weapon_quantity):
-				if Globals.get_random_bool(25) : continue
-				Globals.spawn_scenes(self, load("res://Collectibles/random_item_weapon.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(1, 1) * -0.5, 1, ["on_spawn_delete_if_stuck"], [true])
-		
-		if rl_property_pickup_bool_quantity:
-			for pickup in range(rl_property_pickup_bool_quantity):
-				if Globals.get_random_bool(75) : continue
-				Globals.spawn_scenes(self, load("res://Other/Scenes/Entity Editor/menu_entity_editor_behavior_button_bool.tscn"), 1, Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), -1, Color(0, 0, 0, 0), Vector2(1, 1) * -0.5, 1, ["rl_pickup", "on_spawn_delete_if_stuck"], [true, true])
+		for x in rl_item_pickup_weapon_quantity:
+			var spawned_scenes : Array = await Globals.spawn_scenes(self, load("res://Collectibles/random_item_weapon.tscn"), 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25), 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
+			for scene in spawned_scenes:
+				scene.add_to_group("rl_entity")
 	
 	
 	if randomized_deco_fade_offset == Vector2(-1, -1):
@@ -576,7 +614,7 @@ func _ready():
 	set_physics_process(true)
 	
 	Overlay.HUD = get_tree().get_first_node_in_group("HUD")
-	if is_instance_valid(Overlay.HUD) : label_level_time = Overlay.HUD.label_level_time
+	if is_instance_valid(Overlay.HUD) : label_level_time = Overlay.hud_level_time_display
 	
 	#if not Globals.transition_triggered:
 		#save_game()
@@ -662,6 +700,7 @@ func _ready():
 	Globals.debug_force_camera_zoom_value = 1.0
 	Globals.debug_hide_screen_transitions = false
 	
+	#if not Globals.gameState_debug:
 	if not is_nexus and not level_type == "debug":
 		if Globals.gameState_roguelord and not Globals.gameState_entityEditor:
 			await get_tree().create_timer(240 + randf_range(4, 60), false).timeout
@@ -1272,7 +1311,10 @@ func _on_cooldown_restart_level_timeout() -> void:
 	Globals.restart_level()
 
 
-func rl_spawn_scenes(scene_filepath : String, quantity : int = 1):
+func rl_spawn_scenes(type : String = "collectible"): # enemy, box, etc.
+	var quantity : int = get(str("rl_%s_quantity") % type)
+	if quantity == 0 : return
+	
 	for x in quantity:
 		var rarity : int = 1 # Rarity equal to 1 means no rarity.
 		
@@ -1289,30 +1331,13 @@ func rl_spawn_scenes(scene_filepath : String, quantity : int = 1):
 							if Globals.get_random_bool(15 + Globals.player_level * 8):
 								rarity += 1
 		
-		var new_scene_filepath : String
-		if rarity > 1 : new_scene_filepath = scene_filepath + str(rarity) + ".tscn"
-		else : new_scene_filepath = scene_filepath + ".tscn"
+		var scene_filepath : String
+		var id : String = type + str(rarity) # For example: "enemy4".
+		scene_filepath = get(str("rl_biome_%s_filepath" % id))
 		
-		#Globals.spawn_scenes(self, new_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
-		
-		for entity_scene_filepath in rl_l_current_level_enemy_filepath:
-			
-			if entity_scene_filepath == "res://Enemies/entity_randomized.tscn":
-				if Globals.get_random_bool(95) : continue
-			
-			var spawned_scenes : Array = await Globals.spawn_scenes(self, entity_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
-			for scene in spawned_scenes:
-				scene.add_to_group("rl_entity")
-		
-		for entity_scene_filepath in rl_l_current_level_collectible_filepath:
-			var spawned_scenes : Array = await Globals.spawn_scenes(self, entity_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
-			for scene in spawned_scenes:
-					scene.add_to_group("rl_entity")
-		
-		for entity_scene_filepath in rl_l_current_level_box_filepath:
-			var spawned_scenes : Array = await Globals.spawn_scenes(self, entity_scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
-			for scene in spawned_scenes:
-				scene.add_to_group("rl_entity")
+		var spawned_scenes : Array = await Globals.spawn_scenes(self, scene_filepath, 1, Vector2(0, 0), -1, Color(0, 0, 0, 0), Vector2(1, 1) * randf_range(0.0, 0.25) + Vector2(0.1, 0.1) * rarity, 10, [], [], Vector2(0, 0), [Vector2(0, 0), Vector2(0, 0)], [Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y)), Vector2(randf_range(-level_size.x, level_size.x), randf_range(-level_size.y, level_size.y))])
+		for scene in spawned_scenes:
+			scene.add_to_group("rl_entity")
 
 
 func set_triggers_camera(state : bool = true):
@@ -1334,3 +1359,7 @@ func spawn_line(f_start_pos : Vector2 = Vector2(-1, -1), f_end_pos : Vector2 = V
 	line_start_pos = f_start_pos
 	line_end_pos = f_end_pos
 	queue_redraw()
+
+
+func on_refreshed4_0():
+	label_level_time = Overlay.hud_level_time_display
